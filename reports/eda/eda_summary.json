@@ -1,0 +1,291 @@
+{
+  "foreign_key_violations": 0,
+  "table_counts": {
+    "datasets": 4,
+    "source_files": 346,
+    "vehicles": 397,
+    "recording_sessions": 1663,
+    "signal_definitions": 25,
+    "signal_mappings": 100,
+    "telemetry": 719958,
+    "can_frames": 350000,
+    "gps_readings": 29064,
+    "vehicle_events": 512,
+    "recording_interruptions": 17,
+    "refueling_events": 28,
+    "data_quality_issues": 7,
+    "ingestion_progress": 196
+  },
+  "telemetry_by_dataset": {
+    "Opel_Corsa_D": 155001,
+    "Opel_Peugeot": 24957,
+    "VED": 540000
+  },
+  "can_by_dataset": {
+    "CANdid": 250000,
+    "Opel_Corsa_D": 100000
+  },
+  "vehicles_by_powertrain": [
+    [
+      "CANdid",
+      "UNSPECIFIED",
+      10
+    ],
+    [
+      "Opel_Corsa_D",
+      "UNSPECIFIED",
+      1
+    ],
+    [
+      "Opel_Peugeot",
+      "UNSPECIFIED",
+      2
+    ],
+    [
+      "VED",
+      "EV",
+      3
+    ],
+    [
+      "VED",
+      "HEV",
+      93
+    ],
+    [
+      "VED",
+      "ICE",
+      264
+    ],
+    [
+      "VED",
+      "PHEV",
+      24
+    ]
+  ],
+  "ved_rows_by_powertrain": {
+    "EV": 30320,
+    "HEV": 61064,
+    "ICE": 438322,
+    "PHEV": 10294
+  },
+  "rpm_le_100_breakdown": [
+    {
+      "dataset": "Opel_Corsa_D",
+      "powertrain": "UNSPECIFIED",
+      "total_rpm_le100": 22,
+      "moving_rpm_le100": 0
+    },
+    {
+      "dataset": "Opel_Peugeot",
+      "powertrain": "UNSPECIFIED",
+      "total_rpm_le100": 33,
+      "moving_rpm_le100": 0
+    },
+    {
+      "dataset": "VED",
+      "powertrain": "HEV",
+      "total_rpm_le100": 18242,
+      "moving_rpm_le100": 17152
+    },
+    {
+      "dataset": "VED",
+      "powertrain": "ICE",
+      "total_rpm_le100": 18,
+      "moving_rpm_le100": 0
+    },
+    {
+      "dataset": "VED",
+      "powertrain": "PHEV",
+      "total_rpm_le100": 8379,
+      "moving_rpm_le100": 7481
+    }
+  ],
+  "missingness_pct": {
+    "Opel_Corsa_D": {
+      "engine_rpm": 0.02,
+      "vehicle_speed_kmh": 0.02,
+      "coolant_temp_c": 0.64,
+      "intake_air_temp_c": 0.59,
+      "outside_air_temp_c": 100.0,
+      "engine_load_pct": 0.14,
+      "maf_gps": 0.01,
+      "fuel_rate_lph": 100.0,
+      "fuel_economy_l_per_100km": 100.0,
+      "short_fuel_trim_b1_pct": 0.06,
+      "long_fuel_trim_b1_pct": 0.57,
+      "obd_adapter_voltage_v": 3.47,
+      "hv_battery_soc_pct": 100.0
+    },
+    "Opel_Peugeot": {
+      "engine_rpm": 0.02,
+      "vehicle_speed_kmh": 0.18,
+      "coolant_temp_c": 0.02,
+      "intake_air_temp_c": 0.02,
+      "outside_air_temp_c": 100.0,
+      "engine_load_pct": 0.02,
+      "maf_gps": 0.02,
+      "fuel_rate_lph": 100.0,
+      "fuel_economy_l_per_100km": 1.15,
+      "short_fuel_trim_b1_pct": 100.0,
+      "long_fuel_trim_b1_pct": 100.0,
+      "obd_adapter_voltage_v": 100.0,
+      "hv_battery_soc_pct": 100.0
+    },
+    "VED": {
+      "engine_rpm": 5.61,
+      "vehicle_speed_kmh": 0.0,
+      "coolant_temp_c": 100.0,
+      "intake_air_temp_c": 100.0,
+      "outside_air_temp_c": 58.24,
+      "engine_load_pct": 100.0,
+      "maf_gps": 23.99,
+      "fuel_rate_lph": 99.7,
+      "fuel_economy_l_per_100km": 100.0,
+      "short_fuel_trim_b1_pct": 18.29,
+      "long_fuel_trim_b1_pct": 26.18,
+      "obd_adapter_voltage_v": 100.0,
+      "hv_battery_soc_pct": 92.48
+    }
+  },
+  "top_can_ids": [
+    [
+      "CANdid",
+      "0x1E5",
+      11040
+    ],
+    [
+      "CANdid",
+      "0x0F1",
+      11038
+    ],
+    [
+      "CANdid",
+      "0x0C1",
+      11037
+    ],
+    [
+      "CANdid",
+      "0x0C5",
+      11037
+    ],
+    [
+      "CANdid",
+      "0x0D1",
+      11037
+    ],
+    [
+      "Opel_Corsa_D",
+      "0x0F1",
+      10382
+    ],
+    [
+      "Opel_Corsa_D",
+      "0x1E5",
+      10352
+    ],
+    [
+      "Opel_Corsa_D",
+      "0x0C1",
+      10350
+    ],
+    [
+      "Opel_Corsa_D",
+      "0x0C5",
+      10350
+    ],
+    [
+      "CANdid",
+      "0x0BE",
+      8832
+    ],
+    [
+      "CANdid",
+      "0x0F9",
+      8831
+    ],
+    [
+      "CANdid",
+      "0x18E",
+      8831
+    ]
+  ],
+  "candid_interruptions": {
+    "count": 17,
+    "min_s": 0.0156,
+    "avg_s": 0.4968,
+    "max_s": 2.7533
+  },
+  "data_quality_issues_top": [
+    [
+      "vehicle_speed_kmh",
+      "requires_value_review",
+      7
+    ]
+  ],
+  "opel_peugeot_pearson_corr": {
+    "engine_rpm": {
+      "engine_rpm": 1.0,
+      "vehicle_speed_kmh": 0.837,
+      "coolant_temp_c": 0.27,
+      "intake_air_temp_c": 0.262,
+      "engine_load_pct": 0.203,
+      "maf_gps": 0.874,
+      "fuel_economy_l_per_100km": -0.218
+    },
+    "vehicle_speed_kmh": {
+      "engine_rpm": 0.837,
+      "vehicle_speed_kmh": 1.0,
+      "coolant_temp_c": 0.271,
+      "intake_air_temp_c": 0.352,
+      "engine_load_pct": 0.259,
+      "maf_gps": 0.814,
+      "fuel_economy_l_per_100km": -0.306
+    },
+    "coolant_temp_c": {
+      "engine_rpm": 0.27,
+      "vehicle_speed_kmh": 0.271,
+      "coolant_temp_c": 1.0,
+      "intake_air_temp_c": 0.337,
+      "engine_load_pct": -0.09,
+      "maf_gps": 0.189,
+      "fuel_economy_l_per_100km": -0.437
+    },
+    "intake_air_temp_c": {
+      "engine_rpm": 0.262,
+      "vehicle_speed_kmh": 0.352,
+      "coolant_temp_c": 0.337,
+      "intake_air_temp_c": 1.0,
+      "engine_load_pct": 0.299,
+      "maf_gps": 0.214,
+      "fuel_economy_l_per_100km": -0.255
+    },
+    "engine_load_pct": {
+      "engine_rpm": 0.203,
+      "vehicle_speed_kmh": 0.259,
+      "coolant_temp_c": -0.09,
+      "intake_air_temp_c": 0.299,
+      "engine_load_pct": 1.0,
+      "maf_gps": 0.313,
+      "fuel_economy_l_per_100km": -0.004
+    },
+    "maf_gps": {
+      "engine_rpm": 0.874,
+      "vehicle_speed_kmh": 0.814,
+      "coolant_temp_c": 0.189,
+      "intake_air_temp_c": 0.214,
+      "engine_load_pct": 0.313,
+      "maf_gps": 1.0,
+      "fuel_economy_l_per_100km": -0.186
+    },
+    "fuel_economy_l_per_100km": {
+      "engine_rpm": -0.218,
+      "vehicle_speed_kmh": -0.306,
+      "coolant_temp_c": -0.437,
+      "intake_air_temp_c": -0.255,
+      "engine_load_pct": -0.004,
+      "maf_gps": -0.186,
+      "fuel_economy_l_per_100km": 1.0
+    }
+  },
+  "exported_ved_replay_rows": 1200
+}

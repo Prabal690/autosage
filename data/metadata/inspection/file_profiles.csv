@@ -1,0 +1,347 @@
+dataset,source,format,rows,columns,missing_cells,status,sheets,valid_frames,invalid_or_unsupported_frames,unique_interface_can_ids,out_of_order_frames,duration_seconds,payload_length_distribution,overlapping_capture
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,.csv,7392.0,17.0,900.0,success,,,,,,,,
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,.csv,4328.0,17.0,606.0,success,,,,,,,,
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,.csv,8614.0,17.0,1106.0,success,,,,,,,,
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,.csv,4623.0,17.0,480.0,success,,,,,,,,
+VED,data/raw/ved/VED_Static_Data_ICE&HEV.xlsx,.xlsx,357.0,,,success,1.0,,,,,,,
+VED,data/raw/ved/VED_Static_Data_PHEV&EV.xlsx,.xlsx,27.0,,,success,1.0,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171101_week.csv,.csv,489414.0,22.0,5612819.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171108_week.csv,.csv,535198.0,22.0,5296361.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171115_week.csv,.csv,602092.0,22.0,5702146.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171122_week.csv,.csv,474329.0,22.0,4468364.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171129_week.csv,.csv,531856.0,22.0,5068552.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171206_week.csv,.csv,589154.0,22.0,5599911.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171213_week.csv,.csv,670084.0,22.0,6377906.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171220_week.csv,.csv,539468.0,22.0,5143451.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_171227_week.csv,.csv,311927.0,22.0,2992936.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180103_week.csv,.csv,393498.0,22.0,3790664.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180110_week.csv,.csv,550780.0,22.0,5305736.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180117_week.csv,.csv,526771.0,22.0,5085067.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180124_week.csv,.csv,456757.0,22.0,4263488.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180131_week.csv,.csv,479522.0,22.0,4246941.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180207_week.csv,.csv,419846.0,22.0,3720783.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180214_week.csv,.csv,389642.0,22.0,3485826.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180221_week.csv,.csv,285924.0,22.0,2559082.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180228_week.csv,.csv,402041.0,22.0,3603172.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180307_week.csv,.csv,398405.0,22.0,3523544.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180314_week.csv,.csv,420510.0,22.0,3760026.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180321_week.csv,.csv,402133.0,22.0,3579290.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part1.7z!VED_180328_week.csv,.csv,367606.0,22.0,3276840.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180404_week.csv,.csv,461047.0,22.0,4119063.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180411_week.csv,.csv,434636.0,22.0,3819003.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180418_week.csv,.csv,486657.0,22.0,4290717.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180425_week.csv,.csv,451633.0,22.0,4058750.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180502_week.csv,.csv,426242.0,22.0,3858790.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180509_week.csv,.csv,421647.0,22.0,3774916.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180516_week.csv,.csv,465975.0,22.0,4121282.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180523_week.csv,.csv,437321.0,22.0,3897372.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180530_week.csv,.csv,416659.0,22.0,3722161.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180606_week.csv,.csv,432177.0,22.0,3851340.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180613_week.csv,.csv,384455.0,22.0,3444464.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180620_week.csv,.csv,433660.0,22.0,3757159.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180627_week.csv,.csv,410853.0,22.0,3664907.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180704_week.csv,.csv,330147.0,22.0,2966753.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180711_week.csv,.csv,393911.0,22.0,3606643.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180718_week.csv,.csv,399092.0,22.0,3548593.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180725_week.csv,.csv,333913.0,22.0,3099811.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180801_week.csv,.csv,358812.0,22.0,3320065.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180808_week.csv,.csv,359952.0,22.0,3246271.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180815_week.csv,.csv,299642.0,22.0,2748129.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180822_week.csv,.csv,300557.0,22.0,2630470.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180829_week.csv,.csv,341372.0,22.0,3108823.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180905_week.csv,.csv,323481.0,22.0,2946812.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180912_week.csv,.csv,351253.0,22.0,3098216.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180919_week.csv,.csv,376531.0,22.0,3442812.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_180926_week.csv,.csv,382985.0,22.0,3472600.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_181003_week.csv,.csv,348442.0,22.0,3103288.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_181010_week.csv,.csv,317933.0,22.0,2921792.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_181017_week.csv,.csv,386404.0,22.0,3489213.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_181024_week.csv,.csv,442505.0,22.0,4052225.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_181031_week.csv,.csv,371630.0,22.0,3407074.0,success,,,,,,,,
+VED,data/raw/ved/VED_DynamicData_Part2.7z!VED_181107_week.csv,.csv,118327.0,22.0,1101257.0,success,,,,,,,,
+Opel_Corsa_D,data/unverified/archive (1).zip!dataset.csv,.csv,998036.0,31.0,6583748.0,success,,,,,,,,
+Opel_Corsa_D,data/unverified/archive (1).zip!refueling_history.csv,.csv,28.0,11.0,0.0,success,,,,,,,,
+Opel_Corsa_D,data/unverified/archive (1).zip!reverse_engineering.md,.md,,,,success,,,,,,,,
+Opel_Corsa_D,data/unverified/archive (1).zip!reverse_engineering_metadata.json,.json,,,,success,,,,,,,,
+Opel_Corsa_D,data/unverified/archive (1).zip!reverse_engineering_obd2.csv,.csv,5001.0,31.0,0.0,success,,,,,,,,
+Opel_Corsa_D,data/unverified/archive (1).zip!reverse_engineering_peakcanbus.csv,.csv,2700472.0,20.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/brakes/1_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/brakes/1_brakes_CAN.log,.log,193889.0,,,success,,193889.0,0.0,102.0,1.0,80.938093,"{""1"": 3639, ""2"": 8418, ""3"": 6181, ""4"": 13998, ""5"": 13529, ""6"": 25492, ""7"": 25111, ""8"": 97521}",False
+CANdid,data/raw/candid/1/brakes/1_brakes_GPS.log,.log,79.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/brakes/1_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/1/driving/1_driving_CAN.log,.log,3837960.0,,,success,,3837960.0,0.0,102.0,1.0,1601.485843,"{""1"": 72058, ""2"": 166543, ""3"": 122447, ""4"": 277502, ""5"": 267734, ""6"": 504403, ""7"": 496947, ""8"": 1930326}",False
+CANdid,data/raw/candid/1/driving/1_driving_CAN_continuous.log,.log,3837943.0,,,success,,3837943.0,0.0,102.0,0.0,1601.474654,"{""1"": 72058, ""2"": 166543, ""3"": 122447, ""4"": 277500, ""5"": 267732, ""6"": 504401, ""7"": 496945, ""8"": 1930317}",True
+CANdid,data/raw/candid/1/driving/1_driving_GPS.log,.log,1602.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/driving/1_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/1/engine/1_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/engine/1_engine_CAN.log,.log,756896.0,,,success,,756896.0,0.0,102.0,1.0,315.932825,"{""1"": 14214, ""2"": 32854, ""3"": 24114, ""4"": 54643, ""5"": 52815, ""6"": 99506, ""7"": 98033, ""8"": 380717}",False
+CANdid,data/raw/candid/1/engine/1_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/engine/1_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/1/gears/1_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/gears/1_gears_CAN.log,.log,352723.0,,,success,,352723.0,0.0,102.0,1.0,147.196747,"{""1"": 6625, ""2"": 15307, ""3"": 11236, ""4"": 25459, ""5"": 24608, ""6"": 46363, ""7"": 45678, ""8"": 177447}",False
+CANdid,data/raw/candid/1/gears/1_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/gears/1_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/1/indicator/1_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/indicator/1_indicator_CAN.log,.log,352192.0,,,success,,352192.0,0.0,102.0,1.0,146.907074,"{""1"": 6615, ""2"": 15288, ""3"": 11232, ""4"": 25426, ""5"": 24577, ""6"": 46302, ""7"": 45618, ""8"": 177134}",False
+CANdid,data/raw/candid/1/indicator/1_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/indicator/1_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/1/lights/1_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/lights/1_lights_CAN.log,.log,299354.0,,,success,,299354.0,0.0,102.0,1.0,124.95252,"{""1"": 5622, ""2"": 12994, ""3"": 9556, ""4"": 21612, ""5"": 20888, ""6"": 39356, ""7"": 38771, ""8"": 150555}",False
+CANdid,data/raw/candid/1/lights/1_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/lights/1_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/1/steering/1_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/steering/1_steering_CAN.log,.log,352088.0,,,success,,352088.0,0.0,102.0,1.0,146.951917,"{""1"": 6612, ""2"": 15281, ""3"": 11215, ""4"": 25417, ""5"": 24568, ""6"": 46284, ""7"": 45601, ""8"": 177110}",False
+CANdid,data/raw/candid/1/steering/1_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/1/steering/1_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/brakes/10_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/brakes/10_brakes_CAN.log,.log,162593.0,,,success,,162593.0,0.0,67.0,1.0,80.914246,"{""1"": 81, ""2"": 17482, ""3"": 3595, ""4"": 18130, ""5"": 1636, ""6"": 8908, ""7"": 24137, ""8"": 88624}",False
+CANdid,data/raw/candid/10/brakes/10_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/brakes/10_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/driving/10_driving_CAN.log,.log,3385889.0,,,success,,3385889.0,0.0,67.0,1.0,1685.177619,"{""1"": 1686, ""2"": 364078, ""3"": 74889, ""4"": 377541, ""5"": 34035, ""6"": 185566, ""7"": 502570, ""8"": 1845524}",False
+CANdid,data/raw/candid/10/driving/10_driving_CAN_continuous.log,.log,3385848.0,,,success,,3385848.0,0.0,67.0,0.0,1685.160509,"{""1"": 1686, ""2"": 364073, ""3"": 74887, ""4"": 377536, ""5"": 34034, ""6"": 185565, ""7"": 502564, ""8"": 1845503}",True
+CANdid,data/raw/candid/10/driving/10_driving_GPS.log,.log,1686.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/driving/10_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/engine/10_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/engine/10_engine_CAN.log,.log,634589.0,,,success,,634589.0,0.0,67.0,1.0,315.839573,"{""1"": 316, ""2"": 68239, ""3"": 14004, ""4"": 70762, ""5"": 6379, ""6"": 34776, ""7"": 94206, ""8"": 345907}",False
+CANdid,data/raw/candid/10/engine/10_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/engine/10_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/gearsm/10_gearsm_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/gearsm/10_gearsm_CAN.log,.log,294983.0,,,success,,294983.0,0.0,67.0,1.0,146.814088,"{""1"": 147, ""2"": 31719, ""3"": 6510, ""4"": 32894, ""5"": 2965, ""6"": 16175, ""7"": 43790, ""8"": 160783}",False
+CANdid,data/raw/candid/10/gearsm/10_gearsm_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/gearsm/10_gearsm_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/indicator/10_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/indicator/10_indicator_CAN.log,.log,295538.0,,,success,,295538.0,0.0,67.0,1.0,147.092814,"{""1"": 147, ""2"": 31780, ""3"": 6533, ""4"": 32955, ""5"": 2970, ""6"": 16183, ""7"": 43874, ""8"": 161096}",False
+CANdid,data/raw/candid/10/indicator/10_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/indicator/10_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/lights/10_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/lights/10_lights_CAN.log,.log,251317.0,,,success,,251317.0,0.0,67.0,1.0,125.073468,"{""1"": 125, ""2"": 27023, ""3"": 5570, ""4"": 28023, ""5"": 2526, ""6"": 13751, ""7"": 37308, ""8"": 136991}",False
+CANdid,data/raw/candid/10/lights/10_lights_GPS.log,.log,123.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/lights/10_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/10/steering/10_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/steering/10_steering_CAN.log,.log,294978.0,,,success,,294978.0,0.0,67.0,1.0,146.814315,"{""1"": 147, ""2"": 31721, ""3"": 6509, ""4"": 32894, ""5"": 2965, ""6"": 16159, ""7"": 43790, ""8"": 160793}",False
+CANdid,data/raw/candid/10/steering/10_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/10/steering/10_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/brakes/2_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/brakes/2_brakes_CAN.log,.log,184634.0,,,success,,184634.0,0.0,93.0,1.0,81.189731,"{""8"": 184634}",False
+CANdid,data/raw/candid/2/brakes/2_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/brakes/2_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/driving/2_driving_CAN_continuous.log,.log,2665282.0,,,success,,2665282.0,0.0,108.0,0.0,1173.013385,"{""8"": 2665282}",True
+CANdid,data/raw/candid/2/driving/2_driving_CAN_pt1.log,.log,4187930.0,,,success,,4187930.0,0.0,108.0,1.0,1849.467833,"{""8"": 4187930}",False
+CANdid,data/raw/candid/2/driving/2_driving_CAN_pt2.log,.log,2665282.0,,,success,,2665282.0,0.0,108.0,0.0,1173.013385,"{""8"": 2665282}",False
+CANdid,data/raw/candid/2/driving/2_driving_CAN_pt3.log,.log,1944757.0,,,success,,1944757.0,0.0,91.0,1.0,855.724801,"{""8"": 1944757}",False
+CANdid,data/raw/candid/2/driving/2_driving_GPS_pt1.log,.log,1828.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/driving/2_driving_GPS_pt2.log,.log,1157.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/driving/2_driving_GPS_pt3.log,.log,855.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/driving/2_driving_meta_pt1.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/driving/2_driving_meta_pt2.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/driving/2_driving_meta_pt3.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/engine/2_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/engine/2_engine_CAN.log,.log,718104.0,,,success,,718104.0,0.0,93.0,1.0,315.799219,"{""8"": 718104}",False
+CANdid,data/raw/candid/2/engine/2_engine_GPS.log,.log,315.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/engine/2_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/gears/2_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/gears/2_gears_CAN.log,.log,333872.0,,,success,,333872.0,0.0,91.0,1.0,146.825155,"{""8"": 333872}",False
+CANdid,data/raw/candid/2/gears/2_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/gears/2_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/indicator/2_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/indicator/2_indicator_CAN.log,.log,334713.0,,,success,,334713.0,0.0,93.0,1.0,147.027739,"{""8"": 334713}",False
+CANdid,data/raw/candid/2/indicator/2_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/indicator/2_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/lights/2_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/lights/2_lights_CAN.log,.log,284302.0,,,success,,284302.0,0.0,93.0,1.0,125.011929,"{""8"": 284302}",False
+CANdid,data/raw/candid/2/lights/2_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/lights/2_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/2/steering/2_steering_annot.log,.log,8.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/steering/2_steering_CAN.log,.log,230397.0,,,success,,230397.0,0.0,91.0,1.0,101.318643,"{""8"": 230397}",False
+CANdid,data/raw/candid/2/steering/2_steering_GPS.log,.log,101.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/2/steering/2_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/29068553.xml,.xml,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/brakes/3_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/brakes/3_brakes_CAN.log,.log,92009.0,,,success,,92009.0,0.0,25.0,1.0,81.104932,"{""1"": 1622, ""4"": 4056, ""7"": 4056, ""8"": 82275}",False
+CANdid,data/raw/candid/3/brakes/3_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/brakes/3_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/driving/3_driving_CAN.log,.log,1707875.0,,,success,,1707875.0,0.0,25.0,1.0,1505.630684,"{""1"": 30111, ""4"": 75284, ""7"": 75283, ""8"": 1527197}",False
+CANdid,data/raw/candid/3/driving/3_driving_CAN_continuous.log,.log,1701491.0,,,success,,1701491.0,0.0,25.0,0.0,1499.995846,"{""1"": 29999, ""4"": 75003, ""7"": 75003, ""8"": 1521486}",True
+CANdid,data/raw/candid/3/driving/3_driving_GPS.log,.log,1506.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/driving/3_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/engine/3_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/engine/3_engine_CAN.log,.log,357774.0,,,success,,357774.0,0.0,25.0,1.0,316.203084,"{""1"": 6308, ""4"": 15770, ""7"": 15770, ""8"": 319926}",False
+CANdid,data/raw/candid/3/engine/3_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/engine/3_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/gears/3_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/gears/3_gears_CAN.log,.log,166614.0,,,success,,166614.0,0.0,25.0,1.0,146.877666,"{""1"": 2937, ""4"": 7345, ""7"": 7345, ""8"": 148987}",False
+CANdid,data/raw/candid/3/gears/3_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/gears/3_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/indicator/3_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/indicator/3_indicator_CAN.log,.log,167119.0,,,success,,167119.0,0.0,25.0,0.0,147.222619,"{""1"": 2946, ""4"": 7367, ""7"": 7367, ""8"": 149439}",False
+CANdid,data/raw/candid/3/indicator/3_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/indicator/3_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/lights/3_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/lights/3_lights_CAN.log,.log,141884.0,,,success,,141884.0,0.0,25.0,1.0,125.076957,"{""1"": 2502, ""4"": 6255, ""7"": 6254, ""8"": 126873}",False
+CANdid,data/raw/candid/3/lights/3_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/lights/3_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/3/steering/3_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/steering/3_steering_CAN.log,.log,166884.0,,,success,,166884.0,0.0,25.0,1.0,147.117755,"{""1"": 2942, ""4"": 7356, ""7"": 7356, ""8"": 149230}",False
+CANdid,data/raw/candid/3/steering/3_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/3/steering/3_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/brakes/4_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/brakes/4_brakes_CAN.log,.log,186339.0,,,success,,186339.0,0.0,78.0,1.0,80.824062,"{""1"": 162, ""2"": 17261, ""3"": 3913, ""4"": 18372, ""5"": 4862, ""6"": 16975, ""7"": 24179, ""8"": 100615}",False
+CANdid,data/raw/candid/4/brakes/4_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/brakes/4_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/driving/4_driving_CAN.log,.log,4539289.0,,,success,,4539289.0,0.0,78.0,1.0,1969.303997,"{""1"": 3938, ""2"": 420617, ""3"": 95364, ""4"": 447536, ""5"": 118448, ""6"": 413531, ""7"": 589023, ""8"": 2450832}",False
+CANdid,data/raw/candid/4/driving/4_driving_CAN_continuous.log,.log,3935779.0,,,success,,3935779.0,0.0,78.0,0.0,1707.303915,"{""1"": 3415, ""2"": 364697, ""3"": 82674, ""4"": 388035, ""5"": 102699, ""6"": 358549, ""7"": 510712, ""8"": 2124998}",True
+CANdid,data/raw/candid/4/driving/4_driving_GPS.log,.log,1967.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/driving/4_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/engine/4_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/engine/4_engine_CAN.log,.log,728844.0,,,success,,728844.0,0.0,78.0,1.0,316.153742,"{""1"": 632, ""2"": 67525, ""3"": 15274, ""4"": 71857, ""5"": 19020, ""6"": 66406, ""7"": 94574, ""8"": 393556}",False
+CANdid,data/raw/candid/4/engine/4_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/engine/4_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/gears/4_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/gears/4_gears_CAN.log,.log,339378.0,,,success,,339378.0,0.0,78.0,1.0,147.21902,"{""1"": 295, ""2"": 31443, ""3"": 7115, ""4"": 33462, ""5"": 8857, ""6"": 30899, ""7"": 44043, ""8"": 183264}",False
+CANdid,data/raw/candid/4/gears/4_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/gears/4_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/indicator/4_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/indicator/4_indicator_CAN.log,.log,339104.0,,,success,,339104.0,0.0,78.0,1.0,147.100636,"{""1"": 294, ""2"": 31413, ""3"": 7118, ""4"": 33432, ""5"": 8848, ""6"": 30879, ""7"": 44005, ""8"": 183115}",False
+CANdid,data/raw/candid/4/indicator/4_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/indicator/4_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/lights/4_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/lights/4_lights_CAN.log,.log,288214.0,,,success,,288214.0,0.0,78.0,1.0,125.01228,"{""1"": 250, ""2"": 26698, ""3"": 6058, ""4"": 28412, ""5"": 7520, ""6"": 26258, ""7"": 37397, ""8"": 155621}",False
+CANdid,data/raw/candid/4/lights/4_lights_GPS.log,.log,126.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/lights/4_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/4/steering/4_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/steering/4_steering_CAN.log,.log,339236.0,,,success,,339236.0,0.0,78.0,1.0,147.147786,"{""1"": 294, ""2"": 31427, ""3"": 7108, ""4"": 33443, ""5"": 8851, ""6"": 30925, ""7"": 44019, ""8"": 183169}",False
+CANdid,data/raw/candid/4/steering/4_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/4/steering/4_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/brakes/5_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/brakes/5_brakes_CAN.log,.log,198565.0,,,success,,198565.0,0.0,82.0,1.0,80.973424,"{""1"": 3392, ""2"": 13963, ""3"": 23466, ""4"": 30217, ""5"": 823, ""6"": 5648, ""7"": 16266, ""8"": 104790}",False
+CANdid,data/raw/candid/5/brakes/5_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/brakes/5_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/driving/5_driving_CAN.log,.log,5781117.0,,,success,,5781117.0,0.0,82.0,1.0,2352.441938,"{""1"": 98796, ""2"": 406541, ""3"": 683274, ""4"": 879756, ""5"": 23995, ""6"": 164126, ""7"": 473601, ""8"": 3051028}",False
+CANdid,data/raw/candid/5/driving/5_driving_CAN_continuous.log,.log,3612526.0,,,success,,3612526.0,0.0,82.0,0.0,1469.999866,"{""1"": 61741, ""2"": 254050, ""3"": 426967, ""4"": 549750, ""5"": 14994, ""6"": 102430, ""7"": 295959, ""8"": 1906635}",True
+CANdid,data/raw/candid/5/driving/5_driving_GPS.log,.log,2352.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/driving/5_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/engine/5_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/engine/5_engine_CAN.log,.log,776944.0,,,success,,776944.0,0.0,82.0,1.0,316.193538,"{""1"": 13280, ""2"": 54644, ""3"": 91800, ""4"": 118251, ""5"": 3224, ""6"": 22125, ""7"": 63657, ""8"": 409963}",False
+CANdid,data/raw/candid/5/engine/5_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/engine/5_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/gears/5_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/gears/5_gears_CAN.log,.log,361576.0,,,success,,361576.0,0.0,82.0,1.0,147.139541,"{""1"": 6180, ""2"": 25430, ""3"": 42717, ""4"": 55029, ""5"": 1501, ""6"": 10257, ""7"": 29624, ""8"": 190838}",False
+CANdid,data/raw/candid/5/gears/5_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/gears/5_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/indicator/5_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/indicator/5_indicator_CAN.log,.log,360942.0,,,success,,360942.0,0.0,82.0,0.0,146.777273,"{""1"": 6169, ""2"": 25380, ""3"": 42658, ""4"": 54927, ""5"": 1497, ""6"": 10241, ""7"": 29569, ""8"": 190501}",False
+CANdid,data/raw/candid/5/indicator/5_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/indicator/5_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/lights/5_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/lights/5_lights_CAN.log,.log,306882.0,,,success,,306882.0,0.0,82.0,1.0,124.861269,"{""1"": 5243, ""2"": 21577, ""3"": 36285, ""4"": 46697, ""5"": 1273, ""6"": 8726, ""7"": 25138, ""8"": 161943}",False
+CANdid,data/raw/candid/5/lights/5_lights_GPS.log,.log,124.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/lights/5_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/5/steering/5_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/steering/5_steering_CAN.log,.log,361779.0,,,success,,361779.0,0.0,82.0,1.0,147.207747,"{""1"": 6182, ""2"": 25440, ""3"": 42737, ""4"": 55053, ""5"": 1502, ""6"": 10304, ""7"": 29636, ""8"": 190925}",False
+CANdid,data/raw/candid/5/steering/5_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/5/steering/5_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/6/brakes/6_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/brakes/6_brakes_CAN.log,.log,91699.0,,,success,,91699.0,0.0,26.0,1.0,80.752778,"{""1"": 1616, ""4"": 4038, ""7"": 4038, ""8"": 82007}",False
+CANdid,data/raw/candid/6/brakes/6_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/brakes/6_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/6/driving/6_driving_CAN.log,.log,2695619.0,,,success,,2695619.0,0.0,26.0,1.0,2374.292925,"{""1"": 47479, ""4"": 118702, ""7"": 118701, ""8"": 2410737}",False
+CANdid,data/raw/candid/6/driving/6_driving_CAN_continuous.log,.log,1646406.0,,,success,,1646406.0,0.0,26.0,0.0,1449.998216,"{""1"": 28998, ""4"": 72500, ""7"": 72500, ""8"": 1472408}",True
+CANdid,data/raw/candid/6/driving/6_driving_GPS.log,.log,2374.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/driving/6_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/6/engine/6_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/engine/6_engine_CAN.log,.log,344566.0,,,success,,344566.0,0.0,26.0,1.0,315.998225,"{""1"": 6320, ""4"": 15085, ""7"": 15085, ""8"": 308076}",False
+CANdid,data/raw/candid/6/engine/6_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/6/indicator/6_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/indicator/6_indicator_CAN.log,.log,166768.0,,,success,,166768.0,0.0,26.0,0.0,146.754977,"{""1"": 2937, ""4"": 7344, ""7"": 7344, ""8"": 149143}",False
+CANdid,data/raw/candid/6/indicator/6_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/indicator/6_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/6/lights/6_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/lights/6_lights_CAN.log,.log,141830.0,,,success,,141830.0,0.0,26.0,1.0,124.906109,"{""1"": 2499, ""4"": 6245, ""7"": 6246, ""8"": 126840}",False
+CANdid,data/raw/candid/6/lights/6_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/6/lights/6_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/brakes/7_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/brakes/7_brakes_CAN.log,.log,25085.0,,,success,,25085.0,0.0,17.0,1.0,80.941804,"{""8"": 25085}",False
+CANdid,data/raw/candid/7/brakes/7_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/brakes/7_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/driving/7_driving_CAN.log,.log,4589279.0,,,success,,4589279.0,0.0,56.0,1.0,2975.822074,"{""8"": 4589279}",False
+CANdid,data/raw/candid/7/driving/7_driving_CAN_continuous.log,.log,3364287.0,,,success,,3364287.0,0.0,56.0,0.0,2179.999298,"{""8"": 3364287}",True
+CANdid,data/raw/candid/7/driving/7_driving_GPS.log,.log,2976.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/driving/7_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/engine/7_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/engine/7_engine_CAN.log,.log,469713.0,,,success,,469713.0,0.0,59.0,1.0,315.882137,"{""8"": 469713}",False
+CANdid,data/raw/candid/7/engine/7_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/engine/7_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/gears/7_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/gears/7_gears_CAN.log,.log,226982.0,,,success,,226982.0,0.0,56.0,1.0,147.141117,"{""8"": 226982}",False
+CANdid,data/raw/candid/7/gears/7_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/gears/7_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/indicator/7_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/indicator/7_indicator_CAN.log,.log,226943.0,,,success,,226943.0,0.0,56.0,1.0,146.98577,"{""8"": 226943}",False
+CANdid,data/raw/candid/7/indicator/7_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/indicator/7_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/lights/7_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/lights/7_lights_CAN.log,.log,39019.0,,,success,,39019.0,0.0,18.0,0.0,124.949802,"{""8"": 39019}",False
+CANdid,data/raw/candid/7/lights/7_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/lights/7_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/7/steering/7_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/steering/7_steering_CAN.log,.log,226732.0,,,success,,226732.0,0.0,56.0,1.0,146.989243,"{""8"": 226732}",False
+CANdid,data/raw/candid/7/steering/7_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/7/steering/7_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/brakes/8_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/brakes/8_brakes_CAN.log,.log,140670.0,,,success,,140670.0,0.0,59.0,1.0,81.191141,"{""8"": 140670}",False
+CANdid,data/raw/candid/8/brakes/8_brakes_GPS.log,.log,79.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/brakes/8_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/driving/8_driving_CAN.log,.log,5420832.0,,,success,,5420832.0,0.0,57.0,1.0,3132.45745,"{""8"": 5420832}",False
+CANdid,data/raw/candid/8/driving/8_driving_CAN_continuous.log,.log,5406390.0,,,success,,5406390.0,0.0,57.0,0.0,3119.999979,"{""8"": 5406390}",True
+CANdid,data/raw/candid/8/driving/8_driving_GPS.log,.log,3133.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/driving/8_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/engine/8_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/engine/8_engine_CAN.log,.log,547639.0,,,success,,547639.0,0.0,58.0,1.0,316.135385,"{""8"": 547639}",False
+CANdid,data/raw/candid/8/engine/8_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/engine/8_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/gears/8_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/gears/8_gears_CAN.log,.log,254361.0,,,success,,254361.0,0.0,57.0,1.0,146.817867,"{""8"": 254361}",False
+CANdid,data/raw/candid/8/gears/8_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/gears/8_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/indicator/8_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/indicator/8_indicator_CAN.log,.log,255313.0,,,success,,255313.0,0.0,59.0,1.0,147.160342,"{""8"": 255313}",False
+CANdid,data/raw/candid/8/indicator/8_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/indicator/8_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/lights/8_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/lights/8_lights_CAN.log,.log,216794.0,,,success,,216794.0,0.0,59.0,1.0,125.12416,"{""8"": 216794}",False
+CANdid,data/raw/candid/8/lights/8_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/lights/8_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/8/steering/8_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/steering/8_steering_CAN.log,.log,254343.0,,,success,,254343.0,0.0,57.0,1.0,146.822239,"{""8"": 254343}",False
+CANdid,data/raw/candid/8/steering/8_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/8/steering/8_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/brakes/9_brakes_annot.log,.log,6.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/brakes/9_brakes_CAN.log,.log,70096.0,,,success,,70096.0,0.0,84.0,1.0,80.816517,"{""1"": 80, ""2"": 423, ""4"": 14843, ""5"": 97, ""6"": 1730, ""7"": 106, ""8"": 52817}",False
+CANdid,data/raw/candid/9/brakes/9_brakes_GPS.log,.log,81.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/brakes/9_brakes_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/driving/9_driving_CAN.log,.log,2168717.0,,,success,,2168717.0,0.0,88.0,0.0,2501.113724,"{""1"": 2480, ""2"": 13105, ""4"": 459127, ""5"": 3055, ""6"": 53528, ""7"": 3275, ""8"": 1634147}",False
+CANdid,data/raw/candid/9/driving/9_driving_CAN_continuous.log,.log,876076.0,,,success,,876076.0,0.0,84.0,0.0,1009.996653,"{""1"": 1002, ""2"": 5294, ""4"": 185485, ""5"": 1235, ""6"": 21626, ""7"": 1324, ""8"": 660110}",True
+CANdid,data/raw/candid/9/driving/9_driving_GPS.log,.log,2501.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/driving/9_driving_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/engine/9_engine_annot.log,.log,1.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/engine/9_engine_CAN.log,.log,274070.0,,,success,,274070.0,0.0,88.0,1.0,315.930179,"{""1"": 313, ""2"": 1657, ""4"": 58003, ""5"": 380, ""6"": 6765, ""7"": 415, ""8"": 206537}",False
+CANdid,data/raw/candid/9/engine/9_engine_GPS.log,.log,316.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/engine/9_engine_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/gears/9_gears_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/gears/9_gears_CAN.log,.log,127729.0,,,success,,127729.0,0.0,84.0,1.0,147.231904,"{""1"": 146, ""2"": 772, ""4"": 27036, ""5"": 177, ""6"": 3152, ""7"": 193, ""8"": 96253}",False
+CANdid,data/raw/candid/9/gears/9_gears_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/gears/9_gears_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/indicator/9_indicator_annot.log,.log,13.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/indicator/9_indicator_CAN.log,.log,127504.0,,,success,,127504.0,0.0,84.0,1.0,146.88865,"{""1"": 146, ""2"": 771, ""4"": 26990, ""5"": 176, ""6"": 3148, ""7"": 193, ""8"": 96080}",False
+CANdid,data/raw/candid/9/indicator/9_indicator_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/indicator/9_indicator_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/lights/9_lights_annot.log,.log,10.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/lights/9_lights_CAN.log,.log,108527.0,,,success,,108527.0,0.0,84.0,1.0,125.13411,"{""1"": 124, ""2"": 657, ""4"": 22975, ""5"": 151, ""6"": 2680, ""7"": 164, ""8"": 81776}",False
+CANdid,data/raw/candid/9/lights/9_lights_GPS.log,.log,125.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/lights/9_lights_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/9/steering/9_steering_annot.log,.log,12.0,2.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/steering/9_steering_CAN.log,.log,127562.0,,,success,,127562.0,0.0,84.0,1.0,147.087093,"{""1"": 146, ""2"": 772, ""4"": 27009, ""5"": 177, ""6"": 3150, ""7"": 193, ""8"": 96115}",False
+CANdid,data/raw/candid/9/steering/9_steering_GPS.log,.log,147.0,4.0,0.0,success,,,,,,,,
+CANdid,data/raw/candid/9/steering/9_steering_meta.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/interrupts.json,.json,,,,success,,,,,,,,
+CANdid,data/raw/candid/README.md,.md,,,,success,,,,,,,,

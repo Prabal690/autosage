@@ -1,0 +1,61 @@
+# Python / virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw datasets, extracted archives & precise GPS logs (privacy + licence safety)
+vehicle gpt dataset/
+data/raw/
+data/extracted/
+data/opel_peugeot/
+data/unverified/
+data/real_replay_sample.csv
+data/sample_replay.csv
+
+# Research databases & local runtime SQLite DBs
+database/research/*.db
+database/research/*.db-wal
+database/research/*.db-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Large local binaries, model weights, optional GPL-3.0 Piper venv & wheels
+models/*.joblib
+models/*.gguf
+models/*.bin
+models/*.onnx
+models/whisper/
+models/piper/
+models/.cache/
+tools/
+*.whl
+
+# Generated local voice samples (Blizzard 2013 Lessac voice terms)
+reports/benchmarks/voice_samples/
+
+# Local backups, logs, scratch & temp artifacts
+backups/
+logs/
+*.log
+.env
+*.pem
+*.key
+
+# Stale v1 UI screenshots (keep v2 verified screenshots)
+reports/ui_screenshots/01_live_desktop.png
+reports/ui_screenshots/02_assistant_desktop.png
+reports/ui_screenshots/03_analytics_desktop.png
+reports/ui_screenshots/04_settings_desktop.png
+reports/ui_screenshots/05_anomalies_desktop.png
+reports/ui_screenshots/06_live_mobile.png
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

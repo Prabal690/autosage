@@ -1,0 +1,20 @@
+{
+  "pill_text": "LIMITED",
+  "pill_class": "health-pill pill-slate",
+  "coverage_text": "3 / 10 core",
+  "assistant_has_epistemic_label": true,
+  "settings_has_voice_ready": true,
+  "settings_has_cpu_only": true,
+  "console_errors": [],
+  "external_network_requests": [],
+  "chromium_rss_delta_mb": 231.74,
+  "chromium_rss_total_during_dashboard_mb": 1584.24,
+  "screenshots": [
+    "01_live_desktop_v2.png",
+    "02_assistant_desktop_v2.png",
+    "03_analytics_desktop_v2.png",
+    "04_anomalies_desktop_v2.png",
+    "05_settings_desktop_v2.png",
+    "06_live_mobile_v2.png"
+  ]
+}

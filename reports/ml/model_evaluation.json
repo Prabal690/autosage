@@ -1,0 +1,69 @@
+{
+  "evaluation_date": "2026-12-22",
+  "runtime_recommendation": "Deploy lean NumPy RollingAnomalyDetector (EWMA + Welford z-score + deterministic rules) in the 2 GB embedded runtime. Keep IsolationForest offline-only for research comparison because real-world fault labels are absent and scikit-learn adds ~144 MB idle RSS.",
+  "deprecated_artifacts": [
+    "models/iso_forest_off.joblib (99.6% HEV/PHEV contaminated RPM<=100 training set)",
+    "models/rf_shap_explainer.joblib (trained on synthetic jitter + global median imputation; SHAP adds ~220 MB RSS)"
+  ],
+  "opel_peugeot_eval": {
+    "split": "Opel_Peugeot session-wise (train=sessions 71,72,73 | test=session 74 peugeot_207_02)",
+    "features_used": [
+      "RPM",
+      "SPEED",
+      "ECT",
+      "MAF",
+      "IAT",
+      "LOAD_PCT"
+    ],
+    "train_rows": 20306,
+    "test_rows": 4603,
+    "real_heldout_alert_rate_pct": {
+      "note": "No fault labels exist; lower alert rate on presumed-normal driving indicates fewer false alarms.",
+      "rule_threshold": 44.28,
+      "rolling_ewma_zscore": 28.11,
+      "isolation_forest_offline": 1.8
+    },
+    "inference_ms_total": {
+      "rule_threshold": 7.2,
+      "rolling_ewma_zscore": 184.47,
+      "isolation_forest_offline": 26.55
+    },
+    "per_sample_us": {
+      "rule_threshold": 1.56,
+      "rolling_ewma_zscore": 40.08,
+      "isolation_forest_offline": 5.77
+    },
+    "SYNTHETIC_FIXTURE_ONLY_sensitivity": {
+      "rule_threshold": {
+        "total_detected_pct": 100.0,
+        "coolant_overheat_recall_pct": 100.0,
+        "maf_spike_recall_pct": 100.0
+      },
+      "rolling_ewma_zscore": {
+        "total_detected_pct": 100.0,
+        "coolant_overheat_recall_pct": 100.0,
+        "maf_spike_recall_pct": 100.0
+      },
+      "isolation_forest_offline": {
+        "total_detected_pct": 50.0,
+        "coolant_overheat_recall_pct": 0.0,
+        "maf_spike_recall_pct": 100.0
+      }
+    }
+  },
+  "ved_ice_eval": {
+    "split": "VED ICE-only vehicle-wise (train_vehicles=17 | test_vehicles=8)",
+    "features_used": [
+      "RPM",
+      "SPEED",
+      "MAF"
+    ],
+    "train_rows": 12000,
+    "test_rows": 6000,
+    "real_heldout_alert_rate_pct": {
+      "rule_threshold": 0.0,
+      "rolling_ewma_zscore": 0.08,
+      "isolation_forest_offline": 9.93
+    }
+  }
+}

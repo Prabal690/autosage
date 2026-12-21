@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSage — Offline Automotive Diagnostic AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AS</div>
+        <div>
+          <div class="brand-name">AutoSage</div>
+          <div class="brand-sub">Diagnostic AI v2</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="live">
+          <span class="nav-dot"></span>Live Dashboard
+        </button>
+        <button class="nav-item" data-view="assistant">
+          <span class="nav-dot"></span>Diagnostic Assistant
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-dot"></span>Historical Analytics
+        </button>
+        <button class="nav-item" data-view="anomalies">
+          <span class="nav-dot"></span>Anomaly Log
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-dot"></span>Settings &amp; System
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sf-row"><span class="sf-label">Mode</span><span id="sb-mode" class="badge badge-info">REPLAY</span></div>
+        <div class="sf-row"><span class="sf-label">Profile</span><span id="sb-profile" class="badge badge-muted">ECO</span></div>
+        <div class="sf-row"><span class="sf-label">Safety</span><span class="badge badge-ok">READ-ONLY</span></div>
+        <div class="sf-row"><span class="sf-label">Stream</span><span id="sb-conn" class="badge badge-muted">CONNECTING</span></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title">Live Dashboard</h1>
+          <span id="source-banner" class="source-banner">DEMONSTRATION REPLAY — NO REAL VEHICLE CONNECTED</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-pause-toggle" class="btn-secondary btn-sm" type="button">Pause Stream</button>
+          <div id="global-health-pill" class="health-pill pill-slate">
+            <span class="pill-indicator"></span>
+            <span id="global-health-text">CHECKING</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: LIVE DASHBOARD -->
+        <section class="view active" id="view-live">
+          <div class="status-strip">
+            <div class="status-card">
+              <div class="sc-label">Vehicle Health</div>
+              <div class="sc-val" id="live-health-summary">Evaluating available telemetry...</div>
+            </div>
+            <div class="status-card">
+              <div class="sc-label">Sensor Coverage</div>
+              <div class="sc-val mono" id="live-coverage">-- / 10 core</div>
+            </div>
+            <div class="status-card">
+              <div class="sc-label">Operating Context</div>
+              <div class="sc-val mono" id="live-op-state">UNKNOWN</div>
+            </div>
+            <div class="status-card">
+              <div class="sc-label">Warm-Up Guard (J1699)</div>
+              <div class="sc-val mono" id="live-warmup">--</div>
+            </div>
+            <div class="status-card">
+              <div class="sc-label">Data Freshness</div>
+              <div class="sc-val mono" id="live-freshness">LIVE</div>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-card" id="card-rpm">
+              <div class="mc-head"><span class="mc-label">Engine RPM</span><span class="mc-pid">RPM</span></div>
+              <div class="mc-val mono" id="val-RPM">N/A</div>
+              <div class="mc-unit">rpm</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-RPM"></div></div>
+            </div>
+            <div class="metric-card" id="card-speed">
+              <div class="mc-head"><span class="mc-label">Vehicle Speed</span><span class="mc-pid">SPEED</span></div>
+              <div class="mc-val mono" id="val-SPEED">N/A</div>
+              <div class="mc-unit">km/h</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-SPEED"></div></div>
+            </div>
+            <div class="metric-card" id="card-ect">
+              <div class="mc-head"><span class="mc-label">Coolant Temp</span><span class="mc-pid">ECT</span></div>
+              <div class="mc-val mono" id="val-ECT">N/A</div>
+              <div class="mc-unit">°C</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-ECT"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Intake Air Temp</span><span class="mc-pid">IAT</span></div>
+              <div class="mc-val mono" id="val-IAT">N/A</div>
+              <div class="mc-unit">°C</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-IAT"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Outside Air Temp</span><span class="mc-pid">OAT</span></div>
+              <div class="mc-val mono" id="val-OAT">N/A</div>
+              <div class="mc-unit">°C (distinct from IAT)</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-OAT"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Engine Load</span><span class="mc-pid">LOAD_PCT</span></div>
+              <div class="mc-val mono" id="val-LOAD_PCT">N/A</div>
+              <div class="mc-unit">%</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-LOAD_PCT"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Airflow</span><span class="mc-pid">MAF</span></div>
+              <div class="mc-val mono" id="val-MAF">N/A</div>
+              <div class="mc-unit">g/s</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-MAF"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Fuel Rate</span><span class="mc-pid">FUEL_RATE</span></div>
+              <div class="mc-val mono" id="val-FUEL_RATE">N/A</div>
+              <div class="mc-unit">L/h</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-FUEL_RATE"></div></div>
+            </div>
+            <div class="metric-card" id="card-vpwr">
+              <div class="mc-head"><span class="mc-label">Adapter / System Voltage</span><span class="mc-pid">VPWR</span></div>
+              <div class="mc-val mono" id="val-VPWR">N/A</div>
+              <div class="mc-unit">V</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-VPWR"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Short Fuel Trim B1</span><span class="mc-pid">SHRTFT1</span></div>
+              <div class="mc-val mono" id="val-SHRTFT1">N/A</div>
+              <div class="mc-unit">%</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-SHRTFT1"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Long Fuel Trim B1</span><span class="mc-pid">LONGFT1</span></div>
+              <div class="mc-val mono" id="val-LONGFT1">N/A</div>
+              <div class="mc-unit">%</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-LONGFT1"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="mc-head"><span class="mc-label">Manifold Pressure</span><span class="mc-pid">MAP</span></div>
+              <div class="mc-val mono" id="val-MAP">N/A</div>
+              <div class="mc-unit">kPa</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-MAP"></div></div>
+            </div>
+          </div>
+
+          <p class="footnote">
+            Values reported as <strong>N/A</strong> are genuinely absent from the active source and are never fabricated as zero.
+            Incomplete telemetry cannot confirm a vehicle is safe to operate.
+          </p>
+        </section>
+
+        <!-- VIEW 2: DIAGNOSTIC ASSISTANT -->
+        <section class="view" id="view-assistant">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Evidence-Grounded Diagnostic Assistant</h2>
+                <p class="muted">Deterministic rules &amp; SQLite FTS5 compute facts; optional local SLM narrates verified values only.</p>
+              </div>
+              <span id="assist-backend-badge" class="badge badge-info">READY</span>
+            </div>
+
+            <div class="quick-row">
+              <button class="chip-btn" data-q="What is the current health status of the vehicle?">Vehicle Status</button>
+              <button class="chip-btn" data-q="Explain active DTC P0171 if present.">Explain P0171</button>
+              <button class="chip-btn" data-q="Is there an overheating risk right now?">Coolant Check</button>
+              <button class="chip-btn" data-q="Why is my glovebox rattling?">Test Abstention</button>
+            </div>
+
+            <form id="chat-form" class="chat-bar">
+              <input id="chat-input" type="text" placeholder="Ask about a sensor reading, trend, warning, or DTC (e.g. P0217, P0171)..." autocomplete="off" />
+              <button type="submit" class="btn-primary">Analyze</button>
+            </form>
+          </div>
+
+          <div id="assistant-history" class="history-stack">
+            <article class="diag-card">
+              <div class="dc-head">
+                <div class="dc-tags">
+                  <span class="badge badge-info">SYSTEM</span>
+                  <span class="badge badge-muted">NO CONFIRMED FAULTS</span>
+                </div>
+              </div>
+              <p class="dc-body">Ask a diagnostic question above. Severe conditions (overheat, oil pressure, brake/ABS, critical voltage) always return fixed non-model safety warnings. All SLM numbers are checked against verified sensor facts.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 3: HISTORICAL ANALYTICS -->
+        <section class="view" id="view-analytics">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Historical Sensor Analytics</h2>
+                <p class="muted" id="trend-semantics">Deterministic SQLite aggregation over active session telemetry.</p>
+              </div>
+              <div class="controls-inline">
+                <label class="ctrl-label">Sensor
+                  <select id="trend-pid">
+                    <option value="RPM">RPM</option>
+                    <option value="SPEED">SPEED</option>
+                    <option value="MAF">MAF</option>
+                    <option value="ECT">ECT</option>
+                    <option value="IAT">IAT</option>
+                    <option value="MAP">MAP</option>
+                    <option value="VPWR">VPWR</option>
+                    <option value="LOAD_PCT">LOAD_PCT</option>
+                    <option value="FUEL_RATE">FUEL_RATE</option>
+                    <option value="SHRTFT1">SHRTFT1</option>
+                    <option value="LONGFT1">LONGFT1</option>
+                  </select>
+                </label>
+                <label class="ctrl-label">Window
+                  <select id="trend-days">
+                    <option value="1">24 Hours</option>
+                    <option value="7">7 Days</option>
+                    <option value="14" selected>14 Days</option>
+                  </select>
+                </label>
+                <button id="btn-refresh-trend" class="btn-secondary btn-sm" type="button">Refresh</button>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box"><span class="sb-lbl">Samples</span><span class="sb-val mono" id="st-count">0</span></div>
+              <div class="stat-box"><span class="sb-lbl">Minimum</span><span class="sb-val mono" id="st-min">N/A</span></div>
+              <div class="stat-box"><span class="sb-lbl">Maximum</span><span class="sb-val mono" id="st-max">N/A</span></div>
+              <div class="stat-box"><span class="sb-lbl">Mean</span><span class="sb-val mono" id="st-avg">N/A</span></div>
+              <div class="stat-box"><span class="sb-lbl">Delta</span><span class="sb-val mono" id="st-delta">N/A</span></div>
+            </div>
+
+            <div class="chart-wrap">
+              <svg id="trend-svg" viewBox="0 0 800 220" preserveAspectRatio="none"></svg>
+              <div id="trend-empty" class="chart-empty hidden">No non-NULL samples recorded for this sensor in the selected window.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: ANOMALY LOG -->
+        <section class="view" id="view-anomalies">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Anomaly &amp; Event Log</h2>
+                <p class="muted">Statistical deviations are flagged separately from confirmed mechanical faults.</p>
+              </div>
+              <button id="btn-refresh-history" class="btn-secondary btn-sm" type="button">Refresh Log</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Severity</th>
+                    <th>Source</th>
+                    <th>Context</th>
+                    <th>Sensor Evidence</th>
+                    <th>Explanation</th>
+                  </tr>
+                </thead>
+                <tbody id="anomaly-tbody">
+                  <tr><td colspan="6" class="muted center">No anomalies logged yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Active &amp; Historical DTC Records</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Status</th>
+                    <th>Severity</th>
+                    <th>Meaning (Local Table)</th>
+                    <th>Detected</th>
+                  </tr>
+                </thead>
+                <tbody id="dtc-tbody">
+                  <tr><td colspan="5" class="muted center">No DTCs recorded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SETTINGS & SYSTEM STATUS -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <div class="panel">
+              <h3>Resource-Adaptive Profile</h3>
+              <div class="form-row">
+                <label class="ctrl-label" for="sel-profile">Active Profile</label>
+                <select id="sel-profile">
+                  <option value="auto">Auto (Detect Effective Limits)</option>
+                  <option value="minimal">Minimal (Rules + Templates Only)</option>
+                  <option value="eco">Eco (Qwen3-0.6B, Sequential, 2048 ctx)</option>
+                  <option value="balanced">Balanced (Warm SLM, 2048 ctx)</option>
+                  <option value="performance">Performance (4096 ctx)</option>
+                  <option value="headless">Headless (API / Benchmark)</option>
+                </select>
+                <button id="btn-apply-profile" class="btn-primary btn-sm" type="button">Apply</button>
+              </div>
+              <div class="kv-grid" id="sys-kv-grid"></div>
+            </div>
+
+            <div class="panel">
+              <h3>Replay Source &amp; Simulation Controls</h3>
+              <p class="sim-notice">Simulation controls apply strictly to offline Replay Mode. AutoSage never transmits write or fault commands to a real vehicle.</p>
+              <div class="form-row">
+                <label class="ctrl-label" for="sel-replay">Replay CSV</label>
+                <select id="sel-replay"></select>
+                <button id="btn-apply-replay" class="btn-secondary btn-sm" type="button">Switch</button>
+              </div>
+              <div class="injector-row">
+                <button class="btn-fault btn-crit" data-fault="coolant">Simulate Overheat (ECT)</button>
+                <button class="btn-fault btn-warn" data-fault="fuel">Simulate Fuel Fault</button>
+                <button class="btn-fault btn-warn" data-fault="lorenz">Simulate Chaos Drop</button>
+                <button class="btn-fault btn-neutral" data-fault="clear">Reset Simulation</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Memory &amp; Runtime Telemetry</h3>
+            <div class="stat-row">
+              <div class="stat-box"><span class="sb-lbl">App RSS</span><span class="sb-val mono" id="sys-app-rss">--</span></div>
+              <div class="stat-box"><span class="sb-lbl">SLM RSS</span><span class="sb-val mono" id="sys-slm-rss">--</span></div>
+              <div class="stat-box"><span class="sb-lbl">Combined RSS</span><span class="sb-val mono" id="sys-tot-rss">--</span></div>
+              <div class="stat-box"><span class="sb-lbl">Host Pressure</span><span class="sb-val mono" id="sys-pressure">--</span></div>
+              <div class="stat-box"><span class="sb-lbl">KB Docs (FTS5)</span><span class="sb-val mono" id="sys-kb-docs">--</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

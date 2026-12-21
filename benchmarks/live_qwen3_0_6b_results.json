@@ -1,0 +1,108 @@
+{
+  "mode": "LIVE_GGUF_LLAMA_SERVER",
+  "host_note": "Measured on Windows 11 x86-64 laptop (Ryzen 7 4800H) \u2014 NOT ARM64 Raspberry Pi",
+  "model_file": "Qwen3-0.6B-Q4_K_M.gguf",
+  "model_size_mb": 378.33,
+  "server_binary": "llama-server.exe",
+  "n_ctx": 2048,
+  "threads": 8,
+  "max_tokens": 180,
+  "model_load_ms": 1820.64,
+  "server_idle_rss_after_load_mb": 887.93,
+  "server_peak_rss_during_gen_mb": 1025.61,
+  "voice_stt_tts_measurement": "UNMEASURED (whisper-cli and piper binaries not installed on host)",
+  "averages": {
+    "thinking_off": {
+      "avg_ttft_ms": 712.76,
+      "avg_e2e_latency_ms": 1464.34,
+      "avg_gen_tok_s": 50.99,
+      "avg_streamed_tokens": 38.33,
+      "number_guard_pass_rate_pct": 100.0
+    },
+    "thinking_on": {
+      "avg_ttft_ms": 589.37,
+      "avg_e2e_latency_ms": 3908.98,
+      "avg_gen_tok_s": 53.31,
+      "avg_streamed_tokens": 177.33,
+      "number_guard_pass_rate_pct": 100.0
+    }
+  },
+  "queries": {
+    "thinking_off": [
+      {
+        "query": "coolant_p0217_narration",
+        "ttft_ms": 770.64,
+        "e2e_latency_ms": 1635.73,
+        "streamed_tokens": 31,
+        "gen_tok_s": 34.68,
+        "peak_rss_mb": 901.4,
+        "cpu_pct_approx": 568.4,
+        "number_guard_ok": true,
+        "ungrounded_numbers": [],
+        "output_preview": "Verdict: P0217  \nEvidence: Engine Coolant Overtemperature Condition, MAJOR  \nNext Step: Check coolant temperature sensor and system."
+      },
+      {
+        "query": "lean_p0171_narration",
+        "ttft_ms": 794.48,
+        "e2e_latency_ms": 1714.25,
+        "streamed_tokens": 55,
+        "gen_tok_s": 58.71,
+        "peak_rss_mb": 919.29,
+        "cpu_pct_approx": 653.5,
+        "number_guard_ok": true,
+        "ungrounded_numbers": [],
+        "output_preview": "Verdict: The engine is experiencing a lean condition in Bank 1, likely due to insufficient fuel supply.  \nEvidence: P0171 indicates a system too lean in Bank 1.  \nNext Step: Check fuel pressure and adjust the fuel system as needed."
+      },
+      {
+        "query": "voltage_p0562_narration",
+        "ttft_ms": 573.17,
+        "e2e_latency_ms": 1043.04,
+        "streamed_tokens": 29,
+        "gen_tok_s": 59.59,
+        "peak_rss_mb": 940.9,
+        "cpu_pct_approx": 681.6,
+        "number_guard_ok": true,
+        "ungrounded_numbers": [],
+        "output_preview": "Verdict: P0562  \nEvidence: System Voltage Low, MAJOR  \nNext Step: Check battery voltage and system power supply."
+      }
+    ],
+    "thinking_on": [
+      {
+        "query": "coolant_p0217_narration",
+        "ttft_ms": 573.62,
+        "e2e_latency_ms": 3641.66,
+        "streamed_tokens": 178,
+        "gen_tok_s": 57.69,
+        "peak_rss_mb": 958.04,
+        "cpu_pct_approx": 756.9,
+        "number_guard_ok": true,
+        "ungrounded_numbers": [],
+        "output_preview": "Okay, let's see. The user is asking why there's a coolant warning. The verified facts payload includes the Active DTC P0217, which is Engine Coolant Overtemperature Condition, MAJOR. So, the main reason is the coolant overheating. \n\nNext, the Live PIDs are ECT"
+      },
+      {
+        "query": "lean_p0171_narration",
+        "ttft_ms": 610.8,
+        "e2e_latency_ms": 3985.08,
+        "streamed_tokens": 178,
+        "gen_tok_s": 52.46,
+        "peak_rss_mb": 991.28,
+        "cpu_pct_approx": 759.9,
+        "number_guard_ok": true,
+        "ungrounded_numbers": [],
+        "output_preview": "Okay, the user is asking why their idle is rough. Let me check the facts provided.\n\nFirst, the Active DTC is P0171, which refers to System Too Lean Bank 1, MINOR. That means the engine might not be getting enough fuel. The Live PIDs include SHRTFT1=18.5, LONGF"
+      },
+      {
+        "query": "voltage_p0562_narration",
+        "ttft_ms": 583.69,
+        "e2e_latency_ms": 4100.19,
+        "streamed_tokens": 176,
+        "gen_tok_s": 49.77,
+        "peak_rss_mb": 1025.61,
+        "cpu_pct_approx": 751.5,
+        "number_guard_ok": true,
+        "ungrounded_numbers": [],
+        "output_preview": "Okay, the user is asking why their dashboard lights are dim. Let me check the facts provided.\n\nFirst, the active DTC is P0562, which says System Voltage Low, MAJOR. That's probably related to the battery. The Live PIDs include VPWR=10.8, which is voltage. The "
+      }
+    ]
+  }
+}

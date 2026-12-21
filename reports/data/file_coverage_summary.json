@@ -1,0 +1,34 @@
+{
+  "total_registered_sources": 350,
+  "counts_by_class": {
+    "complete": 136,
+    "metadata_or_doc": 78,
+    "sampled": 126,
+    "overlapping": 10
+  },
+  "counts_by_dataset": {
+    "AutoSense": {
+      "complete": 2,
+      "metadata_or_doc": 1
+    },
+    "CANdid": {
+      "complete": 128,
+      "sampled": 70,
+      "metadata_or_doc": 73,
+      "overlapping": 10
+    },
+    "Opel_Corsa_D": {
+      "sampled": 2,
+      "complete": 2,
+      "metadata_or_doc": 2
+    },
+    "Opel_Peugeot": {
+      "complete": 4
+    },
+    "VED": {
+      "metadata_or_doc": 2,
+      "sampled": 54
+    }
+  },
+  "report_csv": "reports\\data\\file_coverage_report.csv"
+}

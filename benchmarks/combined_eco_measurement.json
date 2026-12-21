@@ -1,0 +1,40 @@
+{
+  "mode": "COMBINED_APP_PLUS_LLAMA_SERVER_MEASURED",
+  "host": "Windows 11 x86-64 laptop (Ryzen 7 4800H) \u2014 NOT ARM64 Raspberry Pi",
+  "eco_config_context_length": 2048,
+  "eco_config_thinking_mode_default": false,
+  "app_idle_rss_before_slm_mb": 67.2,
+  "app_rss_with_testclient_mb": 73.05,
+  "llama_server_rss_mb": 1076.84,
+  "peak_combined_app_plus_slm_rss_mb": 1150.02,
+  "raspberry_pi_2gb_estimate_note": "ESTIMATED ONLY (not measured on ARM64 hardware): ~1,000-1,150 MB combined RSS at n_ctx=2048 leaves ~850-1,000 MB for Linux OS + Chromium kiosk (<150 MB) + page cache on a 2 GB Pi; recommend testing n_ctx=512-1024 and quantized KV cache (-ctk q8_0) on physical Pi.",
+  "queries": [
+    {
+      "query": "Why is my idle rough?",
+      "mode": "KNOWLEDGE_BASE",
+      "backend": "llama_server",
+      "thinking_mode": false,
+      "number_guard_fallback": false,
+      "rejected_reasons": [],
+      "e2e_ms": 6203.73
+    },
+    {
+      "query": "What does P0171 mean for my current fuel trims?",
+      "mode": "KNOWLEDGE_BASE",
+      "backend": "llama_server",
+      "thinking_mode": false,
+      "number_guard_fallback": false,
+      "rejected_reasons": [],
+      "e2e_ms": 6980.13
+    },
+    {
+      "query": "What should I inspect first for this lean condition?",
+      "mode": "KNOWLEDGE_BASE",
+      "backend": "llama_server",
+      "thinking_mode": false,
+      "number_guard_fallback": false,
+      "rejected_reasons": [],
+      "e2e_ms": 3463.22
+    }
+  ]
+}

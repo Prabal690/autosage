@@ -1,0 +1,110 @@
+profiles:
+  minimal:
+    max_ram_gb: 1.5
+    min_free_ram_mb: 120
+    slm_enabled: false
+    ui_enabled: true
+    slm:
+      model_name: "Qwen3-0.6B"
+      quant: "Q4_K_M"
+      context_length: 512
+      thinking_mode_default: false
+      temperature: 0.2
+      presence_penalty: 1.1
+    retrieval:
+      fts_top_k: 2
+    voice:
+      whisper_model: "tiny.en"
+      piper_voice: "en_US-lessac-low"
+      wake_word_enabled: false
+    memory_strategy: "template_only"   # Zero SLM load; deterministic rules + templates only
+
+  eco:
+    max_ram_gb: 2.5
+    min_free_ram_mb: 900
+    slm_enabled: true
+    ui_enabled: true
+    slm:
+      model_name: "Qwen3-0.6B"
+      quant: "Q4_K_M"
+      context_length: 2048             # Aligned with measured combined benchmark
+      thinking_mode_default: false     # Measured 2.67x slower when enabled
+      temperature: 0.2
+      presence_penalty: 1.2
+    retrieval:
+      fts_top_k: 3
+    voice:
+      whisper_model: "tiny.en"
+      piper_voice: "en_US-lessac-low"
+      wake_word_enabled: false         # Push-to-Talk optional to save RAM/CPU
+    memory_strategy: "sequential"      # Unload Whisper -> run SLM -> unload -> run Piper
+
+  balanced:
+    max_ram_gb: 5.5
+    min_free_ram_mb: 1200
+    slm_enabled: true
+    ui_enabled: true
+    slm:
+      model_name: "Qwen3-0.6B"
+      quant: "Q4_K_M"
+      context_length: 2048
+      thinking_mode_default: false
+      temperature: 0.3
+      presence_penalty: 1.2
+    retrieval:
+      fts_top_k: 5
+    voice:
+      whisper_model: "base.en"
+      piper_voice: "en_US-lessac-medium"
+      wake_word_enabled: false
+    memory_strategy: "warm_slm"        # Keep SLM resident; voice spawns transiently
+
+  performance:
+    max_ram_gb: 999.0
+    min_free_ram_mb: 1500
+    slm_enabled: true
+    ui_enabled: true
+    slm:
+      model_name: "Qwen3-0.6B"         # Uses Qwen3-0.6B by default; Qwen3-4B optional if downloaded
+      quant: "Q4_K_M"
+      context_length: 4096
+      thinking_mode_default: false
+      temperature: 0.3
+      presence_penalty: 1.2
+    retrieval:
+      fts_top_k: 6
+    voice:
+      whisper_model: "small.en"
+      piper_voice: "en_US-lessac-high"
+      wake_word_enabled: true
+    memory_strategy: "concurrent"
+
+  headless:
+    max_ram_gb: 999.0
+    min_free_ram_mb: 800
+    slm_enabled: true
+    ui_enabled: false                  # API & benchmark mode only — no UI initialization
+    slm:
+      model_name: "Qwen3-0.6B"
+      quant: "Q4_K_M"
+      context_length: 2048
+      thinking_mode_default: false
+      temperature: 0.2
+      presence_penalty: 1.2
+    retrieval:
+      fts_top_k: 3
+    voice:
+      whisper_model: "tiny.en"
+      piper_voice: "en_US-lessac-low"
+      wake_word_enabled: false
+    memory_strategy: "warm_slm"
+
+runtime:
+  models_dir: "models"
+  llama_server_bin: "llama-server"
+  whisper_cli_bin: "whisper-cli"
+  piper_bin: "piper"
+  embedding_dim: 128
+  warmup_guard_seconds: 30
+  default_host: "127.0.0.1"
+  default_port: 8000

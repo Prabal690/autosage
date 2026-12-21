@@ -1,0 +1,11 @@
+vehicle_id,make,model,year,fuel_type,transmission,start_type
+1,Holden,Astra,2018,Petrol,Auto,Key
+2,Mazda,CX-3 Maxx Sport,2017,Petrol,Auto,Push-to-start
+3,Subaru,Impreza,2012,Petrol,Auto,Key
+4,Holden,Barina TM,2012,Petrol,Auto,Key
+5,Holden,JH Cruze,2012,Petrol,Auto,Key
+6,Subaru,Impreza,2012,Petrol,Auto,Key
+7,Mazda,CX-5,2013,Petrol,Auto,Push-to-start
+8,Mazda,CX-5,2014,Petrol,Auto,Push-to-start
+9,Toyota,Yaris,2016,Petrol,Auto,Key
+10,Holden,Barina,2012,Petrol,Manual,Key

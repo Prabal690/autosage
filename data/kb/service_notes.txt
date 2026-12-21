@@ -1,0 +1,28 @@
+# AutoSage Starter Troubleshooting Notes (UNVERIFIED — NOT OEM Documentation)
+
+NOTICE: This file is an AI-authored starter reference provided solely for offline
+development, FTS5 retrieval testing, and Replay Mode demonstrations. It is NOT
+authoritative SAE, ISO, or OEM service documentation. Always consult the vehicle
+manufacturer's official service manual before performing repairs.
+
+## Cooling System & Overheating
+Normal warmed-up engine coolant temperature (ECT) is roughly 85°C to 103°C on typical ICE vehicles.
+ECT above 105°C warrants monitoring cooling fan operation and coolant level when cool.
+ECT above 110°C (P0217) is a critical overheat condition: pull over safely and turn off the engine immediately.
+
+## Fuel Trim & Air Metering
+Short-term fuel trim (SHRTFT1) and long-term fuel trim (LONGFT1) typically remain near -10% to +10%.
+Sustained positive fuel trims above +15% indicate a lean condition (P0171): inspect intake ducting for vacuum leaks, dirty MAF sensor, or low fuel rail pressure.
+Sustained negative fuel trims below -15% indicate a rich condition (P0172): inspect leaking injectors or stuck EVAP purge valve.
+
+## Electrical & Charging System
+With engine running, charging voltage (VPWR or OBD adapter voltage) is typically 13.5V to 14.6V.
+Note: OBD adapter voltage does not always match exact ECU supply voltage under load.
+Voltage below 11.2V running indicates charging failure (P0562); above 15.6V indicates overvoltage risk (P0563).
+
+## Engine-Off Interpretation & Hybrids
+On ICE vehicles, RPM == 0 usually indicates engine stopped (key-on or cranking).
+On HEV, PHEV, and EV vehicles, RPM == 0 commonly occurs while driving on electric propulsion and MUST NOT be labeled ignition-off or an engine fault.
+
+## Warm-Up Guard (SAE J1699)
+During the first 30 seconds after engine crank, elevated idle RPM and open-loop fuel enrichment are normal; anomaly alerts are suppressed during this window.

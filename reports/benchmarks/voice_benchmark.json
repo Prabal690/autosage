@@ -1,0 +1,62 @@
+{
+  "availability": {
+    "whisper_bin_found": true,
+    "whisper_model_found": true,
+    "whisper_ready": true,
+    "whisper_bin": "tools/whisper/Release/whisper-cli.exe",
+    "whisper_model_path": "models/whisper/ggml-tiny.en.bin",
+    "piper_bin_found": true,
+    "piper_model_found": true,
+    "piper_ready": true,
+    "piper_bin": "tools/piper/venv/Scripts/piper.exe",
+    "piper_model_path": "models/piper/en_US-lessac-low.onnx",
+    "voice_ready": true,
+    "wake_word_enabled": false,
+    "wake_word_active": false
+  },
+  "prompt_text": "What is the current health status of the vehicle?",
+  "piper_tts": {
+    "model": "en_US-lessac-low.onnx",
+    "version": "OHF-Voice/piper1-gpl v1.9.2 (isolated GPL venv)",
+    "exit_code": 0,
+    "latency_ms": 3145.82,
+    "peak_rss_mb": 4.49,
+    "output_wav_bytes": 78892,
+    "sample_rate_hz": 16000,
+    "duration_s": 2.46,
+    "peak_process_tree_rss_mb": 188.26,
+    "tree_measurement_note": "Previous 4.49 MB was venv piper.exe wrapper stub only; peak_process_tree_rss_mb includes child python.exe + onnxruntime.",
+    "tree_bench_latency_ms": 1439.47
+  },
+  "whisper_stt": {
+    "model": "ggml-tiny.en.bin",
+    "version": "ggml-org/whisper.cpp b5130 Windows x64 CPU",
+    "exit_code": 0,
+    "latency_ms": 929.28,
+    "peak_rss_mb": 192.4,
+    "transcribed_text": "What is the current health status of the vehicle?",
+    "pipeline_wrapper_text": "What is the current health status of the vehicle?",
+    "pipeline_wrapper_backend": "whisper.cpp"
+  },
+  "reply_tts_wrapper": {
+    "wav_path": "reports/benchmarks/voice_samples/test_reply_piper.wav",
+    "backend": "piper",
+    "voice": "en_US-lessac-low"
+  },
+  "sequential_active_residents_after": [],
+  "lifecycle_log": [
+    "acquire:piper",
+    "release:piper",
+    "acquire:whisper",
+    "release:whisper",
+    "acquire:whisper",
+    "release:whisper",
+    "acquire:piper",
+    "release:piper"
+  ],
+  "missing_model_fallback": {
+    "stt_backend": "whisper_unavailable",
+    "tts_backend": "pcm_tone_fallback"
+  },
+  "live_microphone_test": "NOT TESTED (requires explicit user permission for microphone access)"
+}

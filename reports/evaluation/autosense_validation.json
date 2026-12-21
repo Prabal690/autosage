@@ -1,0 +1,451 @@
+{
+  "dataset": "AutoSense-Data (DOI: 10.6084/m9.figshare.35212381.v1)",
+  "units_corrected_from_cbf": true,
+  "total_rows": 152315,
+  "deduplicated_rows": 35205,
+  "duplicate_rows_pct": 76.89,
+  "train_rows": 118477,
+  "test_rows": 33838,
+  "vehicles_count": 8,
+  "label_definition": "has_active_dtc (1 = vehicle logged >=1 active DTC other than P0000; 0 = zero active DTCs reported). NOT confirmed mechanical component failure.",
+  "leakage_findings": [
+    "All 8 vehicles appear in both official MASTER_TRAIN_X.xlsx and MASTER_TEST_X.xlsx (within-vehicle split).",
+    "3.95% (1,335 / 33,838) of official test rows match a training row identically.",
+    "Kia Sportage (2017) has AAT 50.0-52.8 degC (122-127 degF), acting as a trivial vehicle-ID shortcut.",
+    "Peugeot Expert (2014) is 100% stationary idle (VSS=0, RPM 742-758, MAF=0.03 lb/s); README P1351 absent from XLSX."
+  ],
+  "official_split_within_vehicle_LEAKY": {
+    "logistic_regression": {
+      "n": 33838,
+      "pos": 20802,
+      "neg": 13036,
+      "accuracy": 0.7977,
+      "balanced_accuracy": 0.8132,
+      "precision": 0.9092,
+      "recall": 0.7453,
+      "f1": 0.8191,
+      "false_alert_rate": 0.1188,
+      "confusion_matrix": {
+        "tn": 11487,
+        "fp": 1549,
+        "fn": 5298,
+        "tp": 15504
+      },
+      "artifact_size_kb": 1.1,
+      "load_rss_delta_mb": 0.02,
+      "batch_pred_ms_per_sample": 0.00108
+    },
+    "random_forest": {
+      "n": 33838,
+      "pos": 20802,
+      "neg": 13036,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alert_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 13036,
+        "fp": 0,
+        "fn": 0,
+        "tp": 20802
+      },
+      "artifact_size_kb": 142.38,
+      "load_rss_delta_mb": 1.07,
+      "batch_pred_ms_per_sample": 0.02713
+    },
+    "gradient_boosting": {
+      "n": 33838,
+      "pos": 20802,
+      "neg": 13036,
+      "accuracy": 0.9484,
+      "balanced_accuracy": 0.933,
+      "precision": 0.9226,
+      "recall": 1.0,
+      "f1": 0.9597,
+      "false_alert_rate": 0.1339,
+      "confusion_matrix": {
+        "tn": 11290,
+        "fp": 1746,
+        "fn": 0,
+        "tp": 20802
+      },
+      "artifact_size_kb": 27.77,
+      "load_rss_delta_mb": 0.03,
+      "batch_pred_ms_per_sample": 0.00204
+    },
+    "isolation_forest_unsupervised": {
+      "n": 33838,
+      "pos": 20802,
+      "neg": 13036,
+      "accuracy": 0.5869,
+      "balanced_accuracy": 0.6492,
+      "precision": 0.8834,
+      "recall": 0.378,
+      "f1": 0.5294,
+      "false_alert_rate": 0.0796,
+      "confusion_matrix": {
+        "tn": 11998,
+        "fp": 1038,
+        "fn": 12939,
+        "tp": 7863
+      },
+      "artifact_size_kb": 349.81,
+      "load_rss_delta_mb": 0.66,
+      "batch_pred_ms_per_sample": 0.01519
+    }
+  },
+  "lovo_vehicle_disjoint_dedup": {
+    "logistic_regression": {
+      "aggregate": {
+        "n": 35205,
+        "pos": 24666,
+        "neg": 10539,
+        "accuracy": 0.2487,
+        "balanced_accuracy": 0.2276,
+        "precision": 0.4428,
+        "recall": 0.28,
+        "f1": 0.3431,
+        "false_alert_rate": 0.8247,
+        "confusion_matrix": {
+          "tn": 1847,
+          "fp": 8692,
+          "fn": 17759,
+          "tp": 6907
+        }
+      },
+      "per_vehicle": {
+        "autosense_kia_sportage_2017": {
+          "n_dedup": 6545,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.2367,
+          "vehicle_accuracy": 0.2367
+        },
+        "autosense_nodtc_run_2": {
+          "n_dedup": 3587,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.8269,
+          "vehicle_accuracy": 0.1731
+        },
+        "autosense_citroen_berlingo_2014": {
+          "n_dedup": 6390,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.2138,
+          "vehicle_accuracy": 0.2138
+        },
+        "autosense_nodtc_run_4": {
+          "n_dedup": 1672,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.2667,
+          "vehicle_accuracy": 0.7333
+        },
+        "autosense_peugeot_2008_2022": {
+          "n_dedup": 4447,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.8154,
+          "vehicle_accuracy": 0.8154
+        },
+        "autosense_chevrolet_captiva_2011": {
+          "n_dedup": 6103,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.0097,
+          "vehicle_accuracy": 0.0097
+        },
+        "autosense_peugeot_expert_2014": {
+          "n_dedup": 1181,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.2599,
+          "vehicle_accuracy": 0.2599
+        },
+        "autosense_nodtc_run_8": {
+          "n_dedup": 5280,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 1.0,
+          "vehicle_accuracy": 0.0
+        }
+      }
+    },
+    "random_forest": {
+      "aggregate": {
+        "n": 35205,
+        "pos": 24666,
+        "neg": 10539,
+        "accuracy": 0.3336,
+        "balanced_accuracy": 0.2592,
+        "precision": 0.5291,
+        "recall": 0.4446,
+        "f1": 0.4832,
+        "false_alert_rate": 0.9262,
+        "confusion_matrix": {
+          "tn": 778,
+          "fp": 9761,
+          "fn": 13700,
+          "tp": 10966
+        }
+      },
+      "per_vehicle": {
+        "autosense_kia_sportage_2017": {
+          "n_dedup": 6545,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.5338,
+          "vehicle_accuracy": 0.5338
+        },
+        "autosense_nodtc_run_2": {
+          "n_dedup": 3587,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.9908,
+          "vehicle_accuracy": 0.0092
+        },
+        "autosense_citroen_berlingo_2014": {
+          "n_dedup": 6390,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.1975,
+          "vehicle_accuracy": 0.1975
+        },
+        "autosense_nodtc_run_4": {
+          "n_dedup": 1672,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.5544,
+          "vehicle_accuracy": 0.4456
+        },
+        "autosense_peugeot_2008_2022": {
+          "n_dedup": 4447,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.9217,
+          "vehicle_accuracy": 0.9217
+        },
+        "autosense_chevrolet_captiva_2011": {
+          "n_dedup": 6103,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.1524,
+          "vehicle_accuracy": 0.1524
+        },
+        "autosense_peugeot_expert_2014": {
+          "n_dedup": 1181,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 1.0,
+          "vehicle_accuracy": 1.0
+        },
+        "autosense_nodtc_run_8": {
+          "n_dedup": 5280,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 1.0,
+          "vehicle_accuracy": 0.0
+        }
+      }
+    },
+    "gradient_boosting": {
+      "aggregate": {
+        "n": 35205,
+        "pos": 24666,
+        "neg": 10539,
+        "accuracy": 0.3468,
+        "balanced_accuracy": 0.2717,
+        "precision": 0.5398,
+        "recall": 0.4588,
+        "f1": 0.496,
+        "false_alert_rate": 0.9154,
+        "confusion_matrix": {
+          "tn": 892,
+          "fp": 9647,
+          "fn": 13349,
+          "tp": 11317
+        }
+      },
+      "per_vehicle": {
+        "autosense_kia_sportage_2017": {
+          "n_dedup": 6545,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.576,
+          "vehicle_accuracy": 0.576
+        },
+        "autosense_nodtc_run_2": {
+          "n_dedup": 3587,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 1.0,
+          "vehicle_accuracy": 0.0
+        },
+        "autosense_citroen_berlingo_2014": {
+          "n_dedup": 6390,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.2413,
+          "vehicle_accuracy": 0.2413
+        },
+        "autosense_nodtc_run_4": {
+          "n_dedup": 1672,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.4665,
+          "vehicle_accuracy": 0.5335
+        },
+        "autosense_peugeot_2008_2022": {
+          "n_dedup": 4447,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.9773,
+          "vehicle_accuracy": 0.9773
+        },
+        "autosense_chevrolet_captiva_2011": {
+          "n_dedup": 6103,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.1655,
+          "vehicle_accuracy": 0.1655
+        },
+        "autosense_peugeot_expert_2014": {
+          "n_dedup": 1181,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.5495,
+          "vehicle_accuracy": 0.5495
+        },
+        "autosense_nodtc_run_8": {
+          "n_dedup": 5280,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 1.0,
+          "vehicle_accuracy": 0.0
+        }
+      }
+    },
+    "isolation_forest_unsupervised": {
+      "aggregate": {
+        "n": 35205,
+        "pos": 24666,
+        "neg": 10539,
+        "accuracy": 0.344,
+        "balanced_accuracy": 0.3102,
+        "precision": 0.5439,
+        "recall": 0.3944,
+        "f1": 0.4572,
+        "false_alert_rate": 0.774,
+        "confusion_matrix": {
+          "tn": 2382,
+          "fp": 8157,
+          "fn": 14938,
+          "tp": 9728
+        }
+      },
+      "per_vehicle": {
+        "autosense_kia_sportage_2017": {
+          "n_dedup": 6545,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.8153,
+          "vehicle_accuracy": 0.8153
+        },
+        "autosense_nodtc_run_2": {
+          "n_dedup": 3587,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.7204,
+          "vehicle_accuracy": 0.2796
+        },
+        "autosense_citroen_berlingo_2014": {
+          "n_dedup": 6390,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.218,
+          "vehicle_accuracy": 0.218
+        },
+        "autosense_nodtc_run_4": {
+          "n_dedup": 1672,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.3792,
+          "vehicle_accuracy": 0.6208
+        },
+        "autosense_peugeot_2008_2022": {
+          "n_dedup": 4447,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.1275,
+          "vehicle_accuracy": 0.1275
+        },
+        "autosense_chevrolet_captiva_2011": {
+          "n_dedup": 6103,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.3985,
+          "vehicle_accuracy": 0.3985
+        },
+        "autosense_peugeot_expert_2014": {
+          "n_dedup": 1181,
+          "true_has_active_dtc": 1,
+          "predicted_positive_rate": 0.0,
+          "vehicle_accuracy": 0.0
+        },
+        "autosense_nodtc_run_8": {
+          "n_dedup": 5280,
+          "true_has_active_dtc": 0,
+          "predicted_positive_rate": 0.9354,
+          "vehicle_accuracy": 0.0646
+        }
+      }
+    }
+  },
+  "lovo_ablation_no_AAT_BARO": {
+    "logistic_regression": {
+      "n": 35205,
+      "pos": 24666,
+      "neg": 10539,
+      "accuracy": 0.3233,
+      "balanced_accuracy": 0.2956,
+      "precision": 0.5246,
+      "recall": 0.3647,
+      "f1": 0.4303,
+      "false_alert_rate": 0.7735,
+      "confusion_matrix": {
+        "tn": 2387,
+        "fp": 8152,
+        "fn": 15670,
+        "tp": 8996
+      }
+    },
+    "random_forest": {
+      "n": 35205,
+      "pos": 24666,
+      "neg": 10539,
+      "accuracy": 0.4249,
+      "balanced_accuracy": 0.3394,
+      "precision": 0.5968,
+      "recall": 0.5525,
+      "f1": 0.5738,
+      "false_alert_rate": 0.8738,
+      "confusion_matrix": {
+        "tn": 1330,
+        "fp": 9209,
+        "fn": 11037,
+        "tp": 13629
+      }
+    },
+    "gradient_boosting": {
+      "n": 35205,
+      "pos": 24666,
+      "neg": 10539,
+      "accuracy": 0.4064,
+      "balanced_accuracy": 0.3311,
+      "precision": 0.5863,
+      "recall": 0.5187,
+      "f1": 0.5504,
+      "false_alert_rate": 0.8564,
+      "confusion_matrix": {
+        "tn": 1513,
+        "fp": 9026,
+        "fn": 11872,
+        "tp": 12794
+      }
+    }
+  },
+  "production_rolling_detector": {
+    "metrics_all_rows": {
+      "n": 152315,
+      "pos": 105214,
+      "neg": 47101,
+      "accuracy": 0.5247,
+      "balanced_accuracy": 0.5092,
+      "precision": 0.698,
+      "recall": 0.5497,
+      "f1": 0.615,
+      "false_alert_rate": 0.5312,
+      "confusion_matrix": {
+        "tn": 22079,
+        "fp": 25022,
+        "fn": 47379,
+        "tp": 57835
+      }
+    },
+    "avg_latency_ms_per_sample": 0.0686
+  },
+  "conclusion": "AutoSense is valuable as an external exploratory validation dataset, NOT sufficient to claim production supervised mechanical fault detection accuracy (only 8 diesel vehicles, single-vehicle DTC classes, strong vehicle-identity shortcuts). Production AutoSage remains deterministic rules + streaming RollingAnomalyDetector."
+}

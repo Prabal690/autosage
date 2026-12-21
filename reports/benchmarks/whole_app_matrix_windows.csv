@@ -1,0 +1,9 @@
+case,status,enforced_mem_label,enforced_cpu_label,detected_limit_gb,detected_limit_source,is_env_override,selected_profile,context_length,threads,startup_ms,observed_peak_tree_rss_mb,job_peak_commit_mb,telemetry_rate_rows_s,avg_sql_trend_api_ms,cold_query_ms,avg_query_ms,p95_query_ms,queries_succeeded,actual_backends,fallback_reasons
+min_1gb_2c_minimal,OK,1.0GB,2c,15.42,host_psutil,True,minimal,512,2,498.29,78.98,541.44,573.2,277.27,303.05,308.29,326.04,3,"offline_template,offline_template,offline_template",profile 'minimal' disables SLM (template_only)
+eco_2gb_2c_eco,OK,2.0GB,2c,15.42,host_psutil,True,eco,2048,2,475.25,996.48,1132.03,511.5,281.61,10587.44,11577.8,12556.57,3,"llama_server,llama_server,llama_server",
+bal_4gb_2c_balanced,OK,4.0GB,2c,15.42,host_psutil,True,balanced,2048,2,532.89,1063.18,1259.13,358.1,257.39,10687.5,10578.62,10687.5,3,"llama_server,llama_server,llama_server",
+perf_8gb_2c_perf,OK,8.0GB,2c,15.42,host_psutil,True,performance,4096,2,548.4,1282.38,1480.78,421.6,273.07,9892.46,9984.88,11127.75,3,"llama_server,llama_server,llama_server",
+cpu_4gb_1c_balanced,OK,4.0GB,1c,15.42,host_psutil,True,balanced,2048,1,442.43,1062.6,1259.84,579.3,266.4,11268.28,10476.69,11268.28,3,"llama_server,llama_server,llama_server",
+cpu_4gb_4c_balanced,OK,4.0GB,4c,15.42,host_psutil,True,balanced,2048,4,445.43,1093.68,1254.82,559.7,258.6,6469.9,6259.5,7869.63,3,"llama_server,llama_server,llama_server",
+cpu_4gb_8c_balanced,OK,4.0GB,8c,15.42,host_psutil,True,balanced,2048,8,431.38,1062.0,1258.36,557.4,261.87,4881.11,4102.78,4881.11,3,"llama_server,llama_server,llama_server",
+native_unconstrained,OK,unconstrained,unconstrained,15.42,host_psutil,False,performance,4096,8,456.49,1286.18,,582.6,266.02,4202.11,3678.52,4202.11,3,"llama_server,llama_server,llama_server",

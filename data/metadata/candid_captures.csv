@@ -1,0 +1,71 @@
+capture_id,vehicle_id,capture_type,metadata_capture_type,variant,description,duration_reported_seconds,fuel_level_reported,odometer_reported,outside_temperature_c,road_conditions,source_file
+1_brakes_standard,1,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,80,100%,112638,18,Dry,data/raw/candid/1/brakes/1_brakes_meta.json
+1_driving_standard,1,driving,Driving,standard,Operating vehicle on roads in live traffic,1601,100%,112638,18,Dry,data/raw/candid/1/driving/1_driving_meta.json
+1_engine_standard,1,engine,Engine,standard,"Starting the engine, then running for 5 minutes",315,100%,112638,18,Dry,data/raw/candid/1/engine/1_engine_meta.json
+1_gears_standard,1,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",147,100%,112638,18,Dry,data/raw/candid/1/gears/1_gears_meta.json
+1_indicator_standard,1,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,100%,112638,18,Dry,data/raw/candid/1/indicator/1_indicator_meta.json
+1_lights_standard,1,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,100%,112638,18,Dry,data/raw/candid/1/lights/1_lights_meta.json
+1_steering_standard,1,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,147,100%,112638,18,Dry,data/raw/candid/1/steering/1_steering_meta.json
+10_brakes_standard,10,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,80,100%,131482,13,Wet,data/raw/candid/10/brakes/10_brakes_meta.json
+10_driving_standard,10,driving,Driving,standard,Operating vehicle on roads in live traffic,1685,100%,131482,13,Wet,data/raw/candid/10/driving/10_driving_meta.json
+10_engine_standard,10,engine,Engine,standard,"Starting the engine, then running for 5 minutes",315,100%,131482,13,Wet,data/raw/candid/10/engine/10_engine_meta.json
+10_gearsm_standard,10,gearsm,Gears (Manual),standard,"Shifting between Neutral and 1st Gear, and Neutral and Reverse, in 10s intervals, 3 times each",146,100%,131482,13,Wet,data/raw/candid/10/gearsm/10_gearsm_meta.json
+10_indicator_standard,10,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,100%,131482,13,Wet,data/raw/candid/10/indicator/10_indicator_meta.json
+10_lights_standard,10,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,100%,131482,13,Wet,data/raw/candid/10/lights/10_lights_meta.json
+10_steering_standard,10,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,146,100%,131482,13,Wet,data/raw/candid/10/steering/10_steering_meta.json
+2_brakes_standard,2,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,81,100%,80692,23,Dry,data/raw/candid/2/brakes/2_brakes_meta.json
+2_driving_pt1,2,driving,Driving,pt1,Operating vehicle on roads in live traffic,1849,100%,79196,23,Dry,data/raw/candid/2/driving/2_driving_meta_pt1.json
+2_driving_pt2,2,driving,Driving,pt2,Operating vehicle on roads in live traffic,1173,100%,79196,23,Dry,data/raw/candid/2/driving/2_driving_meta_pt2.json
+2_driving_pt3,2,driving,Driving,pt3,Operating vehicle on roads in live traffic,855,100%,79196,23,Dry,data/raw/candid/2/driving/2_driving_meta_pt3.json
+2_engine_standard,2,engine,Engine,standard,"Starting the engine, then running for 5 minutes",315,100%,80692,23,Dry,data/raw/candid/2/engine/2_engine_meta.json
+2_gears_standard,2,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",146,100%,80692,23,Dry,data/raw/candid/2/gears/2_gears_meta.json
+2_indicator_standard,2,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,100%,80692,23,Dry,data/raw/candid/2/indicator/2_indicator_meta.json
+2_lights_standard,2,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,100%,80692,23,Dry,data/raw/candid/2/lights/2_lights_meta.json
+2_steering_standard,2,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,101,100%,80692,23,Dry,data/raw/candid/2/steering/2_steering_meta.json
+3_brakes_standard,3,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,81,50%,103827,20,Dry,data/raw/candid/3/brakes/3_brakes_meta.json
+3_driving_standard,3,driving,Driving,standard,Operating vehicle on roads in live traffic,1505,50%,103827,20,Dry,data/raw/candid/3/driving/3_driving_meta.json
+3_engine_standard,3,engine,Engine,standard,"Starting the engine, then running for 5 minutes",316,50%,103827,20,Dry,data/raw/candid/3/engine/3_engine_meta.json
+3_gears_standard,3,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",146,50%,103827,20,Dry,data/raw/candid/3/gears/3_gears_meta.json
+3_indicator_standard,3,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,50%,103827,20,Dry,data/raw/candid/3/indicator/3_indicator_meta.json
+3_lights_standard,3,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,50%,103827,20,Dry,data/raw/candid/3/lights/3_lights_meta.json
+3_steering_standard,3,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,147,50%,103827,20,Dry,data/raw/candid/3/steering/3_steering_meta.json
+4_brakes_standard,4,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,80,50%,120448,18,Wet,data/raw/candid/4/brakes/4_brakes_meta.json
+4_driving_standard,4,driving,Driving,standard,Operating vehicle on roads in live traffic,1969,100%,118765,18,Wet,data/raw/candid/4/driving/4_driving_meta.json
+4_engine_standard,4,engine,Engine,standard,"Starting the engine, then running for 5 minutes",316,50%,120448,18,Wet,data/raw/candid/4/engine/4_engine_meta.json
+4_gears_standard,4,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",147,50%,120448,18,Wet,data/raw/candid/4/gears/4_gears_meta.json
+4_indicator_standard,4,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,50%,120448,18,Wet,data/raw/candid/4/indicator/4_indicator_meta.json
+4_lights_standard,4,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,50%,120448,18,Wet,data/raw/candid/4/lights/4_lights_meta.json
+4_steering_standard,4,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,147,50%,120448,18,Wet,data/raw/candid/4/steering/4_steering_meta.json
+5_brakes_standard,5,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,81,100%,161575,16,Dry,data/raw/candid/5/brakes/5_brakes_meta.json
+5_driving_standard,5,driving,Driving,standard,Operating vehicle on roads in live traffic,2352,100%,161575,16,Dry,data/raw/candid/5/driving/5_driving_meta.json
+5_engine_standard,5,engine,Engine,standard,"Starting the engine, then running for 5 minutes",316,100%,161575,16,Dry,data/raw/candid/5/engine/5_engine_meta.json
+5_gears_standard,5,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",147,100%,161575,16,Dry,data/raw/candid/5/gears/5_gears_meta.json
+5_indicator_standard,5,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",146,100%,161575,16,Dry,data/raw/candid/5/indicator/5_indicator_meta.json
+5_lights_standard,5,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",124,100%,161575,16,Dry,data/raw/candid/5/lights/5_lights_meta.json
+5_steering_standard,5,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,147,100%,161575,16,Dry,data/raw/candid/5/steering/5_steering_meta.json
+6_brakes_standard,6,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,80,100%,153812,18,Wet,data/raw/candid/6/brakes/6_brakes_meta.json
+6_driving_standard,6,driving,Driving,standard,Operating vehicle on roads in live traffic,2374,100%,153812,18,Wet,data/raw/candid/6/driving/6_driving_meta.json
+6_engine_standard,6,engine,Engine,standard,"Starting the engine, then running for 5 minutes",316,100%,153812,18,Wet,data/raw/candid/6/engine/6_engine_meta.json
+6_indicator_standard,6,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",146,100%,153812,18,Wet,data/raw/candid/6/indicator/6_indicator_meta.json
+6_lights_standard,6,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",124,100%,153812,18,Wet,data/raw/candid/6/lights/6_lights_meta.json
+7_brakes_standard,7,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,80,50%,92026,13,Wet,data/raw/candid/7/brakes/7_brakes_meta.json
+7_driving_standard,7,driving,Driving,standard,Operating vehicle on roads in live traffic,2975,50%,92026,13,Wet,data/raw/candid/7/driving/7_driving_meta.json
+7_engine_standard,7,engine,Engine,standard,"Starting the engine, then running for 5 minutes",315,50%,92026,13,Wet,data/raw/candid/7/engine/7_engine_meta.json
+7_gears_standard,7,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",147,50%,92026,13,Wet,data/raw/candid/7/gears/7_gears_meta.json
+7_indicator_standard,7,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,50%,92026,13,Wet,data/raw/candid/7/indicator/7_indicator_meta.json
+7_lights_standard,7,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,50%,92026,13,Wet,data/raw/candid/7/lights/7_lights_meta.json
+7_steering_standard,7,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,147,50%,92026,13,Wet,data/raw/candid/7/steering/7_steering_meta.json
+8_brakes_standard,8,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,81,50%,82060,13,Wet,data/raw/candid/8/brakes/8_brakes_meta.json
+8_driving_standard,8,driving,Driving,standard,Operating vehicle on roads in live traffic,3132,50%,82060,13,Wet,data/raw/candid/8/driving/8_driving_meta.json
+8_engine_standard,8,engine,Engine,standard,"Starting the engine, then running for 5 minutes",316,50%,82060,13,Wet,data/raw/candid/8/engine/8_engine_meta.json
+8_gears_standard,8,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",146,50%,82060,13,Wet,data/raw/candid/8/gears/8_gears_meta.json
+8_indicator_standard,8,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,50%,82060,13,Wet,data/raw/candid/8/indicator/8_indicator_meta.json
+8_lights_standard,8,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,50%,82060,13,Wet,data/raw/candid/8/lights/8_lights_meta.json
+8_steering_standard,8,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,146,50%,82060,13,Wet,data/raw/candid/8/steering/8_steering_meta.json
+9_brakes_standard,9,brakes,Brakes,standard,Depressing and releasing brakes in 10s intervals,80,50%,75184,12,Dry,data/raw/candid/9/brakes/9_brakes_meta.json
+9_driving_standard,9,driving,Driving,standard,Operating vehicle on roads in live traffic,2501,50%,75184,12,Dry,data/raw/candid/9/driving/9_driving_meta.json
+9_engine_standard,9,engine,Engine,standard,"Starting the engine, then running for 5 minutes",315,50%,75184,12,Dry,data/raw/candid/9/engine/9_engine_meta.json
+9_gears_standard,9,gears,Gears (Auto),standard,"Shifting through each gear (park, reverse, neutral, drive) in order",147,50%,75184,12,Dry,data/raw/candid/9/gears/9_gears_meta.json
+9_indicator_standard,9,indicator,Indicator,standard,"Turning indicators on and off for 10s intervals, left and right 3 times each",147,50%,75184,12,Dry,data/raw/candid/9/indicator/9_indicator_meta.json
+9_lights_standard,9,lights,Lights,standard,"Turning headlights on and off in 10s intervals, then turning highbeams on in 10s intervals",125,50%,75184,12,Dry,data/raw/candid/9/lights/9_lights_meta.json
+9_steering_standard,9,steering,Steering,standard,Turning the steering wheel between full lock left and right in 10s intervals 3 times each,147,50%,75184,12,Dry,data/raw/candid/9/steering/9_steering_meta.json

@@ -1,0 +1,217 @@
+dataset,source,column,category,count,percentage
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,roadSurface,SmoothCondition,7227,97.7679
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,roadSurface,UnevenCondition,165,2.2321
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,traffic,LowCongestionCondition,6815,92.1943
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,traffic,HighCongestionCondition,449,6.0741
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,traffic,NormalCongestionCondition,128,1.7316
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,drivingStyle,EvenPaceStyle,6042,81.737
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_01.csv,drivingStyle,AggressiveStyle,1350,18.263
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,roadSurface,SmoothCondition,4048,93.5305
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,roadSurface,UnevenCondition,280,6.4695
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,traffic,LowCongestionCondition,3827,88.4242
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,traffic,NormalCongestionCondition,405,9.3577
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,traffic,HighCongestionCondition,96,2.2181
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,drivingStyle,EvenPaceStyle,3488,80.5915
+Opel_Peugeot,data/opel_peugeot/archive/opel_corsa_02.csv,drivingStyle,AggressiveStyle,840,19.4085
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,roadSurface,SmoothCondition,3689,42.8256
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,roadSurface,UnevenCondition,3042,35.3146
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,roadSurface,FullOfHolesCondition,1883,21.8598
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,traffic,LowCongestionCondition,7259,84.2698
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,traffic,NormalCongestionCondition,696,8.0799
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,traffic,HighCongestionCondition,659,7.6503
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,drivingStyle,EvenPaceStyle,8123,94.3
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_01.csv,drivingStyle,AggressiveStyle,491,5.7
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,roadSurface,UnevenCondition,2979,64.4387
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,roadSurface,FullOfHolesCondition,1366,29.5479
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,roadSurface,SmoothCondition,278,6.0134
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,traffic,NormalCongestionCondition,1942,42.0074
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,traffic,HighCongestionCondition,1813,39.217
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,traffic,LowCongestionCondition,868,18.7757
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,drivingStyle,EvenPaceStyle,4436,95.955
+Opel_Peugeot,data/opel_peugeot/archive/peugeot_207_02.csv,drivingStyle,AggressiveStyle,187,4.045
+VED,data/raw/ved/VED_Static_Data_ICE&HEV.xlsx::Sheet1,Vehicle Type,ICE,264,73.9496
+VED,data/raw/ved/VED_Static_Data_ICE&HEV.xlsx::Sheet1,Vehicle Type,HEV,93,26.0504
+VED,data/raw/ved/VED_Static_Data_PHEV&EV.xlsx::Sheet1,EngineType,PHEV,24,88.8889
+VED,data/raw/ved/VED_Static_Data_PHEV&EV.xlsx::Sheet1,EngineType,EV,3,11.1111
+Opel_Corsa_D,data/unverified/archive (1).zip!reverse_engineering_obd2.csv,OBD_STATUS,CONNECTED,5001,100.0
+CANdid,data/raw/candid/1/brakes/1_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/1/brakes/1_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/1/engine/1_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/1/gears/1_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/1/gears/1_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/1/gears/1_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/1/gears/1_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/1/indicator/1_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/1/indicator/1_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/1/indicator/1_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/1/indicator/1_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/1/lights/1_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/1/lights/1_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/1/lights/1_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/1/lights/1_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/1/steering/1_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/1/steering/1_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/1/steering/1_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/1/steering/1_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/10/brakes/10_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/10/brakes/10_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/10/engine/10_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/10/gearsm/10_gearsm_annot.log,action,Entered Neutral,6,50.0
+CANdid,data/raw/candid/10/gearsm/10_gearsm_annot.log,action,Entered 1st Gear,3,25.0
+CANdid,data/raw/candid/10/gearsm/10_gearsm_annot.log,action,Entered Reverse,3,25.0
+CANdid,data/raw/candid/10/indicator/10_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/10/indicator/10_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/10/indicator/10_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/10/indicator/10_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/10/lights/10_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/10/lights/10_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/10/lights/10_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/10/lights/10_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/10/steering/10_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/10/steering/10_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/10/steering/10_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/10/steering/10_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/2/brakes/2_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/2/brakes/2_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/2/engine/2_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/2/gears/2_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/2/gears/2_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/2/gears/2_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/2/gears/2_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/2/indicator/2_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/2/indicator/2_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/2/indicator/2_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/2/indicator/2_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/2/lights/2_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/2/lights/2_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/2/lights/2_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/2/lights/2_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/2/steering/2_steering_annot.log,action,Begin Turn Right,2,25.0
+CANdid,data/raw/candid/2/steering/2_steering_annot.log,action,Full Lock Right,2,25.0
+CANdid,data/raw/candid/2/steering/2_steering_annot.log,action,Begin Turn Left,2,25.0
+CANdid,data/raw/candid/2/steering/2_steering_annot.log,action,Full Lock Left,2,25.0
+CANdid,data/raw/candid/3/brakes/3_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/3/brakes/3_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/3/engine/3_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/3/gears/3_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/3/gears/3_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/3/gears/3_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/3/gears/3_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/3/indicator/3_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/3/indicator/3_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/3/indicator/3_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/3/indicator/3_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/3/lights/3_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/3/lights/3_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/3/lights/3_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/3/lights/3_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/3/steering/3_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/3/steering/3_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/3/steering/3_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/3/steering/3_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/4/brakes/4_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/4/brakes/4_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/4/engine/4_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/4/gears/4_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/4/gears/4_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/4/gears/4_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/4/gears/4_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/4/indicator/4_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/4/indicator/4_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/4/indicator/4_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/4/indicator/4_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/4/lights/4_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/4/lights/4_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/4/lights/4_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/4/lights/4_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/4/steering/4_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/4/steering/4_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/4/steering/4_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/4/steering/4_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/5/brakes/5_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/5/brakes/5_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/5/engine/5_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/5/gears/5_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/5/gears/5_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/5/gears/5_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/5/gears/5_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/5/indicator/5_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/5/indicator/5_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/5/indicator/5_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/5/indicator/5_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/5/lights/5_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/5/lights/5_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/5/lights/5_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/5/lights/5_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/5/steering/5_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/5/steering/5_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/5/steering/5_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/5/steering/5_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/6/brakes/6_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/6/brakes/6_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/6/engine/6_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/6/indicator/6_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/6/indicator/6_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/6/indicator/6_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/6/indicator/6_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/6/lights/6_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/6/lights/6_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/6/lights/6_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/6/lights/6_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/7/brakes/7_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/7/brakes/7_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/7/engine/7_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/7/gears/7_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/7/gears/7_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/7/gears/7_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/7/gears/7_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/7/indicator/7_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/7/indicator/7_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/7/indicator/7_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/7/indicator/7_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/7/lights/7_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/7/lights/7_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/7/lights/7_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/7/lights/7_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/7/steering/7_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/7/steering/7_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/7/steering/7_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/7/steering/7_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/8/brakes/8_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/8/brakes/8_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/8/engine/8_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/8/gears/8_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/8/gears/8_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/8/gears/8_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/8/gears/8_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/8/indicator/8_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/8/indicator/8_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/8/indicator/8_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/8/indicator/8_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/8/lights/8_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/8/lights/8_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/8/lights/8_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/8/lights/8_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/8/steering/8_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/8/steering/8_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/8/steering/8_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/8/steering/8_steering_annot.log,action,Full Lock Left,3,25.0
+CANdid,data/raw/candid/9/brakes/9_brakes_annot.log,action,Brakes Depressed,3,50.0
+CANdid,data/raw/candid/9/brakes/9_brakes_annot.log,action,Brakes Released,3,50.0
+CANdid,data/raw/candid/9/engine/9_engine_annot.log,action,Engine On,1,100.0
+CANdid,data/raw/candid/9/gears/9_gears_annot.log,action,Entered Reverse,4,33.3333
+CANdid,data/raw/candid/9/gears/9_gears_annot.log,action,Entered Neutral,4,33.3333
+CANdid,data/raw/candid/9/gears/9_gears_annot.log,action,Entered Drive,2,16.6667
+CANdid,data/raw/candid/9/gears/9_gears_annot.log,action,Entered Park,2,16.6667
+CANdid,data/raw/candid/9/indicator/9_indicator_annot.log,action,Left Indicator Off,4,30.7692
+CANdid,data/raw/candid/9/indicator/9_indicator_annot.log,action,Left Indicator On,3,23.0769
+CANdid,data/raw/candid/9/indicator/9_indicator_annot.log,action,Right Indicator On,3,23.0769
+CANdid,data/raw/candid/9/indicator/9_indicator_annot.log,action,Right Indicator Off,3,23.0769
+CANdid,data/raw/candid/9/lights/9_lights_annot.log,action,Lights On,3,30.0
+CANdid,data/raw/candid/9/lights/9_lights_annot.log,action,Lights Off,3,30.0
+CANdid,data/raw/candid/9/lights/9_lights_annot.log,action,Highbeams On,2,20.0
+CANdid,data/raw/candid/9/lights/9_lights_annot.log,action,Highbeams Off,2,20.0
+CANdid,data/raw/candid/9/steering/9_steering_annot.log,action,Begin Turn Right,3,25.0
+CANdid,data/raw/candid/9/steering/9_steering_annot.log,action,Full Lock Right,3,25.0
+CANdid,data/raw/candid/9/steering/9_steering_annot.log,action,Begin Turn Left,3,25.0
+CANdid,data/raw/candid/9/steering/9_steering_annot.log,action,Full Lock Left,3,25.0

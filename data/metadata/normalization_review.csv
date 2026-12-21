@@ -1,0 +1,101 @@
+dataset,signal,source_column,canonical_unit,observed_min,observed_max,action,minimum,maximum,reason
+VED,engine_rpm,Engine RPM[RPM],rpm,0.0,6605.0,documented,0.0,,Unit specified in VED documentation and source column
+Opel_Peugeot,engine_rpm,EngineRPM,rpm,0.0,3167.0,documented,0.0,,RPM expressed in source name; fuel economy unit supported by published dataset analysis
+Opel_Corsa_D,engine_rpm,RPM,rpm,0.0,4223.75,provisional,0.0,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,engine_rpm,,rpm,,,unavailable,,,not_decoded
+VED,vehicle_speed_kmh,Vehicle Speed[km/h],km/h,0.0,173.0,documented,0.0,,Unit specified in VED documentation and source column
+Opel_Peugeot,vehicle_speed_kmh,VehicleSpeedInstantaneous,km/h,0.0,124.7497253,provisional,0.0,,OBD signal interpretation plausible; specific source unit requires confirmation
+Opel_Corsa_D,vehicle_speed_kmh,SPEED,km/h,0.0,255.0,provisional,0.0,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,vehicle_speed_kmh,,km/h,,,unavailable,,,not_decoded
+VED,coolant_temp_c,,degC,,,unavailable,,,absent
+Opel_Peugeot,coolant_temp_c,EngineCoolantTemperature,degC,8.0,89.0,provisional,,,OBD signal interpretation plausible; specific source unit requires confirmation
+Opel_Corsa_D,coolant_temp_c,COOLANT_TEMP,degC,6.0,110.0,provisional,,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,coolant_temp_c,,degC,,,unavailable,,,not_decoded
+VED,intake_air_temp_c,,degC,,,unavailable,,,absent
+Opel_Peugeot,intake_air_temp_c,IntakeAirTemperature,degC,7.0,65.0,provisional,,,OBD signal interpretation plausible; specific source unit requires confirmation
+Opel_Corsa_D,intake_air_temp_c,INTAKE_TEMP,degC,-2.0,56.0,provisional,,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,intake_air_temp_c,,degC,,,unavailable,,,not_decoded
+VED,outside_air_temp_c,OAT[DegC],degC,-40.0,60.0,documented,,,Unit specified in VED documentation and source column
+Opel_Peugeot,outside_air_temp_c,,degC,,,unavailable,,,absent
+Opel_Corsa_D,outside_air_temp_c,,degC,,,unavailable,,,absent
+CANdid,outside_air_temp_c,,degC,,,unavailable,,,not_decoded
+VED,maf_gps,MAF[g/sec],g/s,0.0,259.309997559,documented,0.0,,Unit specified in VED documentation and source column
+Opel_Peugeot,maf_gps,MassAirFlow,g/s,0.879999995,73.25,provisional,0.0,,OBD signal interpretation plausible; specific source unit requires confirmation
+Opel_Corsa_D,maf_gps,MAF,g/s,0.0,147.74,provisional,0.0,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,maf_gps,,g/s,,,unavailable,,,not_decoded
+VED,manifold_pressure_kpa,,kPa,,,unavailable,,,absent
+Opel_Peugeot,manifold_pressure_kpa,ManifoldAbsolutePressure,kPa,88.0,252.0,hold,0.0,,Physical measurement unit requires source confirmation
+Opel_Corsa_D,manifold_pressure_kpa,INTAKE_PRESSURE,kPa,19.0,103.0,provisional,0.0,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,manifold_pressure_kpa,,kPa,,,unavailable,,,not_decoded
+VED,engine_load_pct,,%,,,unavailable,,,absent
+Opel_Peugeot,engine_load_pct,EngineLoad,%,0.0,100.0,provisional,0.0,100.0,OBD signal interpretation plausible; specific source unit requires confirmation
+Opel_Corsa_D,engine_load_pct,ENGINE_LOAD,%,0.0,100.0,provisional,0.0,100.0,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,engine_load_pct,,%,,,unavailable,,,not_decoded
+VED,absolute_load_pct,Absolute Load[%],%,0.0,22463.5292969,hold,,,Investigate extreme observed absolute-load values
+Opel_Peugeot,absolute_load_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,absolute_load_pct,ABSOLUTE_LOAD,%,0.0,8707.843137254902,hold,,,Investigate extreme observed absolute-load values
+CANdid,absolute_load_pct,,%,,,unavailable,,,not_decoded
+VED,fuel_rate_lph,Fuel Rate[L/hr],L/h,0.0,83.5999984741,documented,0.0,,Unit specified in VED documentation and source column
+Opel_Peugeot,fuel_rate_lph,,L/h,,,unavailable,,,absent
+Opel_Corsa_D,fuel_rate_lph,FUEL_USAGE_ML_MIN,L/h,0.0,809.4,hold,0.0,,Derived fuel estimate; requires a separate estimated_fuel_rate_lph signal
+CANdid,fuel_rate_lph,,L/h,,,unavailable,,,not_decoded
+VED,fuel_economy_l_per_100km,,L/100km,,,unavailable,,,absent
+Opel_Peugeot,fuel_economy_l_per_100km,FuelConsumptionAverage,L/100km,7.271883011,202.5391235,documented,0.0,,RPM expressed in source name; fuel economy unit supported by published dataset analysis
+Opel_Corsa_D,fuel_economy_l_per_100km,,L/100km,,,unavailable,,,absent
+CANdid,fuel_economy_l_per_100km,,L/100km,,,unavailable,,,not_decoded
+VED,throttle_position_pct,,%,,,unavailable,,,absent
+Opel_Peugeot,throttle_position_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,throttle_position_pct,THROTTLE_POS,%,13.333333333333334,67.05882352941177,provisional,0.0,100.0,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,throttle_position_pct,,%,,,unavailable,,,not_decoded
+VED,fuel_level_pct,,%,,,unavailable,,,absent
+Opel_Peugeot,fuel_level_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,fuel_level_pct,FUEL_LEVEL,%,5.490196078431373,99.6078431372549,provisional,0.0,100.0,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,fuel_level_pct,,%,,,unavailable,,,not_decoded
+VED,obd_adapter_voltage_v,,V,,,unavailable,,,absent
+Opel_Peugeot,obd_adapter_voltage_v,,V,,,unavailable,,,absent
+Opel_Corsa_D,obd_adapter_voltage_v,ELM_VOLTAGE,V,12.0,14.6,provisional,0.0,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,obd_adapter_voltage_v,,V,,,unavailable,,,not_decoded
+VED,short_fuel_trim_b1_pct,Short Term Fuel Trim Bank 1[%],%,-100.0,89.84375,documented,,,Unit specified in VED documentation and source column
+Opel_Peugeot,short_fuel_trim_b1_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,short_fuel_trim_b1_pct,SHORT_FUEL_TRIM_1,%,-35.9375,58.59375,provisional,,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,short_fuel_trim_b1_pct,,%,,,unavailable,,,not_decoded
+VED,long_fuel_trim_b1_pct,Long Term Fuel Trim Bank 1[%],%,-32.8125,57.8125,documented,,,Unit specified in VED documentation and source column
+Opel_Peugeot,long_fuel_trim_b1_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,long_fuel_trim_b1_pct,LONG_FUEL_TRIM_1,%,-7.03125,32.8125,provisional,,,Supported by the archive's related OBD signal dictionary; primary-data verification pending
+CANdid,long_fuel_trim_b1_pct,,%,,,unavailable,,,not_decoded
+VED,short_fuel_trim_b2_pct,Short Term Fuel Trim Bank 2[%],%,-93.75,53.90625,documented,,,Unit specified in VED documentation and source column
+Opel_Peugeot,short_fuel_trim_b2_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,short_fuel_trim_b2_pct,,%,,,unavailable,,,absent
+CANdid,short_fuel_trim_b2_pct,,%,,,unavailable,,,not_decoded
+VED,long_fuel_trim_b2_pct,Long Term Fuel Trim Bank 2[%],%,-92.96875,27.34375,documented,,,Unit specified in VED documentation and source column
+Opel_Peugeot,long_fuel_trim_b2_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,long_fuel_trim_b2_pct,,%,,,unavailable,,,absent
+CANdid,long_fuel_trim_b2_pct,,%,,,unavailable,,,not_decoded
+VED,hv_battery_voltage_v,HV Battery Voltage[V],V,0.0,397.875,documented,0.0,,Unit specified in VED documentation and source column
+Opel_Peugeot,hv_battery_voltage_v,,V,,,unavailable,,,absent
+Opel_Corsa_D,hv_battery_voltage_v,,V,,,unavailable,,,absent
+CANdid,hv_battery_voltage_v,,V,,,unavailable,,,not_decoded
+VED,hv_battery_current_a,HV Battery Current[A],A,-411.300018311,190.200012207,documented,,,Unit specified in VED documentation and source column
+Opel_Peugeot,hv_battery_current_a,,A,,,unavailable,,,absent
+Opel_Corsa_D,hv_battery_current_a,,A,,,unavailable,,,absent
+CANdid,hv_battery_current_a,,A,,,unavailable,,,not_decoded
+VED,hv_battery_soc_pct,HV Battery SOC[%],%,0.0,100.000030518,documented,0.0,100.0,Unit specified in VED documentation and source column
+Opel_Peugeot,hv_battery_soc_pct,,%,,,unavailable,,,absent
+Opel_Corsa_D,hv_battery_soc_pct,,%,,,unavailable,,,absent
+CANdid,hv_battery_soc_pct,,%,,,unavailable,,,not_decoded
+VED,longitudinal_acceleration_ms2,,m/s2,,,unavailable,,,absent
+Opel_Peugeot,longitudinal_acceleration_ms2,LongitudinalAcceleration,m/s2,-3.065,8.4778,hold,,,Physical measurement unit requires source confirmation
+Opel_Corsa_D,longitudinal_acceleration_ms2,,m/s2,,,unavailable,,,absent
+CANdid,longitudinal_acceleration_ms2,,m/s2,,,unavailable,,,not_decoded
+VED,vertical_acceleration_ms2,,m/s2,,,unavailable,,,absent
+Opel_Peugeot,vertical_acceleration_ms2,VerticalAcceleration,m/s2,-2.7631,17.9448,hold,,,Physical measurement unit requires source confirmation
+Opel_Corsa_D,vertical_acceleration_ms2,,m/s2,,,unavailable,,,absent
+CANdid,vertical_acceleration_ms2,,m/s2,,,unavailable,,,not_decoded
+VED,engine_oil_temp_c,,degC,,,unavailable,,,absent
+Opel_Peugeot,engine_oil_temp_c,,degC,,,unavailable,,,absent
+Opel_Corsa_D,engine_oil_temp_c,,degC,,,unavailable,,,absent
+CANdid,engine_oil_temp_c,,degC,,,unavailable,,,not_decoded
+VED,engine_vibration_frequency_hz,,Hz,,,unavailable,,,absent
+Opel_Peugeot,engine_vibration_frequency_hz,,Hz,,,unavailable,,,absent
+Opel_Corsa_D,engine_vibration_frequency_hz,,Hz,,,unavailable,,,absent
+CANdid,engine_vibration_frequency_hz,,Hz,,,unavailable,,,not_decoded

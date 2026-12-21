@@ -1,0 +1,134 @@
+[
+  {
+    "code": "P0101",
+    "meaning": "Mass or Volume Air Flow (MAF) Circuit Range/Performance",
+    "domain": "Engine",
+    "severity": "MINOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["MAF", "RPM", "LOAD_PCT", "SHRTFT1", "LONGFT1"],
+    "symptoms": ["Rough idle", "Hesitation during acceleration", "Reduced fuel economy"],
+    "possible_causes": ["Dirty MAF sensor", "Intake leak downstream of MAF", "Clogged air filter"],
+    "repair_steps": ["Inspect air intake ducting for cracks.", "Inspect air filter.", "Clean or test MAF sensor."]
+  },
+  {
+    "code": "P0115",
+    "meaning": "Engine Coolant Temperature (ECT) Sensor Circuit Malfunction",
+    "domain": "Engine",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["ECT", "RPM", "FUEL_RATE"],
+    "symptoms": ["Erratic fan operation", "Poor fuel economy", "Overheating risk"],
+    "possible_causes": ["Faulty ECT sensor", "Damaged sensor wiring", "Low coolant level"],
+    "repair_steps": ["Check coolant level when cool.", "Inspect ECT connector and wiring."]
+  },
+  {
+    "code": "P0128",
+    "meaning": "Coolant Thermostat (Coolant Temperature Below Thermostat Regulating Temperature)",
+    "domain": "Engine",
+    "severity": "MINOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["ECT", "SPEED", "FUEL_RATE"],
+    "symptoms": ["Slow warm-up", "ECT stays below 75°C during cruise"],
+    "possible_causes": ["Thermostat stuck open", "Low coolant level"],
+    "repair_steps": ["Monitor ECT warm-up curve.", "Verify coolant level and thermostat operation."]
+  },
+  {
+    "code": "P0171",
+    "meaning": "System Too Lean (Bank 1)",
+    "domain": "Powertrain",
+    "severity": "MINOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["SHRTFT1", "LONGFT1", "MAF", "MAP", "O2_B1S1", "FRP"],
+    "symptoms": ["Rough or surging idle", "Hesitation under load", "Positive fuel trims"],
+    "possible_causes": ["Vacuum leak", "Under-reporting MAF sensor", "Low fuel rail pressure"],
+    "repair_steps": ["Inspect intake hoses for vacuum leaks.", "Compare fuel trims at idle vs 2500 RPM.", "Check MAF and FRP readings."]
+  },
+  {
+    "code": "P0172",
+    "meaning": "System Too Rich (Bank 1)",
+    "domain": "Powertrain",
+    "severity": "MINOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["SHRTFT1", "LONGFT1", "MAF", "ECT", "O2_B1S1", "FRP"],
+    "symptoms": ["Fuel odor", "Negative fuel trims"],
+    "possible_causes": ["Leaking injector", "Stuck EVAP purge valve", "Skewed ECT sensor"],
+    "repair_steps": ["Verify warm ECT reading.", "Inspect fuel rail pressure and injectors."]
+  },
+  {
+    "code": "P0217",
+    "meaning": "Engine Coolant Overtemperature Condition",
+    "domain": "Engine",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["ECT", "RPM", "LOAD_PCT"],
+    "symptoms": ["Coolant temp >110°C", "Steam", "Loss of power"],
+    "possible_causes": ["Coolant loss or leak", "Stuck-closed thermostat", "Cooling fan or water pump failure"],
+    "repair_steps": ["STOP DRIVING SAFELY and shut off engine immediately.", "Wait until completely cool before inspecting coolant level."]
+  },
+  {
+    "code": "P0300",
+    "meaning": "Random/Multiple Cylinder Misfire Detected",
+    "domain": "Powertrain",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["RPM", "LOAD_PCT", "SHRTFT1", "LONGFT1", "O2_B1S1"],
+    "symptoms": ["Engine vibration", "Loss of power", "Flashing MIL"],
+    "possible_causes": ["Worn spark plugs or ignition coils", "Severe vacuum leak", "Low fuel pressure"],
+    "repair_steps": ["Avoid heavy load if MIL is flashing.", "Inspect ignition components and fuel trims."]
+  },
+  {
+    "code": "P0520",
+    "meaning": "Engine Oil Pressure Sensor/Switch Circuit Malfunction",
+    "domain": "Engine",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["RPM", "LOAD_PCT"],
+    "symptoms": ["Oil pressure warning light"],
+    "possible_causes": ["Low engine oil level", "Oil pump failure", "Faulty oil pressure sender"],
+    "repair_steps": ["STOP DRIVING SAFELY and shut off engine immediately to prevent severe engine damage."]
+  },
+  {
+    "code": "P0562",
+    "meaning": "System Voltage Low",
+    "domain": "Electrical",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["VPWR", "RPM"],
+    "symptoms": ["Dim lights", "Multiple warnings", "Slow crank or stall"],
+    "possible_causes": ["Failing alternator or slipping belt", "Weak 12V battery", "Corroded ground"],
+    "repair_steps": ["Check VPWR running (expected ~13.5-14.6V).", "Inspect drive belt and test battery/alternator."]
+  },
+  {
+    "code": "P0563",
+    "meaning": "System Voltage High",
+    "domain": "Electrical",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["VPWR", "RPM"],
+    "symptoms": ["Flickering bulbs", "Overvoltage warnings"],
+    "possible_causes": ["Failed alternator voltage regulator"],
+    "repair_steps": ["Avoid driving with VPWR >15.6V to protect battery and ECU."]
+  },
+  {
+    "code": "C0035",
+    "meaning": "Left Front Wheel Speed Sensor Circuit (Brake/ABS)",
+    "domain": "Chassis",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["SPEED"],
+    "symptoms": ["ABS warning light", "Traction control disabled"],
+    "possible_causes": ["Damaged wheel speed sensor or wiring", "Dirty tone ring"],
+    "repair_steps": ["Drive cautiously without ABS assistance and have brake system inspected immediately."]
+  },
+  {
+    "code": "U0100",
+    "meaning": "Lost Communication With ECM/PCM 'A'",
+    "domain": "Electrical",
+    "severity": "MAJOR",
+    "verification_status": "UNVERIFIED_STARTER_ENTRY",
+    "related_pids": ["VPWR", "RPM", "SPEED"],
+    "symptoms": ["No-start", "Cluster gauges drop"],
+    "possible_causes": ["Blown fuse/relay", "Low voltage", "CAN wiring fault"],
+    "repair_steps": ["Verify battery voltage, ECM fuses, and CAN connector seating."]
+  }
+]

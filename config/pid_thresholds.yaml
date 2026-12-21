@@ -1,0 +1,176 @@
+# Standard SAE J1979 OBD-II PIDs: physical clamp bounds, normal operating ranges, and triage rules
+pids:
+  RPM:
+    name: "Engine RPM"
+    unit: "rpm"
+    physical_min: 0.0
+    physical_max: 8000.0
+    normal_min: 0.0
+    normal_max: 6200.0
+    minor_high: 6500.0
+    major_high: 7200.0
+    subsystem: "Engine"
+
+  SPEED:
+    name: "Vehicle Speed"
+    unit: "km/h"
+    physical_min: 0.0
+    physical_max: 255.0
+    normal_min: 0.0
+    normal_max: 160.0
+    subsystem: "Powertrain"
+
+  ECT:
+    name: "Engine Coolant Temperature"
+    unit: "°C"
+    physical_min: -40.0
+    physical_max: 215.0
+    normal_min: 70.0
+    normal_max: 103.0
+    minor_low: 55.0
+    minor_high: 105.0
+    major_high: 110.0
+    subsystem: "Engine"
+
+  MAF:
+    name: "Mass Air Flow"
+    unit: "g/s"
+    physical_min: 0.0
+    physical_max: 655.35
+    normal_min: 1.5
+    normal_max: 180.0
+    minor_low: 0.5
+    minor_high: 220.0
+    major_high: 350.0
+    subsystem: "Engine"
+
+  MAP:
+    name: "Intake Manifold Absolute Pressure"
+    unit: "kPa"
+    physical_min: 0.0
+    physical_max: 255.0
+    normal_min: 20.0
+    normal_max: 110.0
+    minor_low: 12.0
+    minor_high: 150.0
+    major_high: 220.0
+    subsystem: "Engine"
+
+  IAT:
+    name: "Intake Air Temperature"
+    unit: "°C"
+    physical_min: -40.0
+    physical_max: 215.0
+    normal_min: -10.0
+    normal_max: 60.0
+    minor_high: 75.0
+    major_high: 95.0
+    subsystem: "Engine"
+
+  SHRTFT1:
+    name: "Short Term Fuel Trim Bank 1"
+    unit: "%"
+    physical_min: -100.0
+    physical_max: 99.2
+    normal_min: -10.0
+    normal_max: 10.0
+    minor_low: -15.0
+    minor_high: 15.0
+    major_low: -25.0
+    major_high: 25.0
+    subsystem: "Powertrain"
+
+  LONGFT1:
+    name: "Long Term Fuel Trim Bank 1"
+    unit: "%"
+    physical_min: -100.0
+    physical_max: 99.2
+    normal_min: -10.0
+    normal_max: 10.0
+    minor_low: -15.0
+    minor_high: 15.0
+    major_low: -25.0
+    major_high: 25.0
+    subsystem: "Powertrain"
+
+  O2_B1S1:
+    name: "O2 Sensor Bank 1 Sensor 1"
+    unit: "V"
+    physical_min: 0.0
+    physical_max: 1.275
+    normal_min: 0.05
+    normal_max: 0.95
+    minor_high: 1.05
+    major_high: 1.20
+    subsystem: "Engine"
+
+  TP:
+    name: "Throttle Position"
+    unit: "%"
+    physical_min: 0.0
+    physical_max: 100.0
+    normal_min: 0.0
+    normal_max: 100.0
+    subsystem: "Powertrain"
+
+  LOAD_PCT:
+    name: "Calculated Engine Load"
+    unit: "%"
+    physical_min: 0.0
+    physical_max: 100.0
+    normal_min: 5.0
+    normal_max: 90.0
+    minor_high: 94.0
+    major_high: 98.5
+    subsystem: "Engine"
+
+  VPWR:
+    name: "Control Module Voltage"
+    unit: "V"
+    physical_min: 0.0
+    physical_max: 65.535
+    normal_min: 12.2
+    normal_max: 14.8
+    minor_low: 11.8
+    minor_high: 15.0
+    major_low: 11.2
+    major_high: 15.6
+    subsystem: "Electrical"
+
+  FUEL_RATE:
+    name: "Engine Fuel Rate"
+    unit: "L/h"
+    physical_min: 0.0
+    physical_max: 3276.75
+    normal_min: 0.0
+    normal_max: 30.0
+    minor_high: 40.0
+    major_high: 65.0
+    subsystem: "Powertrain"
+
+  FRP:
+    name: "Fuel Rail Pressure"
+    unit: "kPa"
+    physical_min: 0.0
+    physical_max: 655350.0
+    normal_min: 200.0
+    normal_max: 4500.0
+    minor_low: 150.0
+    minor_high: 6000.0
+    major_low: 80.0
+    major_high: 12000.0
+    subsystem: "Powertrain"
+
+triage:
+  warmup_guard_seconds: 30
+  major_triggers:
+    ect_overheat_c: 110.0
+    voltage_critical_low: 11.2
+    voltage_critical_high: 15.6
+    fuel_trim_critical_abs: 25.0
+    severe_anomaly_score: 0.85
+  minor_triggers:
+    ect_elevated_c: 105.0
+    voltage_low: 11.8
+    fuel_trim_elevated_abs: 15.0
+    anomaly_score: 0.50

@@ -1,0 +1,575 @@
+dataset,file_name,file_type,relative_path,size_bytes,sha256,license_status,duplicate
+VED,VED_DynamicData_Part1.7z,.7z,data/raw/ved/VED_DynamicData_Part1.7z,82723769,44d53754fd39e196171ec09f123604375d0248d5c06a97d6695ef0e22a948c61,Apache-2.0 (upstream),YES
+VED,VED_DynamicData_Part2.7z,.7z,data/raw/ved/VED_DynamicData_Part2.7z,93662910,a235c894e619a9e06b6c28c6e68593e26f4b168265cd2c45a0f3a43e646bc701,Apache-2.0 (upstream),YES
+VED,VED_Static_Data_ICE&HEV.xlsx,.xlsx,data/raw/ved/VED_Static_Data_ICE&HEV.xlsx,21193,addb23d937ef7d943620755f478cc5a24316a7d61dee232ffbfd9b6e50986dae,Apache-2.0 (upstream),YES
+VED,VED_Static_Data_PHEV&EV.xlsx,.xlsx,data/raw/ved/VED_Static_Data_PHEV&EV.xlsx,9763,e0f2b4d7a360074c17fd00068d8d8bf898f0e650f0cdda43c7e10883f6bf9340,Apache-2.0 (upstream),YES
+CANdid,1_brakes_annot.log,.log,data/raw/candid/1/brakes/1_brakes_annot.log,165,02988a90357e754731fdf603e949ba18c57b954fc0d679f9d4d7a3ac61723040,CC BY 4.0,YES
+CANdid,1_brakes_CAN.log,.log,data/raw/candid/1/brakes/1_brakes_CAN.log,8359774,c6a0439d90682d4d235f2c4c53b1351343bbc2a81feb8b96c2ef3410931ff517,CC BY 4.0,YES
+CANdid,1_brakes_GPS.log,.log,data/raw/candid/1/brakes/1_brakes_GPS.log,4266,0fe756cf6744cd48db8aaa1f99eadc5a0419aa770a86327a75ed41f46a2b7c88,CC BY 4.0,YES
+CANdid,1_brakes_meta.json,.json,data/raw/candid/1/brakes/1_brakes_meta.json,581,42297fbdc1df3fac50c074e89cd03f90ce2690acbc495f346cb1ef44c15cef17,CC BY 4.0,YES
+CANdid,1_driving_CAN.log,.log,data/raw/candid/1/driving/1_driving_CAN.log,165476436,03f8fa4332d43ef4b2cfad03867db550a74259f7ce13d6f2b1f84870a6e6eb98,CC BY 4.0,YES
+CANdid,1_driving_CAN_continuous.log,.log,data/raw/candid/1/driving/1_driving_CAN_continuous.log,165475694,80c8d8fd1672383c02c5b6d05edbd3a9896bc7c79b219af8d6b4badd850ceaea,CC BY 4.0,YES
+CANdid,1_driving_GPS.log,.log,data/raw/candid/1/driving/1_driving_GPS.log,86617,74fe3e4a0d75bf0b750cc9414dbabc9c78b29b18d6dd6d61b7888a0c008f909c,CC BY 4.0,YES
+CANdid,1_driving_meta.json,.json,data/raw/candid/1/driving/1_driving_meta.json,578,a1c675d53e2371f0c183bdf31a3b56daf39d7c22adacd4877e86f7a4b3162b2b,CC BY 4.0,YES
+CANdid,1_engine_annot.log,.log,data/raw/candid/1/engine/1_engine_annot.log,21,393c8fd07019f7c8f13a8a1c478a8c28d2fe57f05265f65c605c24bcf39af630,CC BY 4.0,YES
+CANdid,1_engine_CAN.log,.log,data/raw/candid/1/engine/1_engine_CAN.log,32634708,ade9c79c51f3544cd236163fe386aa236a721de57920a4adb9b4ddc25e28eaa1,CC BY 4.0,YES
+CANdid,1_engine_GPS.log,.log,data/raw/candid/1/engine/1_engine_GPS.log,17064,ca6a302ab0644dbd5962d27a1bb0b4b46be540103642f670127545f21c0102c9,CC BY 4.0,YES
+CANdid,1_engine_meta.json,.json,data/raw/candid/1/engine/1_engine_meta.json,581,56fdfabbfdf9a45c226b2f60414ea4c74c056dd16527688a193c2ddc2e716f24,CC BY 4.0,YES
+CANdid,1_gears_annot.log,.log,data/raw/candid/1/gears/1_gears_annot.log,314,272b60e030bb8a035f077dd85ce2e4afca3f00530123bec958a4b02216d54329,CC BY 4.0,YES
+CANdid,1_gears_CAN.log,.log,data/raw/candid/1/gears/1_gears_CAN.log,15208336,39e8e21368e119d5456c41fc57d2b4157a391d51e3a3fd3517fd9128586b2fc3,CC BY 4.0,YES
+CANdid,1_gears_GPS.log,.log,data/raw/candid/1/gears/1_gears_GPS.log,7938,03a42b51632773558af1b17cd820dc05fd064f94d5d41c9f98325b2adeac34a5,CC BY 4.0,YES
+CANdid,1_gears_meta.json,.json,data/raw/candid/1/gears/1_gears_meta.json,607,9b09e585d6f71e00aad6ce58c3ea786aaeeeb062cd5b19eea7a76e8e3e74da85,CC BY 4.0,YES
+CANdid,1_indicator_annot.log,.log,data/raw/candid/1/indicator/1_indicator_annot.log,390,598eff3e806054b8d0385b82c6ec8d4f040cca877cb614c909eae9bdf40c8161,CC BY 4.0,YES
+CANdid,1_indicator_CAN.log,.log,data/raw/candid/1/indicator/1_indicator_CAN.log,15185132,71f77a92142648f0778a10229223577357511293163aacf1997da837257fbdf8,CC BY 4.0,YES
+CANdid,1_indicator_GPS.log,.log,data/raw/candid/1/indicator/1_indicator_GPS.log,7938,766e60bdd1c2c507e2619825477a4be5ea9195ee3db517b6858e86f3d3f3cd2d,CC BY 4.0,YES
+CANdid,1_indicator_meta.json,.json,data/raw/candid/1/indicator/1_indicator_meta.json,613,a534092485c0bf62d0a2af127a5092f9485ccaf150fd68549459dc29eddde5ce,CC BY 4.0,YES
+CANdid,1_lights_annot.log,.log,data/raw/candid/1/lights/1_lights_annot.log,227,0d3b57113dd9675d7db78d202cdadc6529e97e5a2933018e8ba677c17f94e8eb,CC BY 4.0,YES
+CANdid,1_lights_CAN.log,.log,data/raw/candid/1/lights/1_lights_CAN.log,12906898,0affd1a7b9297f2c80a693e77f17370d399b19730b5c5952e4b8aa9603a2ff18,CC BY 4.0,YES
+CANdid,1_lights_GPS.log,.log,data/raw/candid/1/lights/1_lights_GPS.log,6750,67dd4a49a6274ba531ce69d6857a39f1ffd98d2771237f3a4b96726f61c1f85a,CC BY 4.0,YES
+CANdid,1_lights_meta.json,.json,data/raw/candid/1/lights/1_lights_meta.json,624,472744517be7d2136dbf0232f060c1440287e925690cc94485eb98bae3b513b2,CC BY 4.0,YES
+CANdid,1_steering_annot.log,.log,data/raw/candid/1/steering/1_steering_annot.log,324,9f450ce8bf90e2222fb47b7b371c9d1fb45875aeb80f3d6d57fd8879b81ecffc,CC BY 4.0,YES
+CANdid,1_steering_CAN.log,.log,data/raw/candid/1/steering/1_steering_CAN.log,15180876,77c6a4329ed7ada6e8b431440063cfe19ea7361f888e051ba0ec2080bbad45da,CC BY 4.0,YES
+CANdid,1_steering_GPS.log,.log,data/raw/candid/1/steering/1_steering_GPS.log,7938,f54d3e3c9b3fabd67475d7b855a48fd0ca4e2f14951163a430b0cbb6d2305556,CC BY 4.0,YES
+CANdid,1_steering_meta.json,.json,data/raw/candid/1/steering/1_steering_meta.json,625,3805751ff0686c04c938c93afec0ebc3a31f457dc70a158a29a1a6b5f3e28a57,CC BY 4.0,YES
+CANdid,10_brakes_annot.log,.log,data/raw/candid/10/brakes/10_brakes_annot.log,165,c61a4b16532608688535dcb14bbd58f491f14490d110e98665403ea783018f63,CC BY 4.0,YES
+CANdid,10_brakes_CAN.log,.log,data/raw/candid/10/brakes/10_brakes_CAN.log,6993648,b340bb7620abfbb570abb25491e5dd5f08db3aab0ee330f3b07f4117d08ab529,CC BY 4.0,YES
+CANdid,10_brakes_GPS.log,.log,data/raw/candid/10/brakes/10_brakes_GPS.log,4374,1f3798c624d39d78440dd753c4a47455744ad869d43681e14776af8f82c1f555,CC BY 4.0,YES
+CANdid,10_brakes_meta.json,.json,data/raw/candid/10/brakes/10_brakes_meta.json,585,53cc25bf99c013dfc4caa667fbf02c0782b25a087baadcb79119e269949cab70,CC BY 4.0,YES
+CANdid,10_driving_CAN.log,.log,data/raw/candid/10/driving/10_driving_CAN.log,145637522,f5325b95825377bb1513515bb974d32e882fe736c8f8f7f6d8831e41e904d86a,CC BY 4.0,YES
+CANdid,10_driving_CAN_continuous.log,.log,data/raw/candid/10/driving/10_driving_CAN_continuous.log,145635778,8bd6d16605b0354747df6f73cb6ae6bec16779cbd39622a45781dbf36d0a26d7,CC BY 4.0,YES
+CANdid,10_driving_GPS.log,.log,data/raw/candid/10/driving/10_driving_GPS.log,91044,4141f37230a251e6c5d98449e21775066b6b7eaa6522e4815cb3872007dcd250,CC BY 4.0,YES
+CANdid,10_driving_meta.json,.json,data/raw/candid/10/driving/10_driving_meta.json,582,0aaaa734e5fa0366254ee8f867fc7f78a43560eb23fe5b1e53e77aa2adeab950,CC BY 4.0,YES
+CANdid,10_engine_annot.log,.log,data/raw/candid/10/engine/10_engine_annot.log,21,b78e6facff59c72213da0440e97795d5ccbe4eaf5cb5f84c13a1f9c3ea806b09,CC BY 4.0,YES
+CANdid,10_engine_CAN.log,.log,data/raw/candid/10/engine/10_engine_CAN.log,27295876,b51b3549808c3f908a5051db2b9c4692d743f1e8ef1ae1b6c48938f450a96f41,CC BY 4.0,YES
+CANdid,10_engine_GPS.log,.log,data/raw/candid/10/engine/10_engine_GPS.log,17064,b3ab412fe61c11e91d4a9a780bccf5035f164246e58243018a714b461d2ab6d0,CC BY 4.0,YES
+CANdid,10_engine_meta.json,.json,data/raw/candid/10/engine/10_engine_meta.json,585,b52347e5b32e72e3ab5266d194ffeabb039197096f980764643d3b4c63ddb1dd,CC BY 4.0,YES
+CANdid,10_gearsm_annot.log,.log,data/raw/candid/10/gearsm/10_gearsm_annot.log,327,cdc78ad6198fe65d2c16dad634766112840ac94646470b899e46aae9fdfd551c,CC BY 4.0,YES
+CANdid,10_gearsm_CAN.log,.log,data/raw/candid/10/gearsm/10_gearsm_CAN.log,12688210,c36e0bf89ec7ebc3bfdd0c09d24ddede232a4605b70ad7f5824ab29be0fb07d6,CC BY 4.0,YES
+CANdid,10_gearsm_GPS.log,.log,data/raw/candid/10/gearsm/10_gearsm_GPS.log,7938,e8bec4545c44ec0691f1d176df5c3744d346b9d2a192276b05add2de10e6d6a2,CC BY 4.0,YES
+CANdid,10_gearsm_meta.json,.json,data/raw/candid/10/gearsm/10_gearsm_meta.json,640,8914d70c8f8a3d44b52ab8ed9652faa548cd40b9f3a29b253f1f63c6bba43509,CC BY 4.0,YES
+CANdid,10_indicator_annot.log,.log,data/raw/candid/10/indicator/10_indicator_annot.log,390,8186895778071f6370854a79101a49d98875bee7125c185c785690957b06b540,CC BY 4.0,YES
+CANdid,10_indicator_CAN.log,.log,data/raw/candid/10/indicator/10_indicator_CAN.log,12712060,25837e359a23c879c1e5e556f366e609b36f73ca580157e9273d71e5cf8304f9,CC BY 4.0,YES
+CANdid,10_indicator_GPS.log,.log,data/raw/candid/10/indicator/10_indicator_GPS.log,7938,637ae88f8e1458f6c6ddfaeaa197f875cea464bc469078150a63931e72b43366,CC BY 4.0,YES
+CANdid,10_indicator_meta.json,.json,data/raw/candid/10/indicator/10_indicator_meta.json,617,5cf724c8a0ec6f4c42084803424181ffa9e2c0de926d6ab606a0c492311a4d79,CC BY 4.0,YES
+CANdid,10_lights_annot.log,.log,data/raw/candid/10/lights/10_lights_annot.log,227,80a83e68de2bb5569bbaa2c2556285035c533b4c403059ddc201dc1dd7583010,CC BY 4.0,YES
+CANdid,10_lights_CAN.log,.log,data/raw/candid/10/lights/10_lights_CAN.log,10809896,279a3f4f10ef6c7d8a2665fdeebd13bb44350321b34661176bfe69831a8a7a1c,CC BY 4.0,YES
+CANdid,10_lights_GPS.log,.log,data/raw/candid/10/lights/10_lights_GPS.log,6642,d0f5124e4f4f106fa42ad080476eb03953ef90349df781e6445e2ed13d89a861,CC BY 4.0,YES
+CANdid,10_lights_meta.json,.json,data/raw/candid/10/lights/10_lights_meta.json,628,00ad5b201c67fa44c9586c064113ad00a4fc08f553dae8fb58817d0de29046c1,CC BY 4.0,YES
+CANdid,10_steering_annot.log,.log,data/raw/candid/10/steering/10_steering_annot.log,324,b0a00d12fb5612d4ffadc674fd7c7f99bfad97dce61c643c07ff67ffd89300f7,CC BY 4.0,YES
+CANdid,10_steering_CAN.log,.log,data/raw/candid/10/steering/10_steering_CAN.log,12688030,30e72a1ebf6070d74033e8e9e7463462bbe384be6fa9794f86a200bd9dca8b7f,CC BY 4.0,YES
+CANdid,10_steering_GPS.log,.log,data/raw/candid/10/steering/10_steering_GPS.log,7938,d715e9b84cddaa3103e5ab25299faf3af3259a0cd0f9eb7558f131426f89c7bb,CC BY 4.0,YES
+CANdid,10_steering_meta.json,.json,data/raw/candid/10/steering/10_steering_meta.json,629,94aacd622b183676e3a9eac7525c70de67b4db7047c041d68fb58b03cb7b6fde,CC BY 4.0,YES
+CANdid,2_brakes_annot.log,.log,data/raw/candid/2/brakes/2_brakes_annot.log,165,55576a3d9638391d47ce6c91515c9ae9fde83ae08ca7521d4b92c1abbbe00c72,CC BY 4.0,YES
+CANdid,2_brakes_CAN.log,.log,data/raw/candid/2/brakes/2_brakes_CAN.log,8493164,616472907ce91c839ab95d59ec26a5621fc5a3ff94194600e468d1fd2b149f67,CC BY 4.0,YES
+CANdid,2_brakes_GPS.log,.log,data/raw/candid/2/brakes/2_brakes_GPS.log,4374,3cc6e06dfde2ab51447821f24af3b374583c094b10a2a2d911834f5fcd27ed30,CC BY 4.0,YES
+CANdid,2_brakes_meta.json,.json,data/raw/candid/2/brakes/2_brakes_meta.json,599,82f0fb9588335f7d986b7da99c0f7a3a7870e45308ef23c7e2849ad0c85937ff,CC BY 4.0,YES
+CANdid,2_driving_CAN_continuous.log,.log,data/raw/candid/2/driving/2_driving_CAN_continuous.log,122602972,fd3c2154ee8009fdc8c0d088803ba9b5d7c428323fcf659bf38b7d4776d3fad2,CC BY 4.0,YES
+CANdid,2_driving_CAN_pt1.log,.log,data/raw/candid/2/driving/2_driving_CAN_pt1.log,192644780,3dd8ac7a0ae13ebfa981bf2c95c561380caca564ee0372c906c6623f427ad7dc,CC BY 4.0,YES
+CANdid,2_driving_CAN_pt2.log,.log,data/raw/candid/2/driving/2_driving_CAN_pt2.log,122602972,fd3c2154ee8009fdc8c0d088803ba9b5d7c428323fcf659bf38b7d4776d3fad2,CC BY 4.0,YES
+CANdid,2_driving_CAN_pt3.log,.log,data/raw/candid/2/driving/2_driving_CAN_pt3.log,89458822,905892ddee64150d72bb5cbd1fedb6452cc364847f2aa4df624f3e637e5316f9,CC BY 4.0,YES
+CANdid,2_driving_GPS_pt1.log,.log,data/raw/candid/2/driving/2_driving_GPS_pt1.log,100176,b1e309113a88beedd3bf53b2a9c9105ddcb9b49084343ddb8946e7861fae4e41,CC BY 4.0,YES
+CANdid,2_driving_GPS_pt2.log,.log,data/raw/candid/2/driving/2_driving_GPS_pt2.log,63635,c36663f0cbb14d65b8567867b143ccd3add71fd354b0242797b0033b59861f1c,CC BY 4.0,YES
+CANdid,2_driving_GPS_pt3.log,.log,data/raw/candid/2/driving/2_driving_GPS_pt3.log,46614,a47840ad5a321571663b0c43c0515eae9982b2e30db4c052b0dd7451ed561431,CC BY 4.0,YES
+CANdid,2_driving_meta_pt1.json,.json,data/raw/candid/2/driving/2_driving_meta_pt1.json,596,e80a802704a83028f28663b4dc905c68a72d1b45707fe4a24f4063b06b874283,CC BY 4.0,YES
+CANdid,2_driving_meta_pt2.json,.json,data/raw/candid/2/driving/2_driving_meta_pt2.json,596,65e803ec16cfe36f4bb0e6be795a74aac38ef42f5f7df8f82bb11268b310f697,CC BY 4.0,YES
+CANdid,2_driving_meta_pt3.json,.json,data/raw/candid/2/driving/2_driving_meta_pt3.json,595,68015af5eaefb5d2a5817dc9135f43ea57c2119914029f5f4c6c31615c1017b6,CC BY 4.0,YES
+CANdid,2_engine_annot.log,.log,data/raw/candid/2/engine/2_engine_annot.log,21,c61db7c8695914d745298106b31c8c95e148437102177ff8fe1fce1b6d7b5701,CC BY 4.0,YES
+CANdid,2_engine_CAN.log,.log,data/raw/candid/2/engine/2_engine_CAN.log,33032784,e9184d71f56ad20d3816186b9ca1a7bf39961d9fa4f2064b97e5137a08dc0be8,CC BY 4.0,YES
+CANdid,2_engine_GPS.log,.log,data/raw/candid/2/engine/2_engine_GPS.log,17010,818d24eef84ba478b9d08a67e2d545ac92a7a0e609fd08b7ac69303031d2ce6d,CC BY 4.0,YES
+CANdid,2_engine_meta.json,.json,data/raw/candid/2/engine/2_engine_meta.json,599,b86840b0f036fd8347aa791e044d2e20306bc1fca2c43cf30ac9a1d92f12370a,CC BY 4.0,YES
+CANdid,2_gears_annot.log,.log,data/raw/candid/2/gears/2_gears_annot.log,314,5f3c0a70f3b522e589c7f4e98583d6eef5ecd4b9422cb5540535034de31fe4bd,CC BY 4.0,YES
+CANdid,2_gears_CAN.log,.log,data/raw/candid/2/gears/2_gears_CAN.log,15358112,55faf75c53592f344bc4c9d2356759c5076b1426d90662b478cc3f43e6114fda,CC BY 4.0,YES
+CANdid,2_gears_GPS.log,.log,data/raw/candid/2/gears/2_gears_GPS.log,7938,a4a776ad3743744c24396b28f6818ebd3866eb12b6aa8e87118b940afa3e215e,CC BY 4.0,YES
+CANdid,2_gears_meta.json,.json,data/raw/candid/2/gears/2_gears_meta.json,625,becd2476d82ef139dfdc3937780b2f9ab71585914cb766111b3639e4139c2abe,CC BY 4.0,YES
+CANdid,2_indicator_annot.log,.log,data/raw/candid/2/indicator/2_indicator_annot.log,390,359464df834bb380c85206c57c24743743d80a35ba85975e040797cb5baa3c25,CC BY 4.0,YES
+CANdid,2_indicator_CAN.log,.log,data/raw/candid/2/indicator/2_indicator_CAN.log,15396798,28923db426bde4db1e9aa0eda5a958a8776ea9ff320c24197a24a1000e05487d,CC BY 4.0,YES
+CANdid,2_indicator_GPS.log,.log,data/raw/candid/2/indicator/2_indicator_GPS.log,7938,8fdf58ff8e088e0b989bb22cd5c3a234ee55ffd6a84b82475f5691eaf154da1b,CC BY 4.0,YES
+CANdid,2_indicator_meta.json,.json,data/raw/candid/2/indicator/2_indicator_meta.json,631,16c5bc50c7b6bb260aaaf1b652e7fdac46c41d8159643396a00d59e470e2a040,CC BY 4.0,YES
+CANdid,2_lights_annot.log,.log,data/raw/candid/2/lights/2_lights_annot.log,227,a246219b6736e6740f42845efb72ce9991ceda940aa68ba11b5368db4d2a008f,CC BY 4.0,YES
+CANdid,2_lights_CAN.log,.log,data/raw/candid/2/lights/2_lights_CAN.log,13077892,427f5beae5df11b64cdacbb76ec5da1fa1995fac41f9458179623a7ceef8358c,CC BY 4.0,YES
+CANdid,2_lights_GPS.log,.log,data/raw/candid/2/lights/2_lights_GPS.log,6750,46a517b091a47c5a102ed3becc393c75f1b01e2c2f353874bec94d54da4fc599,CC BY 4.0,YES
+CANdid,2_lights_meta.json,.json,data/raw/candid/2/lights/2_lights_meta.json,642,43db5b02040eac51eccd58afb5463d82f41baca81eea98ed94561a588df2ee6d,CC BY 4.0,YES
+CANdid,2_steering_annot.log,.log,data/raw/candid/2/steering/2_steering_annot.log,216,215b61b1fedc6fad5656c20a7d90e889dc693d531a7b099a286c7842bd3ae715,CC BY 4.0,YES
+CANdid,2_steering_CAN.log,.log,data/raw/candid/2/steering/2_steering_CAN.log,10598262,59b0a3d689fb81a3352447a29e870da9e56f1f0d40dbe4774e5e0fe5217140a0,CC BY 4.0,YES
+CANdid,2_steering_GPS.log,.log,data/raw/candid/2/steering/2_steering_GPS.log,5454,95e76ba72456227d5165f1b81e443152207c33793d1ac979c343334ecedaaa69,CC BY 4.0,YES
+CANdid,2_steering_meta.json,.json,data/raw/candid/2/steering/2_steering_meta.json,643,14f9d5f6a11e9134f9d07b0a0a1127f7e9bf7a2f943dcf37d05dbc2b118fc560,CC BY 4.0,YES
+CANdid,29068553.xml,.xml,data/raw/candid/29068553.xml,646,c6c3af4bd982901e6873197b54818c5df3b8c18b36ebfc022376b4861ee5e160,CC BY 4.0,NO
+CANdid,3_brakes_annot.log,.log,data/raw/candid/3/brakes/3_brakes_annot.log,165,f07c80dd25d02b94f122baf7d864fd70e4d2c381be1669fae52573539ba51709,CC BY 4.0,YES
+CANdid,3_brakes_CAN.log,.log,data/raw/candid/3/brakes/3_brakes_CAN.log,4169146,fb49c7c8b8d1b176e9494d0b6ce1cd85efc0be9293802c3a7ec40da70351b717,CC BY 4.0,YES
+CANdid,3_brakes_GPS.log,.log,data/raw/candid/3/brakes/3_brakes_GPS.log,4374,9f893a78a534e545471c7bfb220855c3a2404be6588b7e9e9af05340085af4c7,CC BY 4.0,YES
+CANdid,3_brakes_meta.json,.json,data/raw/candid/3/brakes/3_brakes_meta.json,582,f5a07a908e34293eccf5d25d785d596a7a21c2982431d950a09c832b3e6d9a2b,CC BY 4.0,YES
+CANdid,3_driving_CAN.log,.log,data/raw/candid/3/driving/3_driving_CAN.log,77387857,c7d45ae00455a28d7428225e9c3bf1416817afdd616fc55e46a862bee0a6485d,CC BY 4.0,YES
+CANdid,3_driving_CAN_continuous.log,.log,data/raw/candid/3/driving/3_driving_CAN_continuous.log,77098570,65f336d04391d378d8006c80f79cad3cf011df4c0b0b0c5fa2ac79e3253005f8,CC BY 4.0,YES
+CANdid,3_driving_GPS.log,.log,data/raw/candid/3/driving/3_driving_GPS.log,81323,48b2f19bf4d928525b2c03249f098e2d938f00f4ffec2a5fa1aadad71611c8a8,CC BY 4.0,YES
+CANdid,3_driving_meta.json,.json,data/raw/candid/3/driving/3_driving_meta.json,579,8551ba7a2c73f0ae7fb9e268ed48e369571d65b9db4bd5f76c70c99f3b1b1606,CC BY 4.0,YES
+CANdid,3_engine_annot.log,.log,data/raw/candid/3/engine/3_engine_annot.log,21,ff940751c788a61f58ac7dcce6520937ecd59d894568b761f77c9146cc7039fc,CC BY 4.0,YES
+CANdid,3_engine_CAN.log,.log,data/raw/candid/3/engine/3_engine_CAN.log,16211592,8a3ffad1d696a177dc596b1aeeea091f88d5a62bede98efc1feda9b3022aed83,CC BY 4.0,YES
+CANdid,3_engine_GPS.log,.log,data/raw/candid/3/engine/3_engine_GPS.log,17064,c404d6e2188dae81750ae203249f71d625e8eec003083820c991604081df4b05,CC BY 4.0,YES
+CANdid,3_engine_meta.json,.json,data/raw/candid/3/engine/3_engine_meta.json,582,d11cf7f5449dcaff80f9a3ee15379e19a33f05e17c2e03ad71e2f04e5ff56bb1,CC BY 4.0,YES
+CANdid,3_gears_annot.log,.log,data/raw/candid/3/gears/3_gears_annot.log,314,f3df5e1eaf81504842d3949f82c7e2428780e33b9f069cf899926d12b6cbfeae,CC BY 4.0,YES
+CANdid,3_gears_CAN.log,.log,data/raw/candid/3/gears/3_gears_CAN.log,7549676,cb41c8489f565b732695e14b747e594ff6caf87380266a4ef1b4ee352ffe1ad2,CC BY 4.0,YES
+CANdid,3_gears_GPS.log,.log,data/raw/candid/3/gears/3_gears_GPS.log,7938,23d778b34d60e80cca83cd477bbd9d1be18cf9dc21b7a04df63a0910ab859ff1,CC BY 4.0,YES
+CANdid,3_gears_meta.json,.json,data/raw/candid/3/gears/3_gears_meta.json,608,f12c21676deaeaee4558ac77100585453f0b4f5f09640d3754686108e444374d,CC BY 4.0,YES
+CANdid,3_indicator_annot.log,.log,data/raw/candid/3/indicator/3_indicator_annot.log,390,d8af689f2b6b983bd5971e83dc415eacbff6d58128206da41cad947b491fde5b,CC BY 4.0,YES
+CANdid,3_indicator_CAN.log,.log,data/raw/candid/3/indicator/3_indicator_CAN.log,7572560,22b8dd5486decbdad22d187ec7f22f88f739f757dd3b815cf7054219d35f395e,CC BY 4.0,YES
+CANdid,3_indicator_GPS.log,.log,data/raw/candid/3/indicator/3_indicator_GPS.log,7938,107d73d360272acc3a7cb9626ca7cb413a5fd003ac31ce9d20f2789901c4e752,CC BY 4.0,YES
+CANdid,3_indicator_meta.json,.json,data/raw/candid/3/indicator/3_indicator_meta.json,614,983b22494382f2bb8a7a2711a384bd4ddf33b344955ac758adbeed991ea7ba50,CC BY 4.0,YES
+CANdid,3_lights_annot.log,.log,data/raw/candid/3/lights/3_lights_annot.log,227,e6d7583465344949660343c7e9b638db67c3cd3461e8b9f7c25771745b23b6b4,CC BY 4.0,YES
+CANdid,3_lights_CAN.log,.log,data/raw/candid/3/lights/3_lights_CAN.log,6429088,b6042cde474eefc2dacd5015120ce363e3448c060fb984709632897febc38899,CC BY 4.0,YES
+CANdid,3_lights_GPS.log,.log,data/raw/candid/3/lights/3_lights_GPS.log,6750,425c96fa5ef89c8158fc700c4bdaf93f529e4af9f337c1c8b91f370b796b21e4,CC BY 4.0,YES
+CANdid,3_lights_meta.json,.json,data/raw/candid/3/lights/3_lights_meta.json,625,c693d646700d4554627d2a7411228c8e6d538c2b12781935382f3b5d947c15ce,CC BY 4.0,YES
+CANdid,3_steering_annot.log,.log,data/raw/candid/3/steering/3_steering_annot.log,324,53ea3ca9c9a4464d6a620ef1acaa514d2d206f82bb309ad43923f9bbe2a28064,CC BY 4.0,YES
+CANdid,3_steering_CAN.log,.log,data/raw/candid/3/steering/3_steering_CAN.log,7561916,bbc73557c98a442a4239142a6a422a2d85f7db5ac258d8c233c9bae22daa9f0b,CC BY 4.0,YES
+CANdid,3_steering_GPS.log,.log,data/raw/candid/3/steering/3_steering_GPS.log,7938,ea8fe7a3aa3d0f99a3fafcf968a36a604cab91f72b401f83af65b7b69441dd96,CC BY 4.0,YES
+CANdid,3_steering_meta.json,.json,data/raw/candid/3/steering/3_steering_meta.json,626,d5b3ced8d89a2709871f026d72b872cd506fdd84978dfd875f464f25fb18bedc,CC BY 4.0,YES
+CANdid,4_brakes_annot.log,.log,data/raw/candid/4/brakes/4_brakes_annot.log,165,8e9d1315608f2e1cf52648f92bcdef3293c3dd748b8518002da0af78725adccf,CC BY 4.0,YES
+CANdid,4_brakes_CAN.log,.log,data/raw/candid/4/brakes/4_brakes_CAN.log,8030658,c069ff06343c7ea2b4d03d1917de415b3e6925332585ab263c1ad76835ef1e93,CC BY 4.0,YES
+CANdid,4_brakes_GPS.log,.log,data/raw/candid/4/brakes/4_brakes_GPS.log,4374,f9e2475f11246db9b9e14f438e87ec38d61fd05141fd5fd479e4149d282b7000,CC BY 4.0,YES
+CANdid,4_brakes_meta.json,.json,data/raw/candid/4/brakes/4_brakes_meta.json,584,b385814f0ad14c1fca7ecfa1c0a5191c186aa9e0e4b3f808223460685a575e6a,CC BY 4.0,YES
+CANdid,4_driving_CAN.log,.log,data/raw/candid/4/driving/4_driving_CAN.log,195627972,cc29c8d4a7b8cd7a738d8137ce4a5d4fb5ccff6917b63ef9f0244f32c0123bc9,CC BY 4.0,YES
+CANdid,4_driving_CAN_continuous.log,.log,data/raw/candid/4/driving/4_driving_CAN_continuous.log,169618826,3354b31eca6a0ccfc38c40a442f4b9c66fc622b0f6b6e13b6e07205e34760a53,CC BY 4.0,YES
+CANdid,4_driving_GPS.log,.log,data/raw/candid/4/driving/4_driving_GPS.log,106218,865c009104e4ed2fac65fba0a6e089a723c0a89d5d7f2cee5d2afeb9435a5281,CC BY 4.0,YES
+CANdid,4_driving_meta.json,.json,data/raw/candid/4/driving/4_driving_meta.json,582,74c28840cdbf582c49580d60aa26ab6617965a54ca2c90cd26875c58b541dfc6,CC BY 4.0,YES
+CANdid,4_engine_annot.log,.log,data/raw/candid/4/engine/4_engine_annot.log,21,3de1d9dc029b24aba80e8b8794dbb04d0bd37255714f44367e445583c4be3485,CC BY 4.0,YES
+CANdid,4_engine_CAN.log,.log,data/raw/candid/4/engine/4_engine_CAN.log,31411188,c545d3c43a4d92717f50eb956387971ac9e6f882082a4da259c4c912b266d765,CC BY 4.0,YES
+CANdid,4_engine_GPS.log,.log,data/raw/candid/4/engine/4_engine_GPS.log,17064,e47b7068f4fe42343dbed21f12d71734c5e5e6ad953edeb1aef0ef98e8d5b45f,CC BY 4.0,YES
+CANdid,4_engine_meta.json,.json,data/raw/candid/4/engine/4_engine_meta.json,584,2b42feefb7fbf770a3d54d8e508aa683f297285e8eac31851e72ed4f64ff081a,CC BY 4.0,YES
+CANdid,4_gears_annot.log,.log,data/raw/candid/4/gears/4_gears_annot.log,314,60cdf9ea264f16174b37f3c40a37ba167c4aa16c96a72126f3eb64c87dd8ee8a,CC BY 4.0,YES
+CANdid,4_gears_CAN.log,.log,data/raw/candid/4/gears/4_gears_CAN.log,14626272,86068cdd44b3a7d9b0a4fe39d5259e327facb4393efbddc85c20e568e38951bd,CC BY 4.0,YES
+CANdid,4_gears_GPS.log,.log,data/raw/candid/4/gears/4_gears_GPS.log,7938,f6bfe96962c3298a9c93fe0369072f692008edbf6f92bb81fc010f1a553db803,CC BY 4.0,YES
+CANdid,4_gears_meta.json,.json,data/raw/candid/4/gears/4_gears_meta.json,610,23a564810d9a6bc81d412b5c45e18632c4a3f905f7974c696a68701921e2f13c,CC BY 4.0,YES
+CANdid,4_indicator_annot.log,.log,data/raw/candid/4/indicator/4_indicator_annot.log,390,195b92302a03435090e6d35a4a64441a1f61a9f2307e34850282f4bc24c8ec2f,CC BY 4.0,YES
+CANdid,4_indicator_CAN.log,.log,data/raw/candid/4/indicator/4_indicator_CAN.log,14614462,9f7ae35b66f830194692b50c548101b1248d94d8fd1c4058d6c86c83c0423075,CC BY 4.0,YES
+CANdid,4_indicator_GPS.log,.log,data/raw/candid/4/indicator/4_indicator_GPS.log,7938,2720f6716c0c47f9db22e985d2c64608b215244df355dc46a672aedba719bf72,CC BY 4.0,YES
+CANdid,4_indicator_meta.json,.json,data/raw/candid/4/indicator/4_indicator_meta.json,616,27c992ee568119707ea8950aa91d70c174486b40a5baa6a9f7317b13a0dde9aa,CC BY 4.0,YES
+CANdid,4_lights_annot.log,.log,data/raw/candid/4/lights/4_lights_annot.log,227,dedbbb9e23d755c340fda5ea21a7b5f6ef19fb78740d2be7da0fbabf2616949e,CC BY 4.0,YES
+CANdid,4_lights_CAN.log,.log,data/raw/candid/4/lights/4_lights_CAN.log,12421146,5af8d990ff94d592fa9991a21410f459ee5414ca63057edd783d39c372d5c0dc,CC BY 4.0,YES
+CANdid,4_lights_GPS.log,.log,data/raw/candid/4/lights/4_lights_GPS.log,6804,e246d8710d6a10c51a956412189317b195fe013727a5b37f4d8169323c7e58e6,CC BY 4.0,YES
+CANdid,4_lights_meta.json,.json,data/raw/candid/4/lights/4_lights_meta.json,627,0b6e902108c10cf0e6031a1de8acc566996ca6310d695f7627ecb7688bfb6ce1,CC BY 4.0,YES
+CANdid,4_steering_annot.log,.log,data/raw/candid/4/steering/4_steering_annot.log,324,dfbf908175495436ccf721ca46564711e19403ebcd25cd4543746391a53e4092,CC BY 4.0,YES
+CANdid,4_steering_CAN.log,.log,data/raw/candid/4/steering/4_steering_CAN.log,14620148,27b11ba5028be30283fafc6c898b759e2c5b6b4b0c9109b2765fb6d2d1960c81,CC BY 4.0,YES
+CANdid,4_steering_GPS.log,.log,data/raw/candid/4/steering/4_steering_GPS.log,7938,0cd37ec856c65c2274b7934cdd42feecadd0e1c2d5e1e7a7d81ed7612f084dbc,CC BY 4.0,YES
+CANdid,4_steering_meta.json,.json,data/raw/candid/4/steering/4_steering_meta.json,628,1cf09adfba6e557c0a4dce28485c41c3c5caaee57a228570b5143701c719ec6f,CC BY 4.0,YES
+CANdid,5_brakes_annot.log,.log,data/raw/candid/5/brakes/5_brakes_annot.log,165,20756a0fd15422277bca66bf98b1e7ddb9f13ee2e8116ace65cc7bc34753de71,CC BY 4.0,YES
+CANdid,5_brakes_CAN.log,.log,data/raw/candid/5/brakes/5_brakes_CAN.log,8382488,b424e71755a5dafac2794faa6aa8181c41a611cf649a2a9006d2b44abe8764d5,CC BY 4.0,YES
+CANdid,5_brakes_GPS.log,.log,data/raw/candid/5/brakes/5_brakes_GPS.log,4374,756454e0ffd9469743b7185215e8a265156eb5f0a58f651bc09ac37936cfc3fb,CC BY 4.0,YES
+CANdid,5_brakes_meta.json,.json,data/raw/candid/5/brakes/5_brakes_meta.json,584,5c4e38185af75f9021f231d0dcd2ec3015f049df0bb9e2d795d34c067e211cef,CC BY 4.0,YES
+CANdid,5_driving_CAN.log,.log,data/raw/candid/5/driving/5_driving_CAN.log,244051282,8460ccc1edcf5468740fd258f1750832f93d7f224b3765d3f073c2aeef45d6c1,CC BY 4.0,YES
+CANdid,5_driving_CAN_continuous.log,.log,data/raw/candid/5/driving/5_driving_CAN_continuous.log,152503950,4a71f87655f2fdd255a958dbb3d7fa782ca865c7ec938e63bd4bc30032dee036,CC BY 4.0,YES
+CANdid,5_driving_GPS.log,.log,data/raw/candid/5/driving/5_driving_GPS.log,127008,f0cdf04fca27130ead5e5a94c21b9e481703d48a43329bb7e55eba20cf25d145,CC BY 4.0,YES
+CANdid,5_driving_meta.json,.json,data/raw/candid/5/driving/5_driving_meta.json,581,777e50eaf938a202b339bdd2e46dd1b6e8acc8c2b6b33e7e86611e312d1674c8,CC BY 4.0,YES
+CANdid,5_engine_annot.log,.log,data/raw/candid/5/engine/5_engine_annot.log,21,535a1cd5dec905e987517d14c40528009b5c49016792e1416a1edd59782cb151,CC BY 4.0,YES
+CANdid,5_engine_CAN.log,.log,data/raw/candid/5/engine/5_engine_CAN.log,32798610,7bb38c48068ca68fed6b417887f2799ac9ef1d50d4ad1fef59415633c2e713da,CC BY 4.0,YES
+CANdid,5_engine_GPS.log,.log,data/raw/candid/5/engine/5_engine_GPS.log,17064,c861f50a8ab90df6699d5fccd7f827d67d02395496fefd5abb0bc02a8df3bfbf,CC BY 4.0,YES
+CANdid,5_engine_meta.json,.json,data/raw/candid/5/engine/5_engine_meta.json,584,912a7d72af48fa853c1bbef5cbf84dfdf4cf78214a7a0469305d77e2deb0e943,CC BY 4.0,YES
+CANdid,5_gears_annot.log,.log,data/raw/candid/5/gears/5_gears_annot.log,314,ad06251636a7a24cd2d10bf11441ca27348eb2ffd608e3f820902b568f568b0e,CC BY 4.0,YES
+CANdid,5_gears_CAN.log,.log,data/raw/candid/5/gears/5_gears_CAN.log,15264132,c7f4896583443a3cebe5f1fe697d1219d3dbaefbf45b03a9cc1f0df70fc65076,CC BY 4.0,YES
+CANdid,5_gears_GPS.log,.log,data/raw/candid/5/gears/5_gears_GPS.log,7938,30f913d047f5a932144a91e39c83cd7296aabe77aa887b4403ef5cca88b4e731,CC BY 4.0,YES
+CANdid,5_gears_meta.json,.json,data/raw/candid/5/gears/5_gears_meta.json,610,c287c6067e1ba0351b25f211ea070fd5ac7c4810d9acde9206b464e693e6831e,CC BY 4.0,YES
+CANdid,5_indicator_annot.log,.log,data/raw/candid/5/indicator/5_indicator_annot.log,390,36aa5456fccc0a62b7c66434959666d100d061ec4bbc5945daa557d4f1bbd57f,CC BY 4.0,YES
+CANdid,5_indicator_CAN.log,.log,data/raw/candid/5/indicator/5_indicator_CAN.log,15237326,d40b49f1d0bcf256c401db85febdead6e478313bf4ff1465a0b0f5b9aacda815,CC BY 4.0,YES
+CANdid,5_indicator_GPS.log,.log,data/raw/candid/5/indicator/5_indicator_GPS.log,7938,72bd52df6a051bd9bfd9b1c70f63922233912d09b7b8ccddb54041a1dd5a3937,CC BY 4.0,YES
+CANdid,5_indicator_meta.json,.json,data/raw/candid/5/indicator/5_indicator_meta.json,616,f70ea968b2edb8d06b44bfb48838f6d89a57067dec1e734b5c9b954eca315770,CC BY 4.0,YES
+CANdid,5_lights_annot.log,.log,data/raw/candid/5/lights/5_lights_annot.log,227,a351525750ae2685e278dea9b9c86650d175d194ec80ce2a5ac7ffdfe33837f1,CC BY 4.0,YES
+CANdid,5_lights_CAN.log,.log,data/raw/candid/5/lights/5_lights_CAN.log,12955002,d3140898971b31086c70e1f0ce8875fc02694c922e39934267f20fd0dc89d4ed,CC BY 4.0,YES
+CANdid,5_lights_GPS.log,.log,data/raw/candid/5/lights/5_lights_GPS.log,6696,33eeed2dd4ff5a23dbf07a4570c4ca76aae65f6a06922a4ce67cb505d2fad3fd,CC BY 4.0,YES
+CANdid,5_lights_meta.json,.json,data/raw/candid/5/lights/5_lights_meta.json,627,e4738473833526cb9053f0730411f27b31274904afaf37bb35375cf47bf2ab7c,CC BY 4.0,YES
+CANdid,5_steering_annot.log,.log,data/raw/candid/5/steering/5_steering_annot.log,324,6d5e45d9b1b969beced1c92cbc10488bbfb13d3f95c2c9f3809c7d23d06b3dcd,CC BY 4.0,YES
+CANdid,5_steering_CAN.log,.log,data/raw/candid/5/steering/5_steering_CAN.log,15272712,4395525851e51627971c8f1272dbfad0aaaf643896d7744a489f0f61fc8f1573,CC BY 4.0,YES
+CANdid,5_steering_GPS.log,.log,data/raw/candid/5/steering/5_steering_GPS.log,7938,b3cac4a00bc025d13c1ada90e2467940dd1789b71bced87ea4f80002c52b9129,CC BY 4.0,YES
+CANdid,5_steering_meta.json,.json,data/raw/candid/5/steering/5_steering_meta.json,628,16e3eea699dc258fbe61851f4635390fd3c25ed2c5bdd10f408f106483c84975,CC BY 4.0,YES
+CANdid,6_brakes_annot.log,.log,data/raw/candid/6/brakes/6_brakes_annot.log,165,87cbc76f3edb206019d42446dd8c029b5e97275488ae0ea94fc44f3941a8e4be,CC BY 4.0,YES
+CANdid,6_brakes_CAN.log,.log,data/raw/candid/6/brakes/6_brakes_CAN.log,4155150,4191a400059f37b15e2c6b127348834e041159625a424c0ae013ff7113f9ddef,CC BY 4.0,YES
+CANdid,6_brakes_GPS.log,.log,data/raw/candid/6/brakes/6_brakes_GPS.log,4374,716ba51caa50da606d46eb2cb00a43ef5cc49c41b96c3ec906bdc6e86b2bdcbf,CC BY 4.0,YES
+CANdid,6_brakes_meta.json,.json,data/raw/candid/6/brakes/6_brakes_meta.json,583,852acc86aefce6bdbf677b8073acd2d1cffa38c12235de55e68bc292f2417ac5,CC BY 4.0,YES
+CANdid,6_driving_CAN.log,.log,data/raw/candid/6/driving/6_driving_CAN.log,122146750,4431e214c59c9c269f802073c534e06b0bad292b47c94868be26d29064f368c0,CC BY 4.0,YES
+CANdid,6_driving_CAN_continuous.log,.log,data/raw/candid/6/driving/6_driving_CAN_continuous.log,74603704,d7b4c489c0ff08de426bf24336033c58dd3069a2f659ed121ae361395dec2bba,CC BY 4.0,YES
+CANdid,6_driving_GPS.log,.log,data/raw/candid/6/driving/6_driving_GPS.log,128196,8573351a7c36cbace3652f26516abbb22ad7d7c70cbde4e2ab03147255a6d8f6,CC BY 4.0,YES
+CANdid,6_driving_meta.json,.json,data/raw/candid/6/driving/6_driving_meta.json,580,ed74054c41c18e689b98a7d0f3c6715ed8d45f3983495f445752964610b38db7,CC BY 4.0,YES
+CANdid,6_engine_annot.log,.log,data/raw/candid/6/engine/6_engine_annot.log,21,1127f3e1effe1024c435162939e4a5ebdf09bb27ea7963b44e6d2d77a83e5ac6,CC BY 4.0,YES
+CANdid,6_engine_CAN.log,.log,data/raw/candid/6/engine/6_engine_CAN.log,15610706,db2cce1e6a5dc0bd4571935b9b7baab48c38888c1df240d31d09dfe9bb967b7e,CC BY 4.0,YES
+CANdid,6_engine_meta.json,.json,data/raw/candid/6/engine/6_engine_meta.json,583,c444ea6d2378e90baf76f83375bc063e3c061e96eaa9794c60daaaacee0c834a,CC BY 4.0,YES
+CANdid,6_indicator_annot.log,.log,data/raw/candid/6/indicator/6_indicator_annot.log,390,88d30c1871c4b97d9961afd1243f60e5117566151168ef9f64e22aecc8f03c9d,CC BY 4.0,YES
+CANdid,6_indicator_CAN.log,.log,data/raw/candid/6/indicator/6_indicator_CAN.log,7556770,99b516803021f5ea100b62a3dec7b5770f41f6064c4853050b8193c54b5c6027,CC BY 4.0,YES
+CANdid,6_indicator_GPS.log,.log,data/raw/candid/6/indicator/6_indicator_GPS.log,7938,eb87f5bd56f268b99968f56119a53d9602101c980a04a022b06ee1b479e8ad03,CC BY 4.0,YES
+CANdid,6_indicator_meta.json,.json,data/raw/candid/6/indicator/6_indicator_meta.json,615,23bdda48710b9ffbf539e237d70ed566b6d9b11fd01a06afd178f5d33dde181d,CC BY 4.0,YES
+CANdid,6_lights_annot.log,.log,data/raw/candid/6/lights/6_lights_annot.log,227,523b3bdd5604d6e5a1f661c3b164c51eb38d4946c21ae1564066bcc7d944842a,CC BY 4.0,YES
+CANdid,6_lights_CAN.log,.log,data/raw/candid/6/lights/6_lights_CAN.log,6426742,1324974687e9caee8770be95255218c69208dcc9e3c0c72fd50ba8c31017c348,CC BY 4.0,YES
+CANdid,6_lights_GPS.log,.log,data/raw/candid/6/lights/6_lights_GPS.log,6750,5f8b7122495353657019ca0a3d0612c671386f08aefee44bd2d765fd5cd87a43,CC BY 4.0,YES
+CANdid,6_lights_meta.json,.json,data/raw/candid/6/lights/6_lights_meta.json,626,1eb0d34ec389698089eee75858e38c324f3a6b8a61e478cdfc9ffc9e41ad7a3e,CC BY 4.0,YES
+CANdid,7_brakes_annot.log,.log,data/raw/candid/7/brakes/7_brakes_annot.log,165,ecd490909553323fda28788c082d384c8ac390e31ceb5c794f2219d322085e8f,CC BY 4.0,YES
+CANdid,7_brakes_CAN.log,.log,data/raw/candid/7/brakes/7_brakes_CAN.log,1153910,326372d482e96649ef5570bca4618ae04504b98867d7fa225da4c37638b10d45,CC BY 4.0,YES
+CANdid,7_brakes_GPS.log,.log,data/raw/candid/7/brakes/7_brakes_GPS.log,4455,4fda033bb17b94752dccfeae5a2d54d60b3cdc0cf096adadad777aee406d11d9,CC BY 4.0,YES
+CANdid,7_brakes_meta.json,.json,data/raw/candid/7/brakes/7_brakes_meta.json,587,154ce3dd8c17b218d9e103db88860c1b9b116a9031d3f55059d1abc3d9079201,CC BY 4.0,YES
+CANdid,7_driving_CAN.log,.log,data/raw/candid/7/driving/7_driving_CAN.log,211106834,e6406852503c1adc5dc68af41d5f987e8fb1d3c4a8bfa1356db7310a268d0cd0,CC BY 4.0,YES
+CANdid,7_driving_CAN_continuous.log,.log,data/raw/candid/7/driving/7_driving_CAN_continuous.log,154757202,bf2fa0cf23ac4ccb155c4d85216b3e45539c0643c5dcbb8d92b9e00730c7aea1,CC BY 4.0,YES
+CANdid,7_driving_GPS.log,.log,data/raw/candid/7/driving/7_driving_GPS.log,162303,2a634be2931104bf2dd69b75a4824b8fbdb34792e87f8c39b358efeff0514545,CC BY 4.0,YES
+CANdid,7_driving_meta.json,.json,data/raw/candid/7/driving/7_driving_meta.json,584,480cbb2f199cbcd9bbbd9d0fce15d9bad18f8be1728f3a7d40e485a45a70e8b4,CC BY 4.0,YES
+CANdid,7_engine_annot.log,.log,data/raw/candid/7/engine/7_engine_annot.log,21,6ac7526df21d1449766652c1b764fd35e8e8849b1b4a4b329ca280f3347a5498,CC BY 4.0,YES
+CANdid,7_engine_CAN.log,.log,data/raw/candid/7/engine/7_engine_CAN.log,21606798,9fff2aee3a330f5da5ee5e7299db3626df339643e3f49654081b9025b3265136,CC BY 4.0,YES
+CANdid,7_engine_GPS.log,.log,data/raw/candid/7/engine/7_engine_GPS.log,17380,d4540addbc0dc6d340239e8d17096d460cc0bcfe0d9280a93c4231304ec26e4a,CC BY 4.0,YES
+CANdid,7_engine_meta.json,.json,data/raw/candid/7/engine/7_engine_meta.json,587,ccbdffb524f5b836cda35f1c312ddaf9c36025434f4383f862d1f434c2eae2fd,CC BY 4.0,YES
+CANdid,7_gears_annot.log,.log,data/raw/candid/7/gears/7_gears_annot.log,314,62d60d110d3ac9a4f1a43ff2f1e62e7445a1dce0c1ab802b43f59634a5046b84,CC BY 4.0,YES
+CANdid,7_gears_CAN.log,.log,data/raw/candid/7/gears/7_gears_CAN.log,10441172,145ea94ce3a9bbd4076947b94f16a175a7742b974e6c341515bb9506f0808592,CC BY 4.0,YES
+CANdid,7_gears_GPS.log,.log,data/raw/candid/7/gears/7_gears_GPS.log,8085,21fdc1c74e9772660dda8d5b2fe0a62221b178603af8394be3db7399901d738d,CC BY 4.0,YES
+CANdid,7_gears_meta.json,.json,data/raw/candid/7/gears/7_gears_meta.json,613,09faf382a52ac099cf0859f43d8f9fe31e371466fdfbc44688e42ea2f598ca3f,CC BY 4.0,YES
+CANdid,7_indicator_annot.log,.log,data/raw/candid/7/indicator/7_indicator_annot.log,390,a377d4dc8638829591180f4542480b20b109ddac5c9e21b1507a9a86a8b0485f,CC BY 4.0,YES
+CANdid,7_indicator_CAN.log,.log,data/raw/candid/7/indicator/7_indicator_CAN.log,10439378,b46c13e464089e3b55c61b523d687c6c7a08c1256d1f6e598892550ef3818333,CC BY 4.0,YES
+CANdid,7_indicator_GPS.log,.log,data/raw/candid/7/indicator/7_indicator_GPS.log,8085,56046df919f8e12044f946439922d021565fbf306a3c1f735ade2faaf277de0a,CC BY 4.0,YES
+CANdid,7_indicator_meta.json,.json,data/raw/candid/7/indicator/7_indicator_meta.json,619,e0effcbd0731c34bed2c9dc3317d3edbef25e90c31272a2fcdf17a374aa27c39,CC BY 4.0,YES
+CANdid,7_lights_annot.log,.log,data/raw/candid/7/lights/7_lights_annot.log,227,49ea11a8bae0440b3f6dd95f05873a3b5a623d078f616a89cde7aa525c4aee46,CC BY 4.0,YES
+CANdid,7_lights_CAN.log,.log,data/raw/candid/7/lights/7_lights_CAN.log,1794874,5836a859da67cb83975c2dc266031713ba5c3e7a577e27e2f3882f994edb80f7,CC BY 4.0,YES
+CANdid,7_lights_GPS.log,.log,data/raw/candid/7/lights/7_lights_GPS.log,6875,cd72973dd8394785a9c2f46a1fca607bf715a412b52831108c416ef84244873e,CC BY 4.0,YES
+CANdid,7_lights_meta.json,.json,data/raw/candid/7/lights/7_lights_meta.json,630,eee7c5042ef384d11a1cefa16c20fbbda767e21a75c32ca3fc784e050a2bca13,CC BY 4.0,YES
+CANdid,7_steering_annot.log,.log,data/raw/candid/7/steering/7_steering_annot.log,324,7a1d46cf1639eea9728211adb0549c49d4f0b47698aa8dd2b7e1c61278aa1ddf,CC BY 4.0,YES
+CANdid,7_steering_CAN.log,.log,data/raw/candid/7/steering/7_steering_CAN.log,10429672,c857d91c045d8bff346b0f8ba3b4e22edee69907c3213212551f1d29e9455ad9,CC BY 4.0,YES
+CANdid,7_steering_GPS.log,.log,data/raw/candid/7/steering/7_steering_GPS.log,8085,a21a3f244dff17b9a9bd98f275d8814c6927280628f22ba0a855cfc5217030b6,CC BY 4.0,YES
+CANdid,7_steering_meta.json,.json,data/raw/candid/7/steering/7_steering_meta.json,631,8ded4f7f6ddb1f9b2fd68c3d596a20101423951290c274f66de4f6d5b0a33621,CC BY 4.0,YES
+CANdid,8_brakes_annot.log,.log,data/raw/candid/8/brakes/8_brakes_annot.log,165,4a5b9038d6d538ff209fe76dc39c825561481d3bf49b1c391bdce6c454c6b21b,CC BY 4.0,YES
+CANdid,8_brakes_CAN.log,.log,data/raw/candid/8/brakes/8_brakes_CAN.log,6470820,0bf9ed416c64211026a1b6d2921b13bb9ddc2a63f8a752822b0cf644592e9146,CC BY 4.0,YES
+CANdid,8_brakes_GPS.log,.log,data/raw/candid/8/brakes/8_brakes_GPS.log,4266,65937b0e75727262490083e20f2c997174f1a9c757d1282eaaebd3511a0158ee,CC BY 4.0,YES
+CANdid,8_brakes_meta.json,.json,data/raw/candid/8/brakes/8_brakes_meta.json,587,89c695d8960413aa5c83c0c3d9a165201523c41e7c6e5fc9f537c3cf9707998f,CC BY 4.0,YES
+CANdid,8_driving_CAN.log,.log,data/raw/candid/8/driving/8_driving_CAN.log,249358272,66a4e85c669893ced9bbb47374e761585a343534ecaf68d1a44d5af0fd8e11c7,CC BY 4.0,YES
+CANdid,8_driving_CAN_continuous.log,.log,data/raw/candid/8/driving/8_driving_CAN_continuous.log,248693940,a679f69502658f813cdc48897f7e63d4295ecc9da5c8fc08c1fa39e3d0bf324e,CC BY 4.0,YES
+CANdid,8_driving_GPS.log,.log,data/raw/candid/8/driving/8_driving_GPS.log,169182,59f1b39b2665e2e323af5a26d2e3383d887c7cadece65df5ee40ddc6f89d8d74,CC BY 4.0,YES
+CANdid,8_driving_meta.json,.json,data/raw/candid/8/driving/8_driving_meta.json,584,69acb0f8da2a79d9926e8fada53dcebff7465a1b8660708d1671fd80e56ca660,CC BY 4.0,YES
+CANdid,8_engine_annot.log,.log,data/raw/candid/8/engine/8_engine_annot.log,21,fff2e022db85545f789d127774092ef15e54f5810205595c3da3c472bd359fe6,CC BY 4.0,YES
+CANdid,8_engine_CAN.log,.log,data/raw/candid/8/engine/8_engine_CAN.log,25191394,e55c5ea7b0db74a37dc7ea64db87a8fd00cc37d887971294e2b4a9aa35768ca1,CC BY 4.0,YES
+CANdid,8_engine_GPS.log,.log,data/raw/candid/8/engine/8_engine_GPS.log,17064,bb0b0d7e8d04d8a5e150ac400c37f30af778aa2e7a6a6873de187a629b4c1c5b,CC BY 4.0,YES
+CANdid,8_engine_meta.json,.json,data/raw/candid/8/engine/8_engine_meta.json,587,61e0423fb2572c60552a074bcb47ed1cbcc7afee579ca5a680811d401c827977,CC BY 4.0,YES
+CANdid,8_gears_annot.log,.log,data/raw/candid/8/gears/8_gears_annot.log,314,8405115bd3c5289fd339e0b050fcc1226fb42a1ad17a2d266767da3a74da48cd,CC BY 4.0,YES
+CANdid,8_gears_CAN.log,.log,data/raw/candid/8/gears/8_gears_CAN.log,11700606,42f3b423597d5676a5961b1a30cd9a5d9495d76ea7bac9f3a61cbbd71d57bb13,CC BY 4.0,YES
+CANdid,8_gears_GPS.log,.log,data/raw/candid/8/gears/8_gears_GPS.log,7938,54a00477ced888c4c6b9d86ec971507909e5717d8d8d082bd20273714478d980,CC BY 4.0,YES
+CANdid,8_gears_meta.json,.json,data/raw/candid/8/gears/8_gears_meta.json,613,7f808298a5e4996929e3781943e8eacca5c60ae99c4638d9e680b1a0984c2275,CC BY 4.0,YES
+CANdid,8_indicator_annot.log,.log,data/raw/candid/8/indicator/8_indicator_annot.log,390,8fb85193b881e98ba0f303344968e4ece848430feda6c47b0c36da4751ca98d6,CC BY 4.0,YES
+CANdid,8_indicator_CAN.log,.log,data/raw/candid/8/indicator/8_indicator_CAN.log,11744398,fe5b4bf1ff2f6bf32c9f2c1a4645ec4eac67ad6ccccf30729bbad0cd12beda08,CC BY 4.0,YES
+CANdid,8_indicator_GPS.log,.log,data/raw/candid/8/indicator/8_indicator_GPS.log,7938,37b6cdcfe90ead45b200dd864ef3d4972539824fce5636cd639573e4c661a231,CC BY 4.0,YES
+CANdid,8_indicator_meta.json,.json,data/raw/candid/8/indicator/8_indicator_meta.json,619,190859bb6e331e940e6bb11f943cd824f4655107156f62b952446f8af7ada581,CC BY 4.0,YES
+CANdid,8_lights_annot.log,.log,data/raw/candid/8/lights/8_lights_annot.log,227,34b8800e9fa0d25105ea5c701fa4c069a6c41ba92aa6ab53e11c620cfb264ca6,CC BY 4.0,YES
+CANdid,8_lights_CAN.log,.log,data/raw/candid/8/lights/8_lights_CAN.log,9972524,2071ce203fd18cac82f2cee744cc6debde79e9479f128920769d156f01579463,CC BY 4.0,YES
+CANdid,8_lights_GPS.log,.log,data/raw/candid/8/lights/8_lights_GPS.log,6750,876179b5bbdb583a2dc4f2ddabf4f1ac864f4be0183a700bcca9904337206f6f,CC BY 4.0,YES
+CANdid,8_lights_meta.json,.json,data/raw/candid/8/lights/8_lights_meta.json,630,cdc4c1db731699e76e5a9d9449ee9d08c02f7b307652be54e092a5e54885482a,CC BY 4.0,YES
+CANdid,8_steering_annot.log,.log,data/raw/candid/8/steering/8_steering_annot.log,324,3af1335dd7f7e24965472e6aba3c620ff8b6dfa77de6e0fce1cf066fb14bbe40,CC BY 4.0,YES
+CANdid,8_steering_CAN.log,.log,data/raw/candid/8/steering/8_steering_CAN.log,11699778,919d8b171504a27cbf304bb4feba2a5a2c6f28e5c80dd4b96cb2efb19d50a0a6,CC BY 4.0,YES
+CANdid,8_steering_GPS.log,.log,data/raw/candid/8/steering/8_steering_GPS.log,7938,83ef1d5662c7fa31570f63592763ddbf27e5fba4ca81b282a1586f980e7fd129,CC BY 4.0,YES
+CANdid,8_steering_meta.json,.json,data/raw/candid/8/steering/8_steering_meta.json,631,e51145e3cfae7ff6bbc5269fadbe889ac42e305b2d6ae54a71784e20455795eb,CC BY 4.0,YES
+CANdid,9_brakes_annot.log,.log,data/raw/candid/9/brakes/9_brakes_annot.log,165,7c6a68c9d2b58ce74dff2f4a523f7ae0c9dde577ee488240461e0c2434307330,CC BY 4.0,YES
+CANdid,9_brakes_CAN.log,.log,data/raw/candid/9/brakes/9_brakes_CAN.log,3091762,9cf65cecb04d99cac55adb5ccffa40f4b8ea26198ddc62a9eb684caaa9a4ff05,CC BY 4.0,YES
+CANdid,9_brakes_GPS.log,.log,data/raw/candid/9/brakes/9_brakes_GPS.log,4374,98c23c2a53859653fca646a5559bd2fe82b69d494f04336bb732341efc0bc12e,CC BY 4.0,YES
+CANdid,9_brakes_meta.json,.json,data/raw/candid/9/brakes/9_brakes_meta.json,579,dca79754753e11f47820cbb7da3a5a0d2cbbe07f56825a087bb3b78431fe0960,CC BY 4.0,YES
+CANdid,9_driving_CAN.log,.log,data/raw/candid/9/driving/9_driving_CAN.log,95656994,fd5dea71848c2b0fe433dca260b6e76f90fa0ee61cfe33a24bd6a373fdcfb153,CC BY 4.0,YES
+CANdid,9_driving_CAN_continuous.log,.log,data/raw/candid/9/driving/9_driving_CAN_continuous.log,38641498,4006f2b3ee1e4aeeed61b9df675cecd4657e1180012aa463b5953c4dc5000e6d,CC BY 4.0,YES
+CANdid,9_driving_GPS.log,.log,data/raw/candid/9/driving/9_driving_GPS.log,135054,0cade360e0446f50d3ee6e0d54942d1e07a0838668b76c1fd3d344147198f573,CC BY 4.0,YES
+CANdid,9_driving_meta.json,.json,data/raw/candid/9/driving/9_driving_meta.json,576,474bb818c5fe561bff4cda12f865de5649fb546f9623c63ffbe6fc0043edceac,CC BY 4.0,YES
+CANdid,9_engine_annot.log,.log,data/raw/candid/9/engine/9_engine_annot.log,21,9e04394d39031127b4ac326652aab609a2ac554865396ae6fe0efbb34d65724b,CC BY 4.0,YES
+CANdid,9_engine_CAN.log,.log,data/raw/candid/9/engine/9_engine_CAN.log,12088760,6e4f94fd0c3ca6d9e8ee883f67b2e349c244744c12f26df9af109c5e5a4a9505,CC BY 4.0,YES
+CANdid,9_engine_GPS.log,.log,data/raw/candid/9/engine/9_engine_GPS.log,17064,e257612a8795af92ec7314e80091e7554cfd0b1eda42b6dffc0d51e81f3aabec,CC BY 4.0,YES
+CANdid,9_engine_meta.json,.json,data/raw/candid/9/engine/9_engine_meta.json,579,96b59db74f2543f8081ef848725caa0f64c5dec0a8be23cdd897d3cbc03dcb1e,CC BY 4.0,YES
+CANdid,9_gears_annot.log,.log,data/raw/candid/9/gears/9_gears_annot.log,314,7812d781c4ee181d0f2de6c14a3ac1197b025d54ecf4d0f974a5b9f2df564684,CC BY 4.0,YES
+CANdid,9_gears_CAN.log,.log,data/raw/candid/9/gears/9_gears_CAN.log,5633882,f3e2072ebbd978520770685dde398615600b1b8498b514ab551fb5755130014a,CC BY 4.0,YES
+CANdid,9_gears_GPS.log,.log,data/raw/candid/9/gears/9_gears_GPS.log,7938,d850cb2a2d1875d2f619bf89784fddf3cc30aa4d8de4963511c8c6457562b109,CC BY 4.0,YES
+CANdid,9_gears_meta.json,.json,data/raw/candid/9/gears/9_gears_meta.json,605,e1a81cf0a460d58c0dcfb5d2c99de868ab417f84e5fa2276cfe41ab2751c157e,CC BY 4.0,YES
+CANdid,9_indicator_annot.log,.log,data/raw/candid/9/indicator/9_indicator_annot.log,390,2473cf5061b9934828ecbbc57fda9c66afdbb53723448d47c30519cde4eebf23,CC BY 4.0,YES
+CANdid,9_indicator_CAN.log,.log,data/raw/candid/9/indicator/9_indicator_CAN.log,5623934,768d9ffbb484f7647bef2d1015036fb6eae4117cb4417efdf56be4b5ff8ec941,CC BY 4.0,YES
+CANdid,9_indicator_GPS.log,.log,data/raw/candid/9/indicator/9_indicator_GPS.log,7938,c905e3915f040074a445c3c947b1011cca6df9f0f96663511d2b3af65abdacb9,CC BY 4.0,YES
+CANdid,9_indicator_meta.json,.json,data/raw/candid/9/indicator/9_indicator_meta.json,611,3bc0c3fb9fa099d4c9fe1cda38b9df17c1b80e01613de14ff0ccfe5761012545,CC BY 4.0,YES
+CANdid,9_lights_annot.log,.log,data/raw/candid/9/lights/9_lights_annot.log,227,5a565f39f7456b554c6808fb244eb52af476a74488f7835fc170cb28221c7346,CC BY 4.0,YES
+CANdid,9_lights_CAN.log,.log,data/raw/candid/9/lights/9_lights_CAN.log,4786868,778e3f721315fc0d4024c591b63e622146ada24faafd0e1516bc29d3ca91d569,CC BY 4.0,YES
+CANdid,9_lights_GPS.log,.log,data/raw/candid/9/lights/9_lights_GPS.log,6750,a50f2a323eb3976d6b568663a52ba153869b434c27fad4e04286d0a463481fb8,CC BY 4.0,YES
+CANdid,9_lights_meta.json,.json,data/raw/candid/9/lights/9_lights_meta.json,622,bc524da8a7100e32d4eeea2addfa5a0e29a5237876a8cad9e7c068a0b0a1b7c0,CC BY 4.0,YES
+CANdid,9_steering_annot.log,.log,data/raw/candid/9/steering/9_steering_annot.log,324,dbc8cfee638e5a6190dbfc4177c99068a37b77df08069ff4f196ed4c32325b7f,CC BY 4.0,YES
+CANdid,9_steering_CAN.log,.log,data/raw/candid/9/steering/9_steering_CAN.log,5626424,fac8b94a69931e1e328459fd82f98616ad78ff9cac31724d857c48e799f140ff,CC BY 4.0,YES
+CANdid,9_steering_GPS.log,.log,data/raw/candid/9/steering/9_steering_GPS.log,7938,20e44ef46fb3b834bf72f653f7fd899a78207585e15f1f5bf1fda55f01d0b391,CC BY 4.0,YES
+CANdid,9_steering_meta.json,.json,data/raw/candid/9/steering/9_steering_meta.json,623,8019c38ce23e8dde3aa9e3fa618db3c19320576b022c61b7a7ce15338f3d1fd0,CC BY 4.0,YES
+CANdid,interrupts.json,.json,data/raw/candid/interrupts.json,1547,c3f15432ad117fae92fd61e132dbdf485e13451e29bcc18a1e4d12f1eb10578a,CC BY 4.0,NO
+CANdid,README.md,.md,data/raw/candid/README.md,4239,cb10348960e0a8d4ee66fc0dbd57a2005417ee63b097e988e83b7ce8c65e7398,CC BY 4.0,NO
+Opel_Peugeot,opel_corsa_01.csv,.csv,data/opel_peugeot/archive/opel_corsa_01.csv,1236332,83184914218c16e5a502d986215443d4db3725fc7330fe40a3d28a4433472ff8,Unconfirmed,NO
+Opel_Peugeot,opel_corsa_02.csv,.csv,data/opel_peugeot/archive/opel_corsa_02.csv,729939,86a5539f1f66f16aa6800a121ba3de3bfc074bbf9a1a205465ae6c686025766d,Unconfirmed,NO
+Opel_Peugeot,peugeot_207_01.csv,.csv,data/opel_peugeot/archive/peugeot_207_01.csv,1471799,d35308a9deebf4d97a09d8f50c52e8e026f51793c0d6f3d09992413c41e23b20,Unconfirmed,NO
+Opel_Peugeot,peugeot_207_02.csv,.csv,data/opel_peugeot/archive/peugeot_207_02.csv,793413,a49237ea1baf48e4e741229cbffb2297c1a87efcdfdf3b42ea92346286aa25a7,Unconfirmed,NO
+Opel_Peugeot,archive.zip,.zip,data/opel_peugeot/archive.zip,1055720,01ff95d7ef55dd740c4036726ca5ecc4173584ccf719c385161961e5a4922b94,Unconfirmed,YES
+Opel_Corsa_D,archive (1).zip,.zip,data/unverified/archive (1).zip,142933825,56b14f04c0ee48749f28f8ea4c8030971cbe5b38fb4cba5862f9f6e21d51b985,Unconfirmed,YES
+Opel_Corsa_D,archive (1).zip,.zip,vehicle gpt dataset/archive (1).zip,142933825,56b14f04c0ee48749f28f8ea4c8030971cbe5b38fb4cba5862f9f6e21d51b985,Unconfirmed,YES
+Opel_Peugeot,archive.zip,.zip,vehicle gpt dataset/archive.zip,1055720,01ff95d7ef55dd740c4036726ca5ecc4173584ccf719c385161961e5a4922b94,Unconfirmed,YES
+Unknown,1_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/brakes/1_brakes_annot.log,165,02988a90357e754731fdf603e949ba18c57b954fc0d679f9d4d7a3ac61723040,Requires review,YES
+Unknown,1_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/brakes/1_brakes_CAN.log,8359774,c6a0439d90682d4d235f2c4c53b1351343bbc2a81feb8b96c2ef3410931ff517,Requires review,YES
+Unknown,1_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/brakes/1_brakes_GPS.log,4266,0fe756cf6744cd48db8aaa1f99eadc5a0419aa770a86327a75ed41f46a2b7c88,Requires review,YES
+Unknown,1_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/brakes/1_brakes_meta.json,581,42297fbdc1df3fac50c074e89cd03f90ce2690acbc495f346cb1ef44c15cef17,Requires review,YES
+Unknown,1_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/driving/1_driving_CAN.log,165476436,03f8fa4332d43ef4b2cfad03867db550a74259f7ce13d6f2b1f84870a6e6eb98,Requires review,YES
+Unknown,1_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/driving/1_driving_CAN_continuous.log,165475694,80c8d8fd1672383c02c5b6d05edbd3a9896bc7c79b219af8d6b4badd850ceaea,Requires review,YES
+Unknown,1_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/driving/1_driving_GPS.log,86617,74fe3e4a0d75bf0b750cc9414dbabc9c78b29b18d6dd6d61b7888a0c008f909c,Requires review,YES
+Unknown,1_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/driving/1_driving_meta.json,578,a1c675d53e2371f0c183bdf31a3b56daf39d7c22adacd4877e86f7a4b3162b2b,Requires review,YES
+Unknown,1_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/engine/1_engine_annot.log,21,393c8fd07019f7c8f13a8a1c478a8c28d2fe57f05265f65c605c24bcf39af630,Requires review,YES
+Unknown,1_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/engine/1_engine_CAN.log,32634708,ade9c79c51f3544cd236163fe386aa236a721de57920a4adb9b4ddc25e28eaa1,Requires review,YES
+Unknown,1_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/engine/1_engine_GPS.log,17064,ca6a302ab0644dbd5962d27a1bb0b4b46be540103642f670127545f21c0102c9,Requires review,YES
+Unknown,1_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/engine/1_engine_meta.json,581,56fdfabbfdf9a45c226b2f60414ea4c74c056dd16527688a193c2ddc2e716f24,Requires review,YES
+Unknown,1_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/gears/1_gears_annot.log,314,272b60e030bb8a035f077dd85ce2e4afca3f00530123bec958a4b02216d54329,Requires review,YES
+Unknown,1_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/gears/1_gears_CAN.log,15208336,39e8e21368e119d5456c41fc57d2b4157a391d51e3a3fd3517fd9128586b2fc3,Requires review,YES
+Unknown,1_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/gears/1_gears_GPS.log,7938,03a42b51632773558af1b17cd820dc05fd064f94d5d41c9f98325b2adeac34a5,Requires review,YES
+Unknown,1_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/gears/1_gears_meta.json,607,9b09e585d6f71e00aad6ce58c3ea786aaeeeb062cd5b19eea7a76e8e3e74da85,Requires review,YES
+Unknown,1_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/indicator/1_indicator_annot.log,390,598eff3e806054b8d0385b82c6ec8d4f040cca877cb614c909eae9bdf40c8161,Requires review,YES
+Unknown,1_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/indicator/1_indicator_CAN.log,15185132,71f77a92142648f0778a10229223577357511293163aacf1997da837257fbdf8,Requires review,YES
+Unknown,1_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/indicator/1_indicator_GPS.log,7938,766e60bdd1c2c507e2619825477a4be5ea9195ee3db517b6858e86f3d3f3cd2d,Requires review,YES
+Unknown,1_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/indicator/1_indicator_meta.json,613,a534092485c0bf62d0a2af127a5092f9485ccaf150fd68549459dc29eddde5ce,Requires review,YES
+Unknown,1_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/lights/1_lights_annot.log,227,0d3b57113dd9675d7db78d202cdadc6529e97e5a2933018e8ba677c17f94e8eb,Requires review,YES
+Unknown,1_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/lights/1_lights_CAN.log,12906898,0affd1a7b9297f2c80a693e77f17370d399b19730b5c5952e4b8aa9603a2ff18,Requires review,YES
+Unknown,1_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/lights/1_lights_GPS.log,6750,67dd4a49a6274ba531ce69d6857a39f1ffd98d2771237f3a4b96726f61c1f85a,Requires review,YES
+Unknown,1_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/lights/1_lights_meta.json,624,472744517be7d2136dbf0232f060c1440287e925690cc94485eb98bae3b513b2,Requires review,YES
+Unknown,1_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/steering/1_steering_annot.log,324,9f450ce8bf90e2222fb47b7b371c9d1fb45875aeb80f3d6d57fd8879b81ecffc,Requires review,YES
+Unknown,1_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/steering/1_steering_CAN.log,15180876,77c6a4329ed7ada6e8b431440063cfe19ea7361f888e051ba0ec2080bbad45da,Requires review,YES
+Unknown,1_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/1/steering/1_steering_GPS.log,7938,f54d3e3c9b3fabd67475d7b855a48fd0ca4e2f14951163a430b0cbb6d2305556,Requires review,YES
+Unknown,1_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/1/steering/1_steering_meta.json,625,3805751ff0686c04c938c93afec0ebc3a31f457dc70a158a29a1a6b5f3e28a57,Requires review,YES
+Unknown,10_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/brakes/10_brakes_annot.log,165,c61a4b16532608688535dcb14bbd58f491f14490d110e98665403ea783018f63,Requires review,YES
+Unknown,10_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/brakes/10_brakes_CAN.log,6993648,b340bb7620abfbb570abb25491e5dd5f08db3aab0ee330f3b07f4117d08ab529,Requires review,YES
+Unknown,10_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/brakes/10_brakes_GPS.log,4374,1f3798c624d39d78440dd753c4a47455744ad869d43681e14776af8f82c1f555,Requires review,YES
+Unknown,10_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/brakes/10_brakes_meta.json,585,53cc25bf99c013dfc4caa667fbf02c0782b25a087baadcb79119e269949cab70,Requires review,YES
+Unknown,10_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/driving/10_driving_CAN.log,145637522,f5325b95825377bb1513515bb974d32e882fe736c8f8f7f6d8831e41e904d86a,Requires review,YES
+Unknown,10_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/driving/10_driving_CAN_continuous.log,145635778,8bd6d16605b0354747df6f73cb6ae6bec16779cbd39622a45781dbf36d0a26d7,Requires review,YES
+Unknown,10_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/driving/10_driving_GPS.log,91044,4141f37230a251e6c5d98449e21775066b6b7eaa6522e4815cb3872007dcd250,Requires review,YES
+Unknown,10_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/driving/10_driving_meta.json,582,0aaaa734e5fa0366254ee8f867fc7f78a43560eb23fe5b1e53e77aa2adeab950,Requires review,YES
+Unknown,10_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/engine/10_engine_annot.log,21,b78e6facff59c72213da0440e97795d5ccbe4eaf5cb5f84c13a1f9c3ea806b09,Requires review,YES
+Unknown,10_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/engine/10_engine_CAN.log,27295876,b51b3549808c3f908a5051db2b9c4692d743f1e8ef1ae1b6c48938f450a96f41,Requires review,YES
+Unknown,10_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/engine/10_engine_GPS.log,17064,b3ab412fe61c11e91d4a9a780bccf5035f164246e58243018a714b461d2ab6d0,Requires review,YES
+Unknown,10_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/engine/10_engine_meta.json,585,b52347e5b32e72e3ab5266d194ffeabb039197096f980764643d3b4c63ddb1dd,Requires review,YES
+Unknown,10_gearsm_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/gearsm/10_gearsm_annot.log,327,cdc78ad6198fe65d2c16dad634766112840ac94646470b899e46aae9fdfd551c,Requires review,YES
+Unknown,10_gearsm_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/gearsm/10_gearsm_CAN.log,12688210,c36e0bf89ec7ebc3bfdd0c09d24ddede232a4605b70ad7f5824ab29be0fb07d6,Requires review,YES
+Unknown,10_gearsm_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/gearsm/10_gearsm_GPS.log,7938,e8bec4545c44ec0691f1d176df5c3744d346b9d2a192276b05add2de10e6d6a2,Requires review,YES
+Unknown,10_gearsm_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/gearsm/10_gearsm_meta.json,640,8914d70c8f8a3d44b52ab8ed9652faa548cd40b9f3a29b253f1f63c6bba43509,Requires review,YES
+Unknown,10_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/indicator/10_indicator_annot.log,390,8186895778071f6370854a79101a49d98875bee7125c185c785690957b06b540,Requires review,YES
+Unknown,10_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/indicator/10_indicator_CAN.log,12712060,25837e359a23c879c1e5e556f366e609b36f73ca580157e9273d71e5cf8304f9,Requires review,YES
+Unknown,10_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/indicator/10_indicator_GPS.log,7938,637ae88f8e1458f6c6ddfaeaa197f875cea464bc469078150a63931e72b43366,Requires review,YES
+Unknown,10_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/indicator/10_indicator_meta.json,617,5cf724c8a0ec6f4c42084803424181ffa9e2c0de926d6ab606a0c492311a4d79,Requires review,YES
+Unknown,10_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/lights/10_lights_annot.log,227,80a83e68de2bb5569bbaa2c2556285035c533b4c403059ddc201dc1dd7583010,Requires review,YES
+Unknown,10_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/lights/10_lights_CAN.log,10809896,279a3f4f10ef6c7d8a2665fdeebd13bb44350321b34661176bfe69831a8a7a1c,Requires review,YES
+Unknown,10_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/lights/10_lights_GPS.log,6642,d0f5124e4f4f106fa42ad080476eb03953ef90349df781e6445e2ed13d89a861,Requires review,YES
+Unknown,10_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/lights/10_lights_meta.json,628,00ad5b201c67fa44c9586c064113ad00a4fc08f553dae8fb58817d0de29046c1,Requires review,YES
+Unknown,10_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/steering/10_steering_annot.log,324,b0a00d12fb5612d4ffadc674fd7c7f99bfad97dce61c643c07ff67ffd89300f7,Requires review,YES
+Unknown,10_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/steering/10_steering_CAN.log,12688030,30e72a1ebf6070d74033e8e9e7463462bbe384be6fa9794f86a200bd9dca8b7f,Requires review,YES
+Unknown,10_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/10/steering/10_steering_GPS.log,7938,d715e9b84cddaa3103e5ab25299faf3af3259a0cd0f9eb7558f131426f89c7bb,Requires review,YES
+Unknown,10_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/10/steering/10_steering_meta.json,629,94aacd622b183676e3a9eac7525c70de67b4db7047c041d68fb58b03cb7b6fde,Requires review,YES
+Unknown,2_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/brakes/2_brakes_annot.log,165,55576a3d9638391d47ce6c91515c9ae9fde83ae08ca7521d4b92c1abbbe00c72,Requires review,YES
+Unknown,2_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/brakes/2_brakes_CAN.log,8493164,616472907ce91c839ab95d59ec26a5621fc5a3ff94194600e468d1fd2b149f67,Requires review,YES
+Unknown,2_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/brakes/2_brakes_GPS.log,4374,3cc6e06dfde2ab51447821f24af3b374583c094b10a2a2d911834f5fcd27ed30,Requires review,YES
+Unknown,2_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/brakes/2_brakes_meta.json,599,82f0fb9588335f7d986b7da99c0f7a3a7870e45308ef23c7e2849ad0c85937ff,Requires review,YES
+Unknown,2_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_CAN_continuous.log,122602972,fd3c2154ee8009fdc8c0d088803ba9b5d7c428323fcf659bf38b7d4776d3fad2,Requires review,YES
+Unknown,2_driving_CAN_pt1.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_CAN_pt1.log,192644780,3dd8ac7a0ae13ebfa981bf2c95c561380caca564ee0372c906c6623f427ad7dc,Requires review,YES
+Unknown,2_driving_CAN_pt2.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_CAN_pt2.log,122602972,fd3c2154ee8009fdc8c0d088803ba9b5d7c428323fcf659bf38b7d4776d3fad2,Requires review,YES
+Unknown,2_driving_CAN_pt3.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_CAN_pt3.log,89458822,905892ddee64150d72bb5cbd1fedb6452cc364847f2aa4df624f3e637e5316f9,Requires review,YES
+Unknown,2_driving_GPS_pt1.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_GPS_pt1.log,100176,b1e309113a88beedd3bf53b2a9c9105ddcb9b49084343ddb8946e7861fae4e41,Requires review,YES
+Unknown,2_driving_GPS_pt2.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_GPS_pt2.log,63635,c36663f0cbb14d65b8567867b143ccd3add71fd354b0242797b0033b59861f1c,Requires review,YES
+Unknown,2_driving_GPS_pt3.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_GPS_pt3.log,46614,a47840ad5a321571663b0c43c0515eae9982b2e30db4c052b0dd7451ed561431,Requires review,YES
+Unknown,2_driving_meta_pt1.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_meta_pt1.json,596,e80a802704a83028f28663b4dc905c68a72d1b45707fe4a24f4063b06b874283,Requires review,YES
+Unknown,2_driving_meta_pt2.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_meta_pt2.json,596,65e803ec16cfe36f4bb0e6be795a74aac38ef42f5f7df8f82bb11268b310f697,Requires review,YES
+Unknown,2_driving_meta_pt3.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/driving/2_driving_meta_pt3.json,595,68015af5eaefb5d2a5817dc9135f43ea57c2119914029f5f4c6c31615c1017b6,Requires review,YES
+Unknown,2_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/engine/2_engine_annot.log,21,c61db7c8695914d745298106b31c8c95e148437102177ff8fe1fce1b6d7b5701,Requires review,YES
+Unknown,2_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/engine/2_engine_CAN.log,33032784,e9184d71f56ad20d3816186b9ca1a7bf39961d9fa4f2064b97e5137a08dc0be8,Requires review,YES
+Unknown,2_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/engine/2_engine_GPS.log,17010,818d24eef84ba478b9d08a67e2d545ac92a7a0e609fd08b7ac69303031d2ce6d,Requires review,YES
+Unknown,2_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/engine/2_engine_meta.json,599,b86840b0f036fd8347aa791e044d2e20306bc1fca2c43cf30ac9a1d92f12370a,Requires review,YES
+Unknown,2_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/gears/2_gears_annot.log,314,5f3c0a70f3b522e589c7f4e98583d6eef5ecd4b9422cb5540535034de31fe4bd,Requires review,YES
+Unknown,2_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/gears/2_gears_CAN.log,15358112,55faf75c53592f344bc4c9d2356759c5076b1426d90662b478cc3f43e6114fda,Requires review,YES
+Unknown,2_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/gears/2_gears_GPS.log,7938,a4a776ad3743744c24396b28f6818ebd3866eb12b6aa8e87118b940afa3e215e,Requires review,YES
+Unknown,2_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/gears/2_gears_meta.json,625,becd2476d82ef139dfdc3937780b2f9ab71585914cb766111b3639e4139c2abe,Requires review,YES
+Unknown,2_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/indicator/2_indicator_annot.log,390,359464df834bb380c85206c57c24743743d80a35ba85975e040797cb5baa3c25,Requires review,YES
+Unknown,2_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/indicator/2_indicator_CAN.log,15396798,28923db426bde4db1e9aa0eda5a958a8776ea9ff320c24197a24a1000e05487d,Requires review,YES
+Unknown,2_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/indicator/2_indicator_GPS.log,7938,8fdf58ff8e088e0b989bb22cd5c3a234ee55ffd6a84b82475f5691eaf154da1b,Requires review,YES
+Unknown,2_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/indicator/2_indicator_meta.json,631,16c5bc50c7b6bb260aaaf1b652e7fdac46c41d8159643396a00d59e470e2a040,Requires review,YES
+Unknown,2_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/lights/2_lights_annot.log,227,a246219b6736e6740f42845efb72ce9991ceda940aa68ba11b5368db4d2a008f,Requires review,YES
+Unknown,2_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/lights/2_lights_CAN.log,13077892,427f5beae5df11b64cdacbb76ec5da1fa1995fac41f9458179623a7ceef8358c,Requires review,YES
+Unknown,2_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/lights/2_lights_GPS.log,6750,46a517b091a47c5a102ed3becc393c75f1b01e2c2f353874bec94d54da4fc599,Requires review,YES
+Unknown,2_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/lights/2_lights_meta.json,642,43db5b02040eac51eccd58afb5463d82f41baca81eea98ed94561a588df2ee6d,Requires review,YES
+Unknown,2_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/steering/2_steering_annot.log,216,215b61b1fedc6fad5656c20a7d90e889dc693d531a7b099a286c7842bd3ae715,Requires review,YES
+Unknown,2_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/steering/2_steering_CAN.log,10598262,59b0a3d689fb81a3352447a29e870da9e56f1f0d40dbe4774e5e0fe5217140a0,Requires review,YES
+Unknown,2_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/2/steering/2_steering_GPS.log,5454,95e76ba72456227d5165f1b81e443152207c33793d1ac979c343334ecedaaa69,Requires review,YES
+Unknown,2_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/2/steering/2_steering_meta.json,643,14f9d5f6a11e9134f9d07b0a0a1127f7e9bf7a2f943dcf37d05dbc2b118fc560,Requires review,YES
+Unknown,3_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/brakes/3_brakes_annot.log,165,f07c80dd25d02b94f122baf7d864fd70e4d2c381be1669fae52573539ba51709,Requires review,YES
+Unknown,3_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/brakes/3_brakes_CAN.log,4169146,fb49c7c8b8d1b176e9494d0b6ce1cd85efc0be9293802c3a7ec40da70351b717,Requires review,YES
+Unknown,3_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/brakes/3_brakes_GPS.log,4374,9f893a78a534e545471c7bfb220855c3a2404be6588b7e9e9af05340085af4c7,Requires review,YES
+Unknown,3_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/brakes/3_brakes_meta.json,582,f5a07a908e34293eccf5d25d785d596a7a21c2982431d950a09c832b3e6d9a2b,Requires review,YES
+Unknown,3_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/driving/3_driving_CAN.log,77387857,c7d45ae00455a28d7428225e9c3bf1416817afdd616fc55e46a862bee0a6485d,Requires review,YES
+Unknown,3_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/driving/3_driving_CAN_continuous.log,77098570,65f336d04391d378d8006c80f79cad3cf011df4c0b0b0c5fa2ac79e3253005f8,Requires review,YES
+Unknown,3_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/driving/3_driving_GPS.log,81323,48b2f19bf4d928525b2c03249f098e2d938f00f4ffec2a5fa1aadad71611c8a8,Requires review,YES
+Unknown,3_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/driving/3_driving_meta.json,579,8551ba7a2c73f0ae7fb9e268ed48e369571d65b9db4bd5f76c70c99f3b1b1606,Requires review,YES
+Unknown,3_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/engine/3_engine_annot.log,21,ff940751c788a61f58ac7dcce6520937ecd59d894568b761f77c9146cc7039fc,Requires review,YES
+Unknown,3_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/engine/3_engine_CAN.log,16211592,8a3ffad1d696a177dc596b1aeeea091f88d5a62bede98efc1feda9b3022aed83,Requires review,YES
+Unknown,3_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/engine/3_engine_GPS.log,17064,c404d6e2188dae81750ae203249f71d625e8eec003083820c991604081df4b05,Requires review,YES
+Unknown,3_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/engine/3_engine_meta.json,582,d11cf7f5449dcaff80f9a3ee15379e19a33f05e17c2e03ad71e2f04e5ff56bb1,Requires review,YES
+Unknown,3_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/gears/3_gears_annot.log,314,f3df5e1eaf81504842d3949f82c7e2428780e33b9f069cf899926d12b6cbfeae,Requires review,YES
+Unknown,3_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/gears/3_gears_CAN.log,7549676,cb41c8489f565b732695e14b747e594ff6caf87380266a4ef1b4ee352ffe1ad2,Requires review,YES
+Unknown,3_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/gears/3_gears_GPS.log,7938,23d778b34d60e80cca83cd477bbd9d1be18cf9dc21b7a04df63a0910ab859ff1,Requires review,YES
+Unknown,3_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/gears/3_gears_meta.json,608,f12c21676deaeaee4558ac77100585453f0b4f5f09640d3754686108e444374d,Requires review,YES
+Unknown,3_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/indicator/3_indicator_annot.log,390,d8af689f2b6b983bd5971e83dc415eacbff6d58128206da41cad947b491fde5b,Requires review,YES
+Unknown,3_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/indicator/3_indicator_CAN.log,7572560,22b8dd5486decbdad22d187ec7f22f88f739f757dd3b815cf7054219d35f395e,Requires review,YES
+Unknown,3_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/indicator/3_indicator_GPS.log,7938,107d73d360272acc3a7cb9626ca7cb413a5fd003ac31ce9d20f2789901c4e752,Requires review,YES
+Unknown,3_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/indicator/3_indicator_meta.json,614,983b22494382f2bb8a7a2711a384bd4ddf33b344955ac758adbeed991ea7ba50,Requires review,YES
+Unknown,3_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/lights/3_lights_annot.log,227,e6d7583465344949660343c7e9b638db67c3cd3461e8b9f7c25771745b23b6b4,Requires review,YES
+Unknown,3_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/lights/3_lights_CAN.log,6429088,b6042cde474eefc2dacd5015120ce363e3448c060fb984709632897febc38899,Requires review,YES
+Unknown,3_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/lights/3_lights_GPS.log,6750,425c96fa5ef89c8158fc700c4bdaf93f529e4af9f337c1c8b91f370b796b21e4,Requires review,YES
+Unknown,3_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/lights/3_lights_meta.json,625,c693d646700d4554627d2a7411228c8e6d538c2b12781935382f3b5d947c15ce,Requires review,YES
+Unknown,3_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/steering/3_steering_annot.log,324,53ea3ca9c9a4464d6a620ef1acaa514d2d206f82bb309ad43923f9bbe2a28064,Requires review,YES
+Unknown,3_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/steering/3_steering_CAN.log,7561916,bbc73557c98a442a4239142a6a422a2d85f7db5ac258d8c233c9bae22daa9f0b,Requires review,YES
+Unknown,3_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/3/steering/3_steering_GPS.log,7938,ea8fe7a3aa3d0f99a3fafcf968a36a604cab91f72b401f83af65b7b69441dd96,Requires review,YES
+Unknown,3_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/3/steering/3_steering_meta.json,626,d5b3ced8d89a2709871f026d72b872cd506fdd84978dfd875f464f25fb18bedc,Requires review,YES
+Unknown,4_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/brakes/4_brakes_annot.log,165,8e9d1315608f2e1cf52648f92bcdef3293c3dd748b8518002da0af78725adccf,Requires review,YES
+Unknown,4_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/brakes/4_brakes_CAN.log,8030658,c069ff06343c7ea2b4d03d1917de415b3e6925332585ab263c1ad76835ef1e93,Requires review,YES
+Unknown,4_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/brakes/4_brakes_GPS.log,4374,f9e2475f11246db9b9e14f438e87ec38d61fd05141fd5fd479e4149d282b7000,Requires review,YES
+Unknown,4_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/brakes/4_brakes_meta.json,584,b385814f0ad14c1fca7ecfa1c0a5191c186aa9e0e4b3f808223460685a575e6a,Requires review,YES
+Unknown,4_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/driving/4_driving_CAN.log,195627972,cc29c8d4a7b8cd7a738d8137ce4a5d4fb5ccff6917b63ef9f0244f32c0123bc9,Requires review,YES
+Unknown,4_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/driving/4_driving_CAN_continuous.log,169618826,3354b31eca6a0ccfc38c40a442f4b9c66fc622b0f6b6e13b6e07205e34760a53,Requires review,YES
+Unknown,4_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/driving/4_driving_GPS.log,106218,865c009104e4ed2fac65fba0a6e089a723c0a89d5d7f2cee5d2afeb9435a5281,Requires review,YES
+Unknown,4_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/driving/4_driving_meta.json,582,74c28840cdbf582c49580d60aa26ab6617965a54ca2c90cd26875c58b541dfc6,Requires review,YES
+Unknown,4_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/engine/4_engine_annot.log,21,3de1d9dc029b24aba80e8b8794dbb04d0bd37255714f44367e445583c4be3485,Requires review,YES
+Unknown,4_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/engine/4_engine_CAN.log,31411188,c545d3c43a4d92717f50eb956387971ac9e6f882082a4da259c4c912b266d765,Requires review,YES
+Unknown,4_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/engine/4_engine_GPS.log,17064,e47b7068f4fe42343dbed21f12d71734c5e5e6ad953edeb1aef0ef98e8d5b45f,Requires review,YES
+Unknown,4_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/engine/4_engine_meta.json,584,2b42feefb7fbf770a3d54d8e508aa683f297285e8eac31851e72ed4f64ff081a,Requires review,YES
+Unknown,4_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/gears/4_gears_annot.log,314,60cdf9ea264f16174b37f3c40a37ba167c4aa16c96a72126f3eb64c87dd8ee8a,Requires review,YES
+Unknown,4_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/gears/4_gears_CAN.log,14626272,86068cdd44b3a7d9b0a4fe39d5259e327facb4393efbddc85c20e568e38951bd,Requires review,YES
+Unknown,4_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/gears/4_gears_GPS.log,7938,f6bfe96962c3298a9c93fe0369072f692008edbf6f92bb81fc010f1a553db803,Requires review,YES
+Unknown,4_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/gears/4_gears_meta.json,610,23a564810d9a6bc81d412b5c45e18632c4a3f905f7974c696a68701921e2f13c,Requires review,YES
+Unknown,4_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/indicator/4_indicator_annot.log,390,195b92302a03435090e6d35a4a64441a1f61a9f2307e34850282f4bc24c8ec2f,Requires review,YES
+Unknown,4_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/indicator/4_indicator_CAN.log,14614462,9f7ae35b66f830194692b50c548101b1248d94d8fd1c4058d6c86c83c0423075,Requires review,YES
+Unknown,4_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/indicator/4_indicator_GPS.log,7938,2720f6716c0c47f9db22e985d2c64608b215244df355dc46a672aedba719bf72,Requires review,YES
+Unknown,4_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/indicator/4_indicator_meta.json,616,27c992ee568119707ea8950aa91d70c174486b40a5baa6a9f7317b13a0dde9aa,Requires review,YES
+Unknown,4_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/lights/4_lights_annot.log,227,dedbbb9e23d755c340fda5ea21a7b5f6ef19fb78740d2be7da0fbabf2616949e,Requires review,YES
+Unknown,4_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/lights/4_lights_CAN.log,12421146,5af8d990ff94d592fa9991a21410f459ee5414ca63057edd783d39c372d5c0dc,Requires review,YES
+Unknown,4_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/lights/4_lights_GPS.log,6804,e246d8710d6a10c51a956412189317b195fe013727a5b37f4d8169323c7e58e6,Requires review,YES
+Unknown,4_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/lights/4_lights_meta.json,627,0b6e902108c10cf0e6031a1de8acc566996ca6310d695f7627ecb7688bfb6ce1,Requires review,YES
+Unknown,4_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/steering/4_steering_annot.log,324,dfbf908175495436ccf721ca46564711e19403ebcd25cd4543746391a53e4092,Requires review,YES
+Unknown,4_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/steering/4_steering_CAN.log,14620148,27b11ba5028be30283fafc6c898b759e2c5b6b4b0c9109b2765fb6d2d1960c81,Requires review,YES
+Unknown,4_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/4/steering/4_steering_GPS.log,7938,0cd37ec856c65c2274b7934cdd42feecadd0e1c2d5e1e7a7d81ed7612f084dbc,Requires review,YES
+Unknown,4_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/4/steering/4_steering_meta.json,628,1cf09adfba6e557c0a4dce28485c41c3c5caaee57a228570b5143701c719ec6f,Requires review,YES
+Unknown,5_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/brakes/5_brakes_annot.log,165,20756a0fd15422277bca66bf98b1e7ddb9f13ee2e8116ace65cc7bc34753de71,Requires review,YES
+Unknown,5_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/brakes/5_brakes_CAN.log,8382488,b424e71755a5dafac2794faa6aa8181c41a611cf649a2a9006d2b44abe8764d5,Requires review,YES
+Unknown,5_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/brakes/5_brakes_GPS.log,4374,756454e0ffd9469743b7185215e8a265156eb5f0a58f651bc09ac37936cfc3fb,Requires review,YES
+Unknown,5_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/brakes/5_brakes_meta.json,584,5c4e38185af75f9021f231d0dcd2ec3015f049df0bb9e2d795d34c067e211cef,Requires review,YES
+Unknown,5_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/driving/5_driving_CAN.log,244051282,8460ccc1edcf5468740fd258f1750832f93d7f224b3765d3f073c2aeef45d6c1,Requires review,YES
+Unknown,5_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/driving/5_driving_CAN_continuous.log,152503950,4a71f87655f2fdd255a958dbb3d7fa782ca865c7ec938e63bd4bc30032dee036,Requires review,YES
+Unknown,5_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/driving/5_driving_GPS.log,127008,f0cdf04fca27130ead5e5a94c21b9e481703d48a43329bb7e55eba20cf25d145,Requires review,YES
+Unknown,5_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/driving/5_driving_meta.json,581,777e50eaf938a202b339bdd2e46dd1b6e8acc8c2b6b33e7e86611e312d1674c8,Requires review,YES
+Unknown,5_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/engine/5_engine_annot.log,21,535a1cd5dec905e987517d14c40528009b5c49016792e1416a1edd59782cb151,Requires review,YES
+Unknown,5_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/engine/5_engine_CAN.log,32798610,7bb38c48068ca68fed6b417887f2799ac9ef1d50d4ad1fef59415633c2e713da,Requires review,YES
+Unknown,5_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/engine/5_engine_GPS.log,17064,c861f50a8ab90df6699d5fccd7f827d67d02395496fefd5abb0bc02a8df3bfbf,Requires review,YES
+Unknown,5_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/engine/5_engine_meta.json,584,912a7d72af48fa853c1bbef5cbf84dfdf4cf78214a7a0469305d77e2deb0e943,Requires review,YES
+Unknown,5_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/gears/5_gears_annot.log,314,ad06251636a7a24cd2d10bf11441ca27348eb2ffd608e3f820902b568f568b0e,Requires review,YES
+Unknown,5_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/gears/5_gears_CAN.log,15264132,c7f4896583443a3cebe5f1fe697d1219d3dbaefbf45b03a9cc1f0df70fc65076,Requires review,YES
+Unknown,5_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/gears/5_gears_GPS.log,7938,30f913d047f5a932144a91e39c83cd7296aabe77aa887b4403ef5cca88b4e731,Requires review,YES
+Unknown,5_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/gears/5_gears_meta.json,610,c287c6067e1ba0351b25f211ea070fd5ac7c4810d9acde9206b464e693e6831e,Requires review,YES
+Unknown,5_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/indicator/5_indicator_annot.log,390,36aa5456fccc0a62b7c66434959666d100d061ec4bbc5945daa557d4f1bbd57f,Requires review,YES
+Unknown,5_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/indicator/5_indicator_CAN.log,15237326,d40b49f1d0bcf256c401db85febdead6e478313bf4ff1465a0b0f5b9aacda815,Requires review,YES
+Unknown,5_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/indicator/5_indicator_GPS.log,7938,72bd52df6a051bd9bfd9b1c70f63922233912d09b7b8ccddb54041a1dd5a3937,Requires review,YES
+Unknown,5_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/indicator/5_indicator_meta.json,616,f70ea968b2edb8d06b44bfb48838f6d89a57067dec1e734b5c9b954eca315770,Requires review,YES
+Unknown,5_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/lights/5_lights_annot.log,227,a351525750ae2685e278dea9b9c86650d175d194ec80ce2a5ac7ffdfe33837f1,Requires review,YES
+Unknown,5_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/lights/5_lights_CAN.log,12955002,d3140898971b31086c70e1f0ce8875fc02694c922e39934267f20fd0dc89d4ed,Requires review,YES
+Unknown,5_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/lights/5_lights_GPS.log,6696,33eeed2dd4ff5a23dbf07a4570c4ca76aae65f6a06922a4ce67cb505d2fad3fd,Requires review,YES
+Unknown,5_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/lights/5_lights_meta.json,627,e4738473833526cb9053f0730411f27b31274904afaf37bb35375cf47bf2ab7c,Requires review,YES
+Unknown,5_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/steering/5_steering_annot.log,324,6d5e45d9b1b969beced1c92cbc10488bbfb13d3f95c2c9f3809c7d23d06b3dcd,Requires review,YES
+Unknown,5_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/steering/5_steering_CAN.log,15272712,4395525851e51627971c8f1272dbfad0aaaf643896d7744a489f0f61fc8f1573,Requires review,YES
+Unknown,5_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/5/steering/5_steering_GPS.log,7938,b3cac4a00bc025d13c1ada90e2467940dd1789b71bced87ea4f80002c52b9129,Requires review,YES
+Unknown,5_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/5/steering/5_steering_meta.json,628,16e3eea699dc258fbe61851f4635390fd3c25ed2c5bdd10f408f106483c84975,Requires review,YES
+Unknown,6_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/brakes/6_brakes_annot.log,165,87cbc76f3edb206019d42446dd8c029b5e97275488ae0ea94fc44f3941a8e4be,Requires review,YES
+Unknown,6_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/brakes/6_brakes_CAN.log,4155150,4191a400059f37b15e2c6b127348834e041159625a424c0ae013ff7113f9ddef,Requires review,YES
+Unknown,6_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/brakes/6_brakes_GPS.log,4374,716ba51caa50da606d46eb2cb00a43ef5cc49c41b96c3ec906bdc6e86b2bdcbf,Requires review,YES
+Unknown,6_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/6/brakes/6_brakes_meta.json,583,852acc86aefce6bdbf677b8073acd2d1cffa38c12235de55e68bc292f2417ac5,Requires review,YES
+Unknown,6_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/driving/6_driving_CAN.log,122146750,4431e214c59c9c269f802073c534e06b0bad292b47c94868be26d29064f368c0,Requires review,YES
+Unknown,6_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/driving/6_driving_CAN_continuous.log,74603704,d7b4c489c0ff08de426bf24336033c58dd3069a2f659ed121ae361395dec2bba,Requires review,YES
+Unknown,6_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/driving/6_driving_GPS.log,128196,8573351a7c36cbace3652f26516abbb22ad7d7c70cbde4e2ab03147255a6d8f6,Requires review,YES
+Unknown,6_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/6/driving/6_driving_meta.json,580,ed74054c41c18e689b98a7d0f3c6715ed8d45f3983495f445752964610b38db7,Requires review,YES
+Unknown,6_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/engine/6_engine_annot.log,21,1127f3e1effe1024c435162939e4a5ebdf09bb27ea7963b44e6d2d77a83e5ac6,Requires review,YES
+Unknown,6_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/engine/6_engine_CAN.log,15610706,db2cce1e6a5dc0bd4571935b9b7baab48c38888c1df240d31d09dfe9bb967b7e,Requires review,YES
+Unknown,6_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/6/engine/6_engine_meta.json,583,c444ea6d2378e90baf76f83375bc063e3c061e96eaa9794c60daaaacee0c834a,Requires review,YES
+Unknown,6_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/indicator/6_indicator_annot.log,390,88d30c1871c4b97d9961afd1243f60e5117566151168ef9f64e22aecc8f03c9d,Requires review,YES
+Unknown,6_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/indicator/6_indicator_CAN.log,7556770,99b516803021f5ea100b62a3dec7b5770f41f6064c4853050b8193c54b5c6027,Requires review,YES
+Unknown,6_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/indicator/6_indicator_GPS.log,7938,eb87f5bd56f268b99968f56119a53d9602101c980a04a022b06ee1b479e8ad03,Requires review,YES
+Unknown,6_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/6/indicator/6_indicator_meta.json,615,23bdda48710b9ffbf539e237d70ed566b6d9b11fd01a06afd178f5d33dde181d,Requires review,YES
+Unknown,6_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/lights/6_lights_annot.log,227,523b3bdd5604d6e5a1f661c3b164c51eb38d4946c21ae1564066bcc7d944842a,Requires review,YES
+Unknown,6_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/lights/6_lights_CAN.log,6426742,1324974687e9caee8770be95255218c69208dcc9e3c0c72fd50ba8c31017c348,Requires review,YES
+Unknown,6_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/6/lights/6_lights_GPS.log,6750,5f8b7122495353657019ca0a3d0612c671386f08aefee44bd2d765fd5cd87a43,Requires review,YES
+Unknown,6_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/6/lights/6_lights_meta.json,626,1eb0d34ec389698089eee75858e38c324f3a6b8a61e478cdfc9ffc9e41ad7a3e,Requires review,YES
+Unknown,7_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/brakes/7_brakes_annot.log,165,ecd490909553323fda28788c082d384c8ac390e31ceb5c794f2219d322085e8f,Requires review,YES
+Unknown,7_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/brakes/7_brakes_CAN.log,1153910,326372d482e96649ef5570bca4618ae04504b98867d7fa225da4c37638b10d45,Requires review,YES
+Unknown,7_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/brakes/7_brakes_GPS.log,4455,4fda033bb17b94752dccfeae5a2d54d60b3cdc0cf096adadad777aee406d11d9,Requires review,YES
+Unknown,7_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/brakes/7_brakes_meta.json,587,154ce3dd8c17b218d9e103db88860c1b9b116a9031d3f55059d1abc3d9079201,Requires review,YES
+Unknown,7_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/driving/7_driving_CAN.log,211106834,e6406852503c1adc5dc68af41d5f987e8fb1d3c4a8bfa1356db7310a268d0cd0,Requires review,YES
+Unknown,7_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/driving/7_driving_CAN_continuous.log,154757202,bf2fa0cf23ac4ccb155c4d85216b3e45539c0643c5dcbb8d92b9e00730c7aea1,Requires review,YES
+Unknown,7_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/driving/7_driving_GPS.log,162303,2a634be2931104bf2dd69b75a4824b8fbdb34792e87f8c39b358efeff0514545,Requires review,YES
+Unknown,7_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/driving/7_driving_meta.json,584,480cbb2f199cbcd9bbbd9d0fce15d9bad18f8be1728f3a7d40e485a45a70e8b4,Requires review,YES
+Unknown,7_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/engine/7_engine_annot.log,21,6ac7526df21d1449766652c1b764fd35e8e8849b1b4a4b329ca280f3347a5498,Requires review,YES
+Unknown,7_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/engine/7_engine_CAN.log,21606798,9fff2aee3a330f5da5ee5e7299db3626df339643e3f49654081b9025b3265136,Requires review,YES
+Unknown,7_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/engine/7_engine_GPS.log,17380,d4540addbc0dc6d340239e8d17096d460cc0bcfe0d9280a93c4231304ec26e4a,Requires review,YES
+Unknown,7_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/engine/7_engine_meta.json,587,ccbdffb524f5b836cda35f1c312ddaf9c36025434f4383f862d1f434c2eae2fd,Requires review,YES
+Unknown,7_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/gears/7_gears_annot.log,314,62d60d110d3ac9a4f1a43ff2f1e62e7445a1dce0c1ab802b43f59634a5046b84,Requires review,YES
+Unknown,7_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/gears/7_gears_CAN.log,10441172,145ea94ce3a9bbd4076947b94f16a175a7742b974e6c341515bb9506f0808592,Requires review,YES
+Unknown,7_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/gears/7_gears_GPS.log,8085,21fdc1c74e9772660dda8d5b2fe0a62221b178603af8394be3db7399901d738d,Requires review,YES
+Unknown,7_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/gears/7_gears_meta.json,613,09faf382a52ac099cf0859f43d8f9fe31e371466fdfbc44688e42ea2f598ca3f,Requires review,YES
+Unknown,7_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/indicator/7_indicator_annot.log,390,a377d4dc8638829591180f4542480b20b109ddac5c9e21b1507a9a86a8b0485f,Requires review,YES
+Unknown,7_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/indicator/7_indicator_CAN.log,10439378,b46c13e464089e3b55c61b523d687c6c7a08c1256d1f6e598892550ef3818333,Requires review,YES
+Unknown,7_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/indicator/7_indicator_GPS.log,8085,56046df919f8e12044f946439922d021565fbf306a3c1f735ade2faaf277de0a,Requires review,YES
+Unknown,7_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/indicator/7_indicator_meta.json,619,e0effcbd0731c34bed2c9dc3317d3edbef25e90c31272a2fcdf17a374aa27c39,Requires review,YES
+Unknown,7_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/lights/7_lights_annot.log,227,49ea11a8bae0440b3f6dd95f05873a3b5a623d078f616a89cde7aa525c4aee46,Requires review,YES
+Unknown,7_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/lights/7_lights_CAN.log,1794874,5836a859da67cb83975c2dc266031713ba5c3e7a577e27e2f3882f994edb80f7,Requires review,YES
+Unknown,7_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/lights/7_lights_GPS.log,6875,cd72973dd8394785a9c2f46a1fca607bf715a412b52831108c416ef84244873e,Requires review,YES
+Unknown,7_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/lights/7_lights_meta.json,630,eee7c5042ef384d11a1cefa16c20fbbda767e21a75c32ca3fc784e050a2bca13,Requires review,YES
+Unknown,7_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/steering/7_steering_annot.log,324,7a1d46cf1639eea9728211adb0549c49d4f0b47698aa8dd2b7e1c61278aa1ddf,Requires review,YES
+Unknown,7_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/steering/7_steering_CAN.log,10429672,c857d91c045d8bff346b0f8ba3b4e22edee69907c3213212551f1d29e9455ad9,Requires review,YES
+Unknown,7_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/7/steering/7_steering_GPS.log,8085,a21a3f244dff17b9a9bd98f275d8814c6927280628f22ba0a855cfc5217030b6,Requires review,YES
+Unknown,7_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/7/steering/7_steering_meta.json,631,8ded4f7f6ddb1f9b2fd68c3d596a20101423951290c274f66de4f6d5b0a33621,Requires review,YES
+Unknown,8_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/brakes/8_brakes_annot.log,165,4a5b9038d6d538ff209fe76dc39c825561481d3bf49b1c391bdce6c454c6b21b,Requires review,YES
+Unknown,8_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/brakes/8_brakes_CAN.log,6470820,0bf9ed416c64211026a1b6d2921b13bb9ddc2a63f8a752822b0cf644592e9146,Requires review,YES
+Unknown,8_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/brakes/8_brakes_GPS.log,4266,65937b0e75727262490083e20f2c997174f1a9c757d1282eaaebd3511a0158ee,Requires review,YES
+Unknown,8_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/brakes/8_brakes_meta.json,587,89c695d8960413aa5c83c0c3d9a165201523c41e7c6e5fc9f537c3cf9707998f,Requires review,YES
+Unknown,8_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/driving/8_driving_CAN.log,249358272,66a4e85c669893ced9bbb47374e761585a343534ecaf68d1a44d5af0fd8e11c7,Requires review,YES
+Unknown,8_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/driving/8_driving_CAN_continuous.log,248693940,a679f69502658f813cdc48897f7e63d4295ecc9da5c8fc08c1fa39e3d0bf324e,Requires review,YES
+Unknown,8_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/driving/8_driving_GPS.log,169182,59f1b39b2665e2e323af5a26d2e3383d887c7cadece65df5ee40ddc6f89d8d74,Requires review,YES
+Unknown,8_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/driving/8_driving_meta.json,584,69acb0f8da2a79d9926e8fada53dcebff7465a1b8660708d1671fd80e56ca660,Requires review,YES
+Unknown,8_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/engine/8_engine_annot.log,21,fff2e022db85545f789d127774092ef15e54f5810205595c3da3c472bd359fe6,Requires review,YES
+Unknown,8_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/engine/8_engine_CAN.log,25191394,e55c5ea7b0db74a37dc7ea64db87a8fd00cc37d887971294e2b4a9aa35768ca1,Requires review,YES
+Unknown,8_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/engine/8_engine_GPS.log,17064,bb0b0d7e8d04d8a5e150ac400c37f30af778aa2e7a6a6873de187a629b4c1c5b,Requires review,YES
+Unknown,8_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/engine/8_engine_meta.json,587,61e0423fb2572c60552a074bcb47ed1cbcc7afee579ca5a680811d401c827977,Requires review,YES
+Unknown,8_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/gears/8_gears_annot.log,314,8405115bd3c5289fd339e0b050fcc1226fb42a1ad17a2d266767da3a74da48cd,Requires review,YES
+Unknown,8_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/gears/8_gears_CAN.log,11700606,42f3b423597d5676a5961b1a30cd9a5d9495d76ea7bac9f3a61cbbd71d57bb13,Requires review,YES
+Unknown,8_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/gears/8_gears_GPS.log,7938,54a00477ced888c4c6b9d86ec971507909e5717d8d8d082bd20273714478d980,Requires review,YES
+Unknown,8_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/gears/8_gears_meta.json,613,7f808298a5e4996929e3781943e8eacca5c60ae99c4638d9e680b1a0984c2275,Requires review,YES
+Unknown,8_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/indicator/8_indicator_annot.log,390,8fb85193b881e98ba0f303344968e4ece848430feda6c47b0c36da4751ca98d6,Requires review,YES
+Unknown,8_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/indicator/8_indicator_CAN.log,11744398,fe5b4bf1ff2f6bf32c9f2c1a4645ec4eac67ad6ccccf30729bbad0cd12beda08,Requires review,YES
+Unknown,8_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/indicator/8_indicator_GPS.log,7938,37b6cdcfe90ead45b200dd864ef3d4972539824fce5636cd639573e4c661a231,Requires review,YES
+Unknown,8_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/indicator/8_indicator_meta.json,619,190859bb6e331e940e6bb11f943cd824f4655107156f62b952446f8af7ada581,Requires review,YES
+Unknown,8_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/lights/8_lights_annot.log,227,34b8800e9fa0d25105ea5c701fa4c069a6c41ba92aa6ab53e11c620cfb264ca6,Requires review,YES
+Unknown,8_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/lights/8_lights_CAN.log,9972524,2071ce203fd18cac82f2cee744cc6debde79e9479f128920769d156f01579463,Requires review,YES
+Unknown,8_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/lights/8_lights_GPS.log,6750,876179b5bbdb583a2dc4f2ddabf4f1ac864f4be0183a700bcca9904337206f6f,Requires review,YES
+Unknown,8_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/lights/8_lights_meta.json,630,cdc4c1db731699e76e5a9d9449ee9d08c02f7b307652be54e092a5e54885482a,Requires review,YES
+Unknown,8_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/steering/8_steering_annot.log,324,3af1335dd7f7e24965472e6aba3c620ff8b6dfa77de6e0fce1cf066fb14bbe40,Requires review,YES
+Unknown,8_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/steering/8_steering_CAN.log,11699778,919d8b171504a27cbf304bb4feba2a5a2c6f28e5c80dd4b96cb2efb19d50a0a6,Requires review,YES
+Unknown,8_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/8/steering/8_steering_GPS.log,7938,83ef1d5662c7fa31570f63592763ddbf27e5fba4ca81b282a1586f980e7fd129,Requires review,YES
+Unknown,8_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/8/steering/8_steering_meta.json,631,e51145e3cfae7ff6bbc5269fadbe889ac42e305b2d6ae54a71784e20455795eb,Requires review,YES
+Unknown,9_brakes_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/brakes/9_brakes_annot.log,165,7c6a68c9d2b58ce74dff2f4a523f7ae0c9dde577ee488240461e0c2434307330,Requires review,YES
+Unknown,9_brakes_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/brakes/9_brakes_CAN.log,3091762,9cf65cecb04d99cac55adb5ccffa40f4b8ea26198ddc62a9eb684caaa9a4ff05,Requires review,YES
+Unknown,9_brakes_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/brakes/9_brakes_GPS.log,4374,98c23c2a53859653fca646a5559bd2fe82b69d494f04336bb732341efc0bc12e,Requires review,YES
+Unknown,9_brakes_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/brakes/9_brakes_meta.json,579,dca79754753e11f47820cbb7da3a5a0d2cbbe07f56825a087bb3b78431fe0960,Requires review,YES
+Unknown,9_driving_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/driving/9_driving_CAN.log,95656994,fd5dea71848c2b0fe433dca260b6e76f90fa0ee61cfe33a24bd6a373fdcfb153,Requires review,YES
+Unknown,9_driving_CAN_continuous.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/driving/9_driving_CAN_continuous.log,38641498,4006f2b3ee1e4aeeed61b9df675cecd4657e1180012aa463b5953c4dc5000e6d,Requires review,YES
+Unknown,9_driving_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/driving/9_driving_GPS.log,135054,0cade360e0446f50d3ee6e0d54942d1e07a0838668b76c1fd3d344147198f573,Requires review,YES
+Unknown,9_driving_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/driving/9_driving_meta.json,576,474bb818c5fe561bff4cda12f865de5649fb546f9623c63ffbe6fc0043edceac,Requires review,YES
+Unknown,9_engine_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/engine/9_engine_annot.log,21,9e04394d39031127b4ac326652aab609a2ac554865396ae6fe0efbb34d65724b,Requires review,YES
+Unknown,9_engine_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/engine/9_engine_CAN.log,12088760,6e4f94fd0c3ca6d9e8ee883f67b2e349c244744c12f26df9af109c5e5a4a9505,Requires review,YES
+Unknown,9_engine_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/engine/9_engine_GPS.log,17064,e257612a8795af92ec7314e80091e7554cfd0b1eda42b6dffc0d51e81f3aabec,Requires review,YES
+Unknown,9_engine_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/engine/9_engine_meta.json,579,96b59db74f2543f8081ef848725caa0f64c5dec0a8be23cdd897d3cbc03dcb1e,Requires review,YES
+Unknown,9_gears_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/gears/9_gears_annot.log,314,7812d781c4ee181d0f2de6c14a3ac1197b025d54ecf4d0f974a5b9f2df564684,Requires review,YES
+Unknown,9_gears_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/gears/9_gears_CAN.log,5633882,f3e2072ebbd978520770685dde398615600b1b8498b514ab551fb5755130014a,Requires review,YES
+Unknown,9_gears_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/gears/9_gears_GPS.log,7938,d850cb2a2d1875d2f619bf89784fddf3cc30aa4d8de4963511c8c6457562b109,Requires review,YES
+Unknown,9_gears_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/gears/9_gears_meta.json,605,e1a81cf0a460d58c0dcfb5d2c99de868ab417f84e5fa2276cfe41ab2751c157e,Requires review,YES
+Unknown,9_indicator_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/indicator/9_indicator_annot.log,390,2473cf5061b9934828ecbbc57fda9c66afdbb53723448d47c30519cde4eebf23,Requires review,YES
+Unknown,9_indicator_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/indicator/9_indicator_CAN.log,5623934,768d9ffbb484f7647bef2d1015036fb6eae4117cb4417efdf56be4b5ff8ec941,Requires review,YES
+Unknown,9_indicator_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/indicator/9_indicator_GPS.log,7938,c905e3915f040074a445c3c947b1011cca6df9f0f96663511d2b3af65abdacb9,Requires review,YES
+Unknown,9_indicator_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/indicator/9_indicator_meta.json,611,3bc0c3fb9fa099d4c9fe1cda38b9df17c1b80e01613de14ff0ccfe5761012545,Requires review,YES
+Unknown,9_lights_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/lights/9_lights_annot.log,227,5a565f39f7456b554c6808fb244eb52af476a74488f7835fc170cb28221c7346,Requires review,YES
+Unknown,9_lights_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/lights/9_lights_CAN.log,4786868,778e3f721315fc0d4024c591b63e622146ada24faafd0e1516bc29d3ca91d569,Requires review,YES
+Unknown,9_lights_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/lights/9_lights_GPS.log,6750,a50f2a323eb3976d6b568663a52ba153869b434c27fad4e04286d0a463481fb8,Requires review,YES
+Unknown,9_lights_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/lights/9_lights_meta.json,622,bc524da8a7100e32d4eeea2addfa5a0e29a5237876a8cad9e7c068a0b0a1b7c0,Requires review,YES
+Unknown,9_steering_annot.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/steering/9_steering_annot.log,324,dbc8cfee638e5a6190dbfc4177c99068a37b77df08069ff4f196ed4c32325b7f,Requires review,YES
+Unknown,9_steering_CAN.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/steering/9_steering_CAN.log,5626424,fac8b94a69931e1e328459fd82f98616ad78ff9cac31724d857c48e799f140ff,Requires review,YES
+Unknown,9_steering_GPS.log,.log,vehicle gpt dataset/candid dataset logs/logs/9/steering/9_steering_GPS.log,7938,20e44ef46fb3b834bf72f653f7fd899a78207585e15f1f5bf1fda55f01d0b391,Requires review,YES
+Unknown,9_steering_meta.json,.json,vehicle gpt dataset/candid dataset logs/logs/9/steering/9_steering_meta.json,623,8019c38ce23e8dde3aa9e3fa618db3c19320576b022c61b7a7ce15338f3d1fd0,Requires review,YES
+CANdid,candid dataset logs .zip,.zip,vehicle gpt dataset/candid dataset logs .zip,3989672077,42a5876a173b98c58128a05ca6e0f3ce32edf78a5cf326a69633fb976a8c0b77,CC BY 4.0,NO
+VED,VED_DynamicData_Part1.7z,.7z,vehicle gpt dataset/VED_DynamicData_Part1.7z,82723769,44d53754fd39e196171ec09f123604375d0248d5c06a97d6695ef0e22a948c61,Apache-2.0 (upstream),YES
+VED,VED_DynamicData_Part2.7z,.7z,vehicle gpt dataset/VED_DynamicData_Part2.7z,93662910,a235c894e619a9e06b6c28c6e68593e26f4b168265cd2c45a0f3a43e646bc701,Apache-2.0 (upstream),YES
+VED,VED_Static_Data_ICE&HEV.xlsx,.xlsx,vehicle gpt dataset/VED_Static_Data_ICE&HEV.xlsx,21193,addb23d937ef7d943620755f478cc5a24316a7d61dee232ffbfd9b6e50986dae,Apache-2.0 (upstream),YES
+VED,VED_Static_Data_PHEV&EV.xlsx,.xlsx,vehicle gpt dataset/VED_Static_Data_PHEV&EV.xlsx,9763,e0f2b4d7a360074c17fd00068d8d8bf898f0e650f0cdda43c7e10883f6bf9340,Apache-2.0 (upstream),YES

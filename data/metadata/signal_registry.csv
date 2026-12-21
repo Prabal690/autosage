@@ -1,0 +1,101 @@
+canonical_signal,canonical_unit,dataset,source_column,total_source_rows,numeric_rows,numeric_coverage_pct,source_min,source_max,conversion_factor,mapping_status
+engine_rpm,rpm,VED,Engine RPM[RPM],22436808.0,21954503,97.8504,0.0,6605.0,1.0,candidate_explicit_unit
+engine_rpm,rpm,Opel_Peugeot,EngineRPM,24957.0,24952,99.98,0.0,3167.0,1.0,verify_source_unit
+engine_rpm,rpm,Opel_Corsa_D,RPM,998036.0,997970,99.9934,0.0,4223.75,1.0,verify_source_unit
+engine_rpm,rpm,CANdid,,,0,,,,,not_decoded
+vehicle_speed_kmh,km/h,VED,Vehicle Speed[km/h],22436808.0,22435412,99.9938,0.0,173.0,1.0,candidate_explicit_unit
+vehicle_speed_kmh,km/h,Opel_Peugeot,VehicleSpeedInstantaneous,24957.0,24913,99.8237,0.0,124.7497253,1.0,verify_source_unit
+vehicle_speed_kmh,km/h,Opel_Corsa_D,SPEED,998036.0,997988,99.9952,0.0,255.0,1.0,verify_unit_and_range
+vehicle_speed_kmh,km/h,CANdid,,,0,,,,,not_decoded
+coolant_temp_c,degC,VED,,22436808.0,0,,,,,absent
+coolant_temp_c,degC,Opel_Peugeot,EngineCoolantTemperature,24957.0,24952,99.98,8.0,89.0,1.0,verify_source_unit
+coolant_temp_c,degC,Opel_Corsa_D,COOLANT_TEMP,998036.0,981247,98.3178,6.0,110.0,1.0,verify_source_unit
+coolant_temp_c,degC,CANdid,,,0,,,,,not_decoded
+intake_air_temp_c,degC,VED,,22436808.0,0,,,,,absent
+intake_air_temp_c,degC,Opel_Peugeot,IntakeAirTemperature,24957.0,24952,99.98,7.0,65.0,1.0,verify_source_unit
+intake_air_temp_c,degC,Opel_Corsa_D,INTAKE_TEMP,998036.0,996952,99.8914,-2.0,56.0,1.0,verify_source_unit
+intake_air_temp_c,degC,CANdid,,,0,,,,,not_decoded
+outside_air_temp_c,degC,VED,OAT[DegC],22436808.0,13068291,58.2449,-40.0,60.0,1.0,candidate_explicit_unit
+outside_air_temp_c,degC,Opel_Peugeot,,24957.0,0,,,,,absent
+outside_air_temp_c,degC,Opel_Corsa_D,,998036.0,0,,,,,absent
+outside_air_temp_c,degC,CANdid,,,0,,,,,not_decoded
+maf_gps,g/s,VED,MAF[g/sec],22436808.0,18258138,81.3758,0.0,259.309997559,1.0,candidate_explicit_unit
+maf_gps,g/s,Opel_Peugeot,MassAirFlow,24957.0,24952,99.98,0.879999995,73.25,1.0,verify_source_unit
+maf_gps,g/s,Opel_Corsa_D,MAF,998036.0,997996,99.996,0.0,147.74,1.0,verify_source_unit
+maf_gps,g/s,CANdid,,,0,,,,,not_decoded
+manifold_pressure_kpa,kPa,VED,,22436808.0,0,,,,,absent
+manifold_pressure_kpa,kPa,Opel_Peugeot,ManifoldAbsolutePressure,24957.0,24952,99.98,88.0,252.0,1.0,verify_source_unit
+manifold_pressure_kpa,kPa,Opel_Corsa_D,INTAKE_PRESSURE,998036.0,823505,82.5126,19.0,103.0,1.0,verify_source_unit
+manifold_pressure_kpa,kPa,CANdid,,,0,,,,,not_decoded
+engine_load_pct,%,VED,,22436808.0,0,,,,,absent
+engine_load_pct,%,Opel_Peugeot,EngineLoad,24957.0,24952,99.98,0.0,100.0,1.0,verify_source_unit
+engine_load_pct,%,Opel_Corsa_D,ENGINE_LOAD,998036.0,997621,99.9584,0.0,100.0,1.0,verify_source_unit
+engine_load_pct,%,CANdid,,,0,,,,,not_decoded
+absolute_load_pct,%,VED,Absolute Load[%],22436808.0,16471596,73.4133,0.0,22463.5292969,1.0,investigate_range
+absolute_load_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+absolute_load_pct,%,Opel_Corsa_D,ABSOLUTE_LOAD,998036.0,823505,82.5126,0.0,8707.843137254902,1.0,investigate_range
+absolute_load_pct,%,CANdid,,,0,,,,,not_decoded
+fuel_rate_lph,L/h,VED,Fuel Rate[L/hr],22436808.0,896097,3.9939,0.0,83.5999984741,1.0,candidate_explicit_unit
+fuel_rate_lph,L/h,Opel_Peugeot,,24957.0,0,,,,,absent
+fuel_rate_lph,L/h,Opel_Corsa_D,FUEL_USAGE_ML_MIN,998036.0,997817,99.9781,0.0,809.4,0.06,verify_unit_and_fuel_provenance
+fuel_rate_lph,L/h,CANdid,,,0,,,,,not_decoded
+fuel_economy_l_per_100km,L/100km,VED,,22436808.0,0,,,,,absent
+fuel_economy_l_per_100km,L/100km,Opel_Peugeot,FuelConsumptionAverage,24957.0,24671,98.854,7.271883011,202.5391235,1.0,verify_source_unit
+fuel_economy_l_per_100km,L/100km,Opel_Corsa_D,,998036.0,0,,,,,absent
+fuel_economy_l_per_100km,L/100km,CANdid,,,0,,,,,not_decoded
+throttle_position_pct,%,VED,,22436808.0,0,,,,,absent
+throttle_position_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+throttle_position_pct,%,Opel_Corsa_D,THROTTLE_POS,998036.0,997991,99.9955,13.333333333333334,67.05882352941177,1.0,verify_source_unit
+throttle_position_pct,%,CANdid,,,0,,,,,not_decoded
+fuel_level_pct,%,VED,,22436808.0,0,,,,,absent
+fuel_level_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+fuel_level_pct,%,Opel_Corsa_D,FUEL_LEVEL,998036.0,975740,97.766,5.490196078431373,99.6078431372549,1.0,verify_source_unit
+fuel_level_pct,%,CANdid,,,0,,,,,not_decoded
+obd_adapter_voltage_v,V,VED,,22436808.0,0,,,,,absent
+obd_adapter_voltage_v,V,Opel_Peugeot,,24957.0,0,,,,,absent
+obd_adapter_voltage_v,V,Opel_Corsa_D,ELM_VOLTAGE,998036.0,975920,97.784,12.0,14.6,1.0,verify_source_unit
+obd_adapter_voltage_v,V,CANdid,,,0,,,,,not_decoded
+short_fuel_trim_b1_pct,%,VED,Short Term Fuel Trim Bank 1[%],22436808.0,17682728,78.8112,-100.0,89.84375,1.0,candidate_explicit_unit
+short_fuel_trim_b1_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+short_fuel_trim_b1_pct,%,Opel_Corsa_D,SHORT_FUEL_TRIM_1,998036.0,997925,99.9889,-35.9375,58.59375,1.0,verify_source_unit
+short_fuel_trim_b1_pct,%,CANdid,,,0,,,,,not_decoded
+long_fuel_trim_b1_pct,%,VED,Long Term Fuel Trim Bank 1[%],22436808.0,15173315,67.6269,-32.8125,57.8125,1.0,candidate_explicit_unit
+long_fuel_trim_b1_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+long_fuel_trim_b1_pct,%,Opel_Corsa_D,LONG_FUEL_TRIM_1,998036.0,996972,99.8934,-7.03125,32.8125,1.0,verify_source_unit
+long_fuel_trim_b1_pct,%,CANdid,,,0,,,,,not_decoded
+short_fuel_trim_b2_pct,%,VED,Short Term Fuel Trim Bank 2[%],22436808.0,6791736,30.2705,-93.75,53.90625,1.0,candidate_explicit_unit
+short_fuel_trim_b2_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+short_fuel_trim_b2_pct,%,Opel_Corsa_D,,998036.0,0,,,,,absent
+short_fuel_trim_b2_pct,%,CANdid,,,0,,,,,not_decoded
+long_fuel_trim_b2_pct,%,VED,Long Term Fuel Trim Bank 2[%],22436808.0,4310470,19.2116,-92.96875,27.34375,1.0,candidate_explicit_unit
+long_fuel_trim_b2_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+long_fuel_trim_b2_pct,%,Opel_Corsa_D,,998036.0,0,,,,,absent
+long_fuel_trim_b2_pct,%,CANdid,,,0,,,,,not_decoded
+hv_battery_voltage_v,V,VED,HV Battery Voltage[V],22436808.0,3728652,16.6185,0.0,397.875,1.0,candidate_explicit_unit
+hv_battery_voltage_v,V,Opel_Peugeot,,24957.0,0,,,,,absent
+hv_battery_voltage_v,V,Opel_Corsa_D,,998036.0,0,,,,,absent
+hv_battery_voltage_v,V,CANdid,,,0,,,,,not_decoded
+hv_battery_current_a,A,VED,HV Battery Current[A],22436808.0,3728652,16.6185,-411.300018311,190.200012207,1.0,candidate_explicit_unit
+hv_battery_current_a,A,Opel_Peugeot,,24957.0,0,,,,,absent
+hv_battery_current_a,A,Opel_Corsa_D,,998036.0,0,,,,,absent
+hv_battery_current_a,A,CANdid,,,0,,,,,not_decoded
+hv_battery_soc_pct,%,VED,HV Battery SOC[%],22436808.0,3728652,16.6185,0.0,100.000030518,1.0,candidate_explicit_unit
+hv_battery_soc_pct,%,Opel_Peugeot,,24957.0,0,,,,,absent
+hv_battery_soc_pct,%,Opel_Corsa_D,,998036.0,0,,,,,absent
+hv_battery_soc_pct,%,CANdid,,,0,,,,,not_decoded
+longitudinal_acceleration_ms2,m/s2,VED,,22436808.0,0,,,,,absent
+longitudinal_acceleration_ms2,m/s2,Opel_Peugeot,LongitudinalAcceleration,24957.0,24957,100.0,-3.065,8.4778,1.0,verify_source_unit
+longitudinal_acceleration_ms2,m/s2,Opel_Corsa_D,,998036.0,0,,,,,absent
+longitudinal_acceleration_ms2,m/s2,CANdid,,,0,,,,,not_decoded
+vertical_acceleration_ms2,m/s2,VED,,22436808.0,0,,,,,absent
+vertical_acceleration_ms2,m/s2,Opel_Peugeot,VerticalAcceleration,24957.0,24957,100.0,-2.7631,17.9448,1.0,verify_source_unit
+vertical_acceleration_ms2,m/s2,Opel_Corsa_D,,998036.0,0,,,,,absent
+vertical_acceleration_ms2,m/s2,CANdid,,,0,,,,,not_decoded
+engine_oil_temp_c,degC,VED,,22436808.0,0,,,,,absent
+engine_oil_temp_c,degC,Opel_Peugeot,,24957.0,0,,,,,absent
+engine_oil_temp_c,degC,Opel_Corsa_D,,998036.0,0,,,,,absent
+engine_oil_temp_c,degC,CANdid,,,0,,,,,not_decoded
+engine_vibration_frequency_hz,Hz,VED,,22436808.0,0,,,,,absent
+engine_vibration_frequency_hz,Hz,Opel_Peugeot,,24957.0,0,,,,,absent
+engine_vibration_frequency_hz,Hz,Opel_Corsa_D,,998036.0,0,,,,,absent
+engine_vibration_frequency_hz,Hz,CANdid,,,0,,,,,not_decoded
