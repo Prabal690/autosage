@@ -1,6 +1,7 @@
 # AutoSage — Lean Embedded Runtime Dependencies (2 GB RAM Target)
 # Research, EDA, and ML comparison dependencies live in requirements-dev.txt
 fastapi>=0.115.0
+python-multipart>=0.0.37
 uvicorn[standard]>=0.32.0
 websockets>=13.0
 pydantic>=2.9.0
