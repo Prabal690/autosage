@@ -30,16 +30,20 @@ $PyExe = Join-Path $Root ".venv\Scripts\python.exe"
 if (-not (Test-Path $PyExe)) {
     Write-Host "[1/4] Creating Python virtual environment (.venv)..."
     python -m venv (Join-Path $Root ".venv")
+    if ($LASTEXITCODE -ne 0) { throw "Python virtual environment creation failed. Install Python 3.11 and try again." }
 } else {
     Write-Host "[1/4] Using existing .venv"
 }
 
 & $PyExe -m pip install --upgrade pip --quiet
+if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed." }
 Write-Host "[2/4] Installing lean runtime dependencies (requirements.txt)..."
 & $PyExe -m pip install -r (Join-Path $Root "requirements.txt") --quiet
+if ($LASTEXITCODE -ne 0) { throw "Runtime dependency installation failed." }
 if ($Dev) {
     Write-Host "      Installing dev/research/test dependencies (requirements-dev.txt)..."
     & $PyExe -m pip install -r (Join-Path $Root "requirements-dev.txt") --quiet
+    if ($LASTEXITCODE -ne 0) { throw "Development dependency installation failed." }
 }
 
 # 2. Optional Local SLM + llama-server CPU binary

@@ -41,7 +41,14 @@ flowchart LR
 
 ---
 
-## Quickstart (Direct GitHub Installation)
+## Quickstart (Download a Release)
+
+Download the latest release from [GitHub Releases](https://github.com/Prabal690/autosage/releases/latest). Python 3.11 and an internet connection for initial dependency installation are required. The included replay demo runs locally without vehicle hardware or AI model downloads.
+
+- **Windows:** Download and extract the Windows ZIP, then double-click `Setup-AutoSage.cmd`. Once setup finishes, use `AutoSage.exe` to launch the dashboard again.
+- **Linux / macOS:** Download and extract the tar.gz archive, open a terminal in the extracted folder, and run `bash install.sh && bash start.sh`. Open `http://127.0.0.1:8000`.
+
+For source development, clone the repository:
 
 ```bash
 git clone https://github.com/Prabal690/autosage.git

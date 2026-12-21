@@ -64,4 +64,4 @@ bash docker/bench_matrix.sh
 - Binds strictly to **`127.0.0.1`** by default (never `0.0.0.0` automatically).
 - Zero cloud APIs, CDNs, online authentication, or telemetry uploads at runtime.
 - OBD-II read-only allow-list (`01, 02, 03, 07, 09`); CAN receive-only.
-- GitHub publishing is deferred — review dataset/voice notices before any public release.
+- Public, versioned downloads are available from [GitHub Releases](https://github.com/Prabal690/autosage/releases). Review the included dataset and voice notices before enabling optional downloads.
