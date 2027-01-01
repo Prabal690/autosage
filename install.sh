@@ -55,11 +55,23 @@ if [[ "${WITH_SLM:-0}" == "1" ]]; then
     cp "${BUILD_DIR}/llama.cpp/build/bin/llama-server" "${ROOT_DIR}/tools/llama.cpp/llama-server"
   fi
 
+  EXPECTED_GGUF_SHA256="ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
   if [[ ! -f "${MODELS_DIR}/Qwen3-0.6B-Q4_K_M.gguf" ]]; then
     echo "[AutoSage] Downloading Qwen3-0.6B-Q4_K_M.gguf..."
     curl -L -o "${MODELS_DIR}/Qwen3-0.6B-Q4_K_M.gguf" \
       "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf"
   fi
+  if command -v sha256sum >/dev/null 2>&1; then
+    ACTUAL_SHA="$(sha256sum "${MODELS_DIR}/Qwen3-0.6B-Q4_K_M.gguf" | awk '{print tolower($1)}')"
+  else
+    ACTUAL_SHA="$(shasum -a 256 "${MODELS_DIR}/Qwen3-0.6B-Q4_K_M.gguf" | awk '{print tolower($1)}')"
+  fi
+  if [[ "${ACTUAL_SHA}" != "${EXPECTED_GGUF_SHA256}" ]]; then
+    rm -f "${MODELS_DIR}/Qwen3-0.6B-Q4_K_M.gguf"
+    echo "[AutoSage] ERROR: Qwen3-0.6B-Q4_K_M.gguf SHA-256 mismatch (${ACTUAL_SHA})." >&2
+    exit 1
+  fi
+  echo "[AutoSage] Verified Qwen3-0.6B-Q4_K_M.gguf SHA-256."
 else
   echo "[AutoSage] Skipping SLM build/download (run WITH_SLM=1 bash install.sh to enable local SLM)."
 fi

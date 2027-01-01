@@ -215,7 +215,14 @@ class FactsPayload:
             "live_pids": {k: {"value": v, "unit": PID_CANONICAL_UNIT.get(k)} for k, v in self.live_pids.items()},
             "missing_pids": self.missing_pids,
             "active_dtcs": [
-                {"code": d.get("code"), "meaning": d.get("meaning"), "severity": d.get("severity")}
+                {
+                    "code": d.get("code"),
+                    "meaning": d.get("meaning"),
+                    "severity": d.get("severity"),
+                    "source": d.get("dtc_source") or d.get("source"),
+                    "verification_status": d.get("verification_status"),
+                    "is_simulated": bool(d.get("is_simulated")),
+                }
                 for d in self.active_dtcs
             ],
             "hypotheses": [
@@ -250,14 +257,19 @@ def evaluate_rules(
     kb_excerpts: list[dict[str, Any]] | None = None,
 ) -> FactsPayload:
     """Inspectable deterministic rule engine producing ranked hypotheses and fixed severe warnings."""
-    live_pids = {
-        k: float(v)
-        for k, v in snapshot.items()
-        if isinstance(v, (int, float)) and k in PID_CANONICAL_UNIT
-    }
-    missing_pids = [pid for pid in PID_CANONICAL_UNIT if snapshot.get(pid) is None]
-    op_state = str(snapshot.get("operating_state") or snapshot.get("engine_state") or "UNKNOWN")
     stale = bool(snapshot.get("data_stale", False))
+    op_state = str(snapshot.get("operating_state") or snapshot.get("engine_state") or "UNKNOWN")
+    # Never treat stale/expired sensor readings as live numeric facts
+    live_pids = (
+        {}
+        if stale
+        else {
+            k: float(v)
+            for k, v in snapshot.items()
+            if isinstance(v, (int, float)) and k in PID_CANONICAL_UNIT
+        }
+    )
+    missing_pids = [pid for pid in PID_CANONICAL_UNIT if live_pids.get(pid) is None]
     hypotheses: list[Hypothesis] = []
     fixed_warning: Optional[str] = None
 

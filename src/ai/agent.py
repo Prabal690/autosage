@@ -58,14 +58,20 @@ class VehicleGPTAgent:
         model_manager: ModelManager,
         thresholds_path: str = "config/pid_thresholds.yaml",
         rag_similarity_threshold: float = 0.25,
+        session_id: Optional[str] = None,
     ) -> None:
         self.db = db
         self.indexer = indexer
         self.model_manager = model_manager
-        self.toolkit = DiagnosticToolkit(db)
+        self.session_id = session_id
+        self.toolkit = DiagnosticToolkit(db, session_id=session_id)
         self.belief_tracker = BeliefStateTracker(self.toolkit)
         self.thresholds = load_pid_thresholds(thresholds_path)
         self.rag_similarity_threshold = rag_similarity_threshold
+
+    def set_session_id(self, session_id: Optional[str]) -> None:
+        self.session_id = session_id
+        self.toolkit.session_id = session_id
 
     @staticmethod
     def _backing_sensors(
@@ -149,13 +155,19 @@ class VehicleGPTAgent:
         conversation_context: str = "",
         skip_clarification: bool = False,
         thinking_mode: Optional[bool] = None,
+        session_id: Optional[str] = None,
     ) -> dict[str, Any]:
-        """Run rule-engine-first diagnostic pipeline with safety warnings and number guard."""
+        """Run rule-engine-first diagnostic pipeline scoped to one diagnostic session."""
+        target_session = session_id if session_id is not None else self.session_id
         belief = self.belief_tracker.build_belief_state(
             user_query=user_query,
             conversation_context=conversation_context,
             skip_clarification=skip_clarification,
+            session_id=target_session,
         )
+
+        live_info = self.toolkit.get_live_snapshot(session_id=target_session)
+        snap = live_info.get("snapshot", {}) if live_info.get("available") else {}
 
         if belief.pending_question:
             return {
@@ -164,20 +176,14 @@ class VehicleGPTAgent:
                 "needs_clarification": True,
                 "answer": belief.pending_question,
                 "severity": "NORMAL",
-                "backing_sensors": self._backing_sensors(
-                    self.toolkit.get_live_snapshot().get("snapshot", {}),
-                    belief.recent_anomalies,
-                    None,
-                ),
+                "session_id": target_session,
+                "backing_sensors": self._backing_sensors(snap, belief.recent_anomalies, None),
                 "belief_state": belief.to_dict(),
                 "thinking_mode": False,
                 "number_guard_fallback": False,
             }
 
-        live_info = self.toolkit.get_live_snapshot()
-        snap = live_info.get("snapshot", {}) if live_info.get("available") else {}
-
-        # Deterministic SQL trends for the most relevant PID
+        # Deterministic SQL trends for the most relevant PID (scoped to the same session)
         trends: dict[str, dict[str, Any]] = {}
         target_trend_pid = (
             belief.recent_anomalies[0]["top_pids"][0]["pid"]
@@ -185,7 +191,9 @@ class VehicleGPTAgent:
             else ("ECT" if belief.domain == "Engine" else "VPWR" if belief.domain == "Electrical" else "SHRTFT1")
         )
         try:
-            trends[target_trend_pid] = self.toolkit.get_sensor_trend(target_trend_pid, days=14)
+            trends[target_trend_pid] = self.toolkit.get_sensor_trend(
+                target_trend_pid, days=14, session_id=target_session
+            )
         except Exception:
             pass
 
@@ -208,6 +216,11 @@ class VehicleGPTAgent:
             kb_excerpts=fts_hits,
         )
 
+        dtc_meta = {
+            "dtc_source": dtc_match.get("source") if dtc_match else None,
+            "verification_status": dtc_match.get("verification_status") if dtc_match else None,
+        }
+
         # 1. FIXED NON-MODEL SEVERE WARNING PATH (Principle 6)
         if facts.fixed_warning:
             return {
@@ -216,7 +229,9 @@ class VehicleGPTAgent:
                 "needs_clarification": False,
                 "answer": render_template_from_facts(facts),
                 "severity": "MAJOR",
+                "session_id": target_session,
                 "dtc_code": dtc_match["code"] if dtc_match else None,
+                **dtc_meta,
                 "backing_sensors": self._backing_sensors(snap, belief.recent_anomalies, dtc_match),
                 "belief_state": belief.to_dict(),
                 "facts": facts.to_prompt_dict(),
@@ -228,27 +243,14 @@ class VehicleGPTAgent:
         if not facts.hypotheses and not belief.active_dtcs and not belief.recent_anomalies:
             q_low = user_query.lower()
             is_status_check = any(k in q_low for k in ("status", "health", "check", "how is", "everything ok", "telemetry"))
-            if not is_status_check and top_sim < self.rag_similarity_threshold:
-                return {
-                    "mode": "ABSTAINED",
-                    "abstained": True,
-                    "needs_clarification": False,
-                    "answer": ABSTENTION_MESSAGE,
-                    "severity": "NORMAL",
-                    "backing_sensors": self._backing_sensors(snap, [], None),
-                    "belief_state": belief.to_dict(),
-                    "top_similarity": top_sim,
-                    "thinking_mode": False,
-                    "number_guard_fallback": False,
-                }
-            # Even if words overlap KB slightly, abstain when no fault evidence exists & not a status check
             if not is_status_check:
                 return {
                     "mode": "ABSTAINED",
                     "abstained": True,
                     "needs_clarification": False,
                     "answer": ABSTENTION_MESSAGE,
-                    "severity": "NORMAL",
+                    "severity": "LIMITED" if facts.data_stale else "NORMAL",
+                    "session_id": target_session,
                     "backing_sensors": self._backing_sensors(snap, [], None),
                     "belief_state": belief.to_dict(),
                     "top_similarity": top_sim,
@@ -265,8 +267,10 @@ class VehicleGPTAgent:
             "abstained": False,
             "needs_clarification": False,
             "answer": answer_text,
-            "severity": facts.severity,
+            "severity": "LIMITED" if (facts.data_stale and facts.severity == "NORMAL") else facts.severity,
+            "session_id": target_session,
             "dtc_code": dtc_match["code"] if dtc_match else None,
+            **dtc_meta,
             "backing_sensors": self._backing_sensors(snap, belief.recent_anomalies, dtc_match),
             "belief_state": belief.to_dict(),
             "facts": facts.to_prompt_dict(),

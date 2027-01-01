@@ -104,6 +104,11 @@ class WarmupGuard:
         self._last_epoch: Optional[float] = None
         self.engine_runtime_s: float = 0.0
 
+    def reset(self) -> None:
+        self._engine_start_epoch = None
+        self._last_epoch = None
+        self.engine_runtime_s = 0.0
+
     def update(self, rpm: Optional[float], epoch: Optional[float] = None) -> dict[str, Any]:
         now = float(epoch if epoch is not None else time.time())
         rpm_val = float(rpm or 0.0)
@@ -155,13 +160,40 @@ class IngestionAdapter(ABC):
         self.connected = False
         self.last_snapshot_monotonic: Optional[float] = None
 
-    def is_stale(self, now_monotonic: Optional[float] = None) -> bool:
+    def reset_session_state(self) -> None:
+        """Clear warm-up timer and freshness tracking when switching source or session."""
+        self.warmup_guard.reset()
+        self.last_snapshot_monotonic = None
+
+    def last_valid_age_s(self, now_monotonic: Optional[float] = None) -> Optional[float]:
         if self.last_snapshot_monotonic is None:
+            return None
+        now = time.monotonic() if now_monotonic is None else now_monotonic
+        return round(max(0.0, now - self.last_snapshot_monotonic), 3)
+
+    def is_stale(self, now_monotonic: Optional[float] = None) -> bool:
+        if not self.connected or self.last_snapshot_monotonic is None:
             return True
         now = time.monotonic() if now_monotonic is None else now_monotonic
         return (now - self.last_snapshot_monotonic) > self.stale_after_s
 
-    def normalize_snapshot(self, raw: dict[str, Any], epoch: Optional[float] = None) -> dict[str, Any]:
+    def connection_state(self, now_monotonic: Optional[float] = None) -> str:
+        if not self.connected:
+            return "DISCONNECTED"
+        if self.is_stale(now_monotonic=now_monotonic):
+            return "CONNECTED_STALE"
+        return "CONNECTED_FRESH"
+
+    def normalize_snapshot(
+        self,
+        raw: dict[str, Any],
+        epoch: Optional[float] = None,
+        *,
+        update_freshness: bool = True,
+        data_stale: bool = False,
+        connection_state: Optional[str] = None,
+        stale_pids: Optional[list[str]] = None,
+    ) -> dict[str, Any]:
         ep = float(epoch if epoch is not None else raw.get("epoch") or time.time())
         ts = raw.get("timestamp") or utc_now_iso()
         snap: dict[str, Any] = {
@@ -169,7 +201,8 @@ class IngestionAdapter(ABC):
             "epoch": ep,
             "is_injected": bool(raw.get("is_injected", False)),
             "fault_tag": raw.get("fault_tag"),
-            "data_stale": False,
+            "data_stale": bool(data_stale),
+            "stale_pids": list(stale_pids or []),
         }
         for pid in UNIFIED_PIDS:
             val = raw.get(pid)
@@ -180,7 +213,9 @@ class IngestionAdapter(ABC):
         snap["operating_state"] = classify_operating_state(
             snap.get("RPM"), snap.get("SPEED"), powertrain_type=self.powertrain_type
         )
-        self.last_snapshot_monotonic = time.monotonic()
+        if update_freshness:
+            self.last_snapshot_monotonic = time.monotonic()
+        snap["connection_state"] = connection_state or self.connection_state()
         return snap
 
     @abstractmethod
@@ -198,6 +233,14 @@ class IngestionAdapter(ABC):
     def read_dtcs(self) -> list[dict[str, Any]]:
         """Return any active DTCs reported by the adapter."""
         return []
+
+    def read_dtcs_result(self) -> dict[str, Any]:
+        """Return DTC read status distinguishing ok (even if empty) from unavailable/error."""
+        try:
+            dtcs = self.read_dtcs()
+            return {"status": "ok", "dtcs": list(dtcs), "error": None}
+        except Exception as exc:
+            return {"status": "error", "dtcs": [], "error": str(exc)}
 
     def stream(self, interval_s: float = 1.0) -> Iterator[dict[str, Any]]:
         """Yield snapshots at a fixed cadence (default 1 Hz)."""

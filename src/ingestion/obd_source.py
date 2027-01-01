@@ -192,20 +192,57 @@ class OBDSource(IngestionAdapter):
         }
         now = time.time()
         raw: dict[str, Any] = {"timestamp": utc_now_iso(), "epoch": now}
+        got_any = False
         for unified_pid, obd_cmd in cmd_map.items():
-            raw[unified_pid] = self._query_pid(obd_cmd)
-        return self.normalize_snapshot(raw, epoch=now)
+            try:
+                val = self._query_pid(obd_cmd)
+            except Exception as exc:
+                logger.warning("OBD read error for %s: %s", obd_cmd, exc)
+                val = None
+            raw[unified_pid] = val
+            if val is not None:
+                got_any = True
+        if got_any:
+            return self.normalize_snapshot(
+                raw,
+                epoch=now,
+                update_freshness=True,
+                data_stale=False,
+                connection_state="CONNECTED_FRESH",
+            )
+        return self.normalize_snapshot(
+            raw,
+            epoch=now,
+            update_freshness=False,
+            data_stale=True,
+            connection_state="CONNECTED_STALE",
+        )
+
+    def read_dtcs_result(self) -> dict[str, Any]:
+        """Read stored DTCs (Mode 03) and pending DTCs (Mode 07), preserving read status."""
+        if not self.connected or not self._conn or not self._obd_mod:
+            return {"status": "unavailable", "dtcs": [], "error": "OBD adapter not connected"}
+        dtcs: list[dict[str, Any]] = []
+        any_ok = False
+        errors: list[str] = []
+        for cmd_name, mode, status in (("GET_DTC", 0x03, "ACTIVE"), ("GET_CURRENT_DTC", 0x07, "PENDING")):
+            try:
+                resp = self._query_verified_command(cmd_name, mode=mode)
+            except Exception as exc:
+                errors.append(f"{cmd_name}: {exc}")
+                continue
+            if resp is None or resp.is_null():
+                continue
+            any_ok = True
+            for item in resp.value or []:
+                code = item[0] if isinstance(item, (tuple, list)) else str(item)
+                dtcs.append({"code": str(code).upper(), "status": status})
+        if errors and not any_ok:
+            return {"status": "error", "dtcs": [], "error": "; ".join(errors)}
+        if not any_ok:
+            return {"status": "unavailable", "dtcs": [], "error": "ECU returned no supported DTC response"}
+        return {"status": "ok", "dtcs": dtcs, "error": "; ".join(errors) if errors else None}
 
     def read_dtcs(self) -> list[dict[str, Any]]:
         """Read stored DTCs (Mode 03) and pending DTCs (Mode 07) through fail-closed gateway."""
-        if not self.connected or not self._conn or not self._obd_mod:
-            return []
-        dtcs: list[dict[str, Any]] = []
-        for cmd_name, mode, status in (("GET_DTC", 0x03, "ACTIVE"), ("GET_CURRENT_DTC", 0x07, "PENDING")):
-            resp = self._query_verified_command(cmd_name, mode=mode)
-            if resp is None or resp.is_null() or not resp.value:
-                continue
-            for item in resp.value:
-                code = item[0] if isinstance(item, (tuple, list)) else str(item)
-                dtcs.append({"code": str(code).upper(), "status": status})
-        return dtcs
+        return list(self.read_dtcs_result()["dtcs"])

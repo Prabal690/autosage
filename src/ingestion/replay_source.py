@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -86,6 +87,13 @@ class ReplaySource(IngestionAdapter):
     def disconnect(self) -> None:
         self.connected = False
 
+    def reset_session_state(self) -> None:
+        super().reset_session_state()
+        self._active_fault = None
+        self._synthetic_dtcs = []
+        self._cursor = 0
+        self._sim_epoch = time.time()
+
     def inject_fault(
         self,
         fault_type: str,
@@ -97,14 +105,25 @@ class ReplaySource(IngestionAdapter):
 
         Args:
             fault_type: 'coolant' | 'fuel' | 'throttle' | 'lorenz' | 'voltage' | 'clear'
-            intensity: d_a in {0.5, 1.5, 3.0} for Gaussian perturbation
-            duration_ticks: number of 1 Hz ticks to sustain the fault
+            intensity: finite float in [0.1, 5.0]
+            duration_ticks: integer in [1, 600]
         """
-        ft = fault_type.lower().strip()
+        ft = str(fault_type).lower().strip()
         if ft in {"clear", "none", "reset"}:
             self._active_fault = None
             self._synthetic_dtcs = []
             return {"status": "cleared", "active_fault": None}
+
+        if isinstance(intensity, bool) or not isinstance(intensity, (int, float)) or not math.isfinite(float(intensity)):
+            raise ValueError("intensity must be a finite number between 0.1 and 5.0.")
+        d_a = float(intensity)
+        if not (0.1 <= d_a <= 5.0):
+            raise ValueError(f"intensity={d_a} out of allowed range [0.1, 5.0].")
+
+        if isinstance(duration_ticks, bool) or not isinstance(duration_ticks, int):
+            raise ValueError("duration_ticks must be an integer between 1 and 600.")
+        if not (1 <= duration_ticks <= 600):
+            raise ValueError(f"duration_ticks={duration_ticks} out of allowed range [1, 600].")
 
         if ft == "lorenz":
             random_targets = tuple(
@@ -112,20 +131,19 @@ class ReplaySource(IngestionAdapter):
             )
             self._active_fault = ActiveFault(
                 fault_type="lorenz",
-                intensity=float(intensity),
-                remaining_ticks=int(duration_ticks),
+                intensity=d_a,
+                remaining_ticks=duration_ticks,
                 lorenz_state=(1.0, 1.0, 1.0),
                 target_pids=random_targets,
             )
             self._synthetic_dtcs = [
-                {"code": "P0300", "status": "ACTIVE"},
+                {"code": "P0300", "status": "ACTIVE", "is_simulated": True},
             ]
         elif ft in FAULT_TARGETS:
-            d_a = float(intensity)
             self._active_fault = ActiveFault(
                 fault_type=ft,
                 intensity=d_a,
-                remaining_ticks=int(duration_ticks),
+                remaining_ticks=duration_ticks,
                 target_pids=FAULT_TARGETS[ft],
             )
             dtc_map = {
@@ -134,7 +152,7 @@ class ReplaySource(IngestionAdapter):
                 "throttle": "P0505",
                 "voltage": "P0562",
             }
-            self._synthetic_dtcs = [{"code": dtc_map[ft], "status": "ACTIVE"}]
+            self._synthetic_dtcs = [{"code": dtc_map[ft], "status": "ACTIVE", "is_simulated": True}]
         else:
             raise ValueError(
                 f"Unknown fault_type '{fault_type}'. Expected coolant, fuel, throttle, lorenz, voltage, or clear."
@@ -226,8 +244,10 @@ class ReplaySource(IngestionAdapter):
         base["timestamp"] = utc_now_iso()
         base["epoch"] = epoch
 
+        tick_synthetic_dtcs: list[dict[str, Any]] = []
         if self._active_fault and self._active_fault.remaining_ticks > 0:
             fault = self._active_fault
+            tick_synthetic_dtcs = list(self._synthetic_dtcs)
             if fault.fault_type == "lorenz":
                 base = self._apply_lorenz_perturbation(base, fault)
             else:
@@ -237,11 +257,25 @@ class ReplaySource(IngestionAdapter):
             fault.remaining_ticks -= 1
             if fault.remaining_ticks <= 0:
                 self._active_fault = None
+                self._synthetic_dtcs = []
         else:
             base["is_injected"] = False
             base["fault_tag"] = None
+            if self._active_fault is None and self._synthetic_dtcs:
+                self._synthetic_dtcs = []
 
-        return self.normalize_snapshot(base, epoch=epoch)
+        snap = self.normalize_snapshot(
+            base,
+            epoch=epoch,
+            update_freshness=True,
+            data_stale=False,
+            connection_state="CONNECTED_FRESH",
+        )
+        snap["synthetic_dtcs"] = tick_synthetic_dtcs
+        return snap
 
     def read_dtcs(self) -> list[dict[str, Any]]:
         return list(self._synthetic_dtcs)
+
+    def read_dtcs_result(self) -> dict[str, Any]:
+        return {"status": "ok", "dtcs": list(self._synthetic_dtcs), "error": None}

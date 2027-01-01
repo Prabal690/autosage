@@ -51,9 +51,16 @@ if ($WithSLM) {
     Write-Host "[3/4] Downloading Qwen3-0.6B-Q4_K_M.gguf and official llama-server CPU binary..."
     New-Item -ItemType Directory -Force -Path (Join-Path $Root "models"), (Join-Path $Root "tools\llama.cpp") | Out-Null
     $GgufPath = Join-Path $Root "models\Qwen3-0.6B-Q4_K_M.gguf"
+    $ExpectedGgufSha256 = "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
     if (-not (Test-Path $GgufPath)) {
         Invoke-WebRequest -Uri "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf" -OutFile $GgufPath -UseBasicParsing
     }
+    $ActualGgufSha256 = (Get-FileHash -Path $GgufPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($ActualGgufSha256 -ne $ExpectedGgufSha256) {
+        Remove-Item $GgufPath -Force -ErrorAction SilentlyContinue
+        throw "Qwen3-0.6B-Q4_K_M.gguf SHA-256 mismatch (got $ActualGgufSha256, expected $ExpectedGgufSha256)."
+    }
+    Write-Host "      Verified Qwen3-0.6B-Q4_K_M.gguf SHA-256."
     $LlamaExe = Join-Path $Root "tools\llama.cpp\llama-server.exe"
     if (-not (Test-Path $LlamaExe)) {
         $ZipPath = Join-Path $Root "tools\llama.cpp\llama-win-cpu-x64.zip"

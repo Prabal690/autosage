@@ -45,12 +45,39 @@ class RAGIndexer:
             self._dtc_map = {}
             return self._dtc_map
         entries = json.loads(self.dtc_db_path.read_text(encoding="utf-8"))
-        self._dtc_map = {str(item["code"]).upper(): item for item in entries}
+        default_source = f"AutoSage starter table ({self.dtc_db_path.name})"
+        self._dtc_map = {}
+        for item in entries:
+            normalized = dict(item)
+            normalized.setdefault("source", default_source)
+            normalized.setdefault("verification_status", "UNVERIFIED_STARTER_ENTRY")
+            normalized.setdefault(
+                "verification_note",
+                "Starter entry only; not authoritative SAE J2012, ISO 15031-6, or OEM documentation.",
+            )
+            self._dtc_map[str(item["code"]).upper()] = normalized
         return self._dtc_map
 
     def lookup_dtc(self, code: str) -> dict[str, Any] | None:
         """Exact code match against the local DTC table (never model memory)."""
         return self._dtc_map.get(code.upper().strip())
+
+    def describe_dtc(self, code: str) -> dict[str, Any]:
+        """Return verified provenance metadata for a DTC code, honest when unavailable."""
+        code_u = code.upper().strip()
+        entry = self.lookup_dtc(code_u)
+        if entry is not None:
+            return dict(entry)
+        return {
+            "code": code_u,
+            "meaning": f"Definition unavailable in local reference tables for {code_u}.",
+            "domain": "Unknown",
+            "severity": "MINOR",
+            "source": "none",
+            "verification_status": "UNAVAILABLE",
+            "verification_note": "Code not present in local starter table; consult authoritative SAE/ISO/OEM documentation.",
+            "related_pids": [],
+        }
 
     def all_dtcs(self) -> list[dict[str, Any]]:
         return list(self._dtc_map.values())

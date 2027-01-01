@@ -131,11 +131,12 @@ class BeliefStateTracker:
         user_query: str,
         conversation_context: str = "",
         skip_clarification: bool = False,
+        session_id: Optional[str] = None,
     ) -> BeliefState:
-        live = self.toolkit.get_live_snapshot()
+        live = self.toolkit.get_live_snapshot(session_id=session_id)
         snap = live.get("snapshot", {}) if live.get("available") else {}
-        active_dtcs = self.toolkit.get_active_dtcs()
-        recent_anomalies = self.toolkit.get_recent_anomalies(limit=5)
+        active_dtcs = self.toolkit.get_active_dtcs(session_id=session_id)
+        recent_anomalies = self.toolkit.get_recent_anomalies(limit=5, session_id=session_id)
         explicit_codes = [c.upper() for c in re.findall(r"\b[PCBU]\d{4}\b", user_query, flags=re.IGNORECASE)]
 
         domain = self.classify_domain(user_query, active_dtcs, recent_anomalies)

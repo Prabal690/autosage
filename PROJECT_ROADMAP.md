@@ -18,4 +18,8 @@
 | **Phase N** | Docs consolidation & 24-section `docs/LEARNING_GUIDE.md` | **DONE** |
 | **Future (Blocked/Deferred)** | WSL2 + Docker Linux cgroup benchmark matrix (`docker/bench_matrix.sh`) | **BLOCKED (awaiting Docker/WSL2 distro approval)** |
 | **Future (Deferred)** | Physical ARM64 Raspberry Pi testing & authoritative SAE/OEM DTC table | **DEFERRED** |
-| **Future (Deferred)** | GitHub public release (after rights review & explicit owner approval) | **POSTPONED** |
+| **v1.0.0** | GitHub release with guided Windows setup, replay demo, and Linux/macOS source archive | **RELEASED (Latest stable)** |
+| **v2.0.0-rc.1** | Prerelease candidate: Diagnostic Session Timeline, session-scoped runtime DB & idempotent v1→v2 migration, accurate freshness/SocketCAN decoding, DTC provenance & AutoSage observation snapshot labels, allowlisted Markdown report export, runtime allowlist packager, and API hardening | **PREPARING PRERELEASE** |
+| **v2.0.0 (future stable decision)** | Physical OBD/CAN vehicle testing, physical ARM64 Raspberry Pi benchmark, broader rights-cleared DTC reference coverage, macOS CI coverage, launcher code signing, and stable release decision | **PENDING OWNER DECISIONS** |
+
+See the [v2 release audit](docs/V2_RELEASE_AUDIT.md) for confirmed baseline findings, acceptance criteria, and remaining release scope.

@@ -1,23 +1,38 @@
 (() => {
   const VIEWS = {
     live: "Live Dashboard",
+    timeline: "Session Timeline",
     assistant: "Diagnostic Assistant",
     analytics: "Historical Analytics",
     anomalies: "Anomaly Log",
     settings: "Settings & System Status",
   };
 
+  let activeSessionId = null;
+  let currentMode = "replay";
+  let sessionsCache = [];
+  let tlSelectedSessionId = null;
+  let tlEventType = "ALL";
+  let tlOffset = 0;
+  let tlSummary = null;
+  const TL_PAGE_SIZE = 40;
+
   const navItems = Array.from(document.querySelectorAll(".nav-item"));
   const viewEls = Array.from(document.querySelectorAll(".view"));
   const pageTitle = document.getElementById("page-title");
+
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
 
   function switchView(name) {
     if (!VIEWS[name]) return;
     pageTitle.textContent = VIEWS[name];
     navItems.forEach((b) => b.classList.toggle("active", b.dataset.view === name));
     viewEls.forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
-    if (name === "analytics") loadTrend();
-    if (name === "anomalies") loadHistory();
+    if (name === "timeline") refreshSessionsAndTimeline();
+    if (name === "analytics") refreshSessionSelectors().then(loadTrend);
+    if (name === "anomalies") refreshSessionSelectors().then(loadHistory);
     if (name === "settings") loadSystemMetrics();
   }
 
@@ -54,26 +69,47 @@
     }
   }
 
+  function formatFreshnessLabel(sys, tri) {
+    const cs = sys.connection_state || (sys.connected === false ? "DISCONNECTED" : sys.data_stale ? "CONNECTED_STALE" : "CONNECTED_FRESH");
+    if (cs === "DISCONNECTED") return "DISCONNECTED";
+    if (cs === "CONNECTED_STALE") {
+      const nStale = (sys.stale_pids || []).length;
+      return nStale ? `CONNECTED · STALE (${nStale} expired)` : "CONNECTED · STALE";
+    }
+    if (tri.severity === "LIMITED" || tri.severity === "INSUFFICIENT") {
+      return "CONNECTED · LIMITED";
+    }
+    return "CONNECTED · FRESH";
+  }
+
   function applyTelemetry(data) {
     if (!data || !data.snapshot) return;
     const s = data.snapshot;
-    const tri = data.triage || { severity: "NORMAL", pill_color: "green", summary: "Nominal" };
+    const tri = data.triage || { severity: "INSUFFICIENT", pill_color: "slate", summary: "Unavailable" };
     const sys = data.system || {};
 
-    document.getElementById("sb-mode").textContent = (sys.mode || "replay").toUpperCase();
+    currentMode = String(sys.mode || "replay").toLowerCase();
+    if (sys.session_id || data.session_id) {
+      activeSessionId = sys.session_id || data.session_id;
+    }
+
+    document.getElementById("sb-mode").textContent = currentMode.toUpperCase();
     document.getElementById("sb-profile").textContent = (sys.profile || "eco").toUpperCase();
     const banner = document.getElementById("source-banner");
-    if (sys.mode === "replay") {
+    if (sys.connection_state === "DISCONNECTED") {
+      banner.textContent = `${currentMode.toUpperCase()} DISCONNECTED — NO LIVE VEHICLE TELEMETRY`;
+    } else if (currentMode === "replay") {
       banner.textContent = sys.active_fault
         ? `SIMULATED FAULT ACTIVE (${String(sys.active_fault.fault_type).toUpperCase()}) — REPLAY ONLY`
         : "DEMONSTRATION REPLAY — NO REAL VEHICLE CONNECTED";
     } else {
-      banner.textContent = `${String(sys.mode).toUpperCase()} MONITORING — READ-ONLY`;
+      banner.textContent = sys.data_stale
+        ? `${currentMode.toUpperCase()} CONNECTED — STALE TELEMETRY (READ-ONLY)`
+        : `${currentMode.toUpperCase()} MONITORING — READ-ONLY`;
     }
 
     const pill = document.getElementById("global-health-pill");
-    const color = tri.pill_color || "slate";
-    pill.className = `health-pill pill-${color}`;
+    pill.className = `health-pill pill-${tri.pill_color || "slate"}`;
     document.getElementById("global-health-text").textContent = tri.severity || "INSUFFICIENT";
     document.getElementById("live-health-summary").textContent = tri.summary || tri.display_status || "Diagnostic evidence unavailable";
     const covEl = document.getElementById("live-coverage");
@@ -83,18 +119,25 @@
     document.getElementById("live-op-state").textContent = s.operating_state || s.engine_state || "UNKNOWN";
     document.getElementById("live-warmup").textContent = s.suppress_anomalies
       ? `ACTIVE (${Math.ceil(s.warmup_remaining_s || 0)}s left)`
-      : "COMPLETE";
-    document.getElementById("live-freshness").textContent = sys.data_stale ? "STALE" : "FRESH";
+      : (sys.connection_state === "DISCONNECTED" ? "N/A" : "COMPLETE");
+    document.getElementById("live-freshness").textContent = formatFreshnessLabel(sys, tri);
+    const liveSessEl = document.getElementById("live-session-label");
+    if (liveSessEl) liveSessEl.textContent = activeSessionId || "--";
+    const dtcStatusEl = document.getElementById("live-dtc-read-status");
+    if (dtcStatusEl) dtcStatusEl.textContent = String(sys.dtc_read_status || "unknown").toUpperCase();
 
     Object.keys(PID_MAX).forEach((pid) => setPid(pid, s[pid]));
 
     const cardEct = document.getElementById("card-ect");
-    cardEct.classList.toggle("crit", s.ECT != null && Number(s.ECT) > 110);
-    cardEct.classList.toggle("warn", s.ECT != null && Number(s.ECT) > 105 && Number(s.ECT) <= 110);
+    cardEct.classList.toggle("crit", !sys.data_stale && s.ECT != null && Number(s.ECT) > 110);
+    cardEct.classList.toggle("warn", !sys.data_stale && s.ECT != null && Number(s.ECT) > 105 && Number(s.ECT) <= 110);
 
     const cardVpwr = document.getElementById("card-vpwr");
-    cardVpwr.classList.toggle("crit", s.VPWR != null && (Number(s.VPWR) < 11.2 || Number(s.VPWR) > 15.6));
-    cardVpwr.classList.toggle("warn", s.VPWR != null && Number(s.VPWR) >= 11.2 && Number(s.VPWR) < 11.8);
+    cardVpwr.classList.toggle("crit", !sys.data_stale && s.VPWR != null && (Number(s.VPWR) < 11.2 || Number(s.VPWR) > 15.6));
+    cardVpwr.classList.toggle("warn", !sys.data_stale && s.VPWR != null && Number(s.VPWR) >= 11.2 && Number(s.VPWR) < 11.8);
+
+    const wtBar = document.getElementById("tl-walkthrough-bar");
+    if (wtBar) wtBar.classList.toggle("hidden", currentMode !== "replay");
   }
 
   // WebSocket Stream
@@ -120,7 +163,7 @@
   // Pause / Resume Stream
   const pauseBtn = document.getElementById("btn-pause-toggle");
   let isPaused = false;
-  pauseBtn.addEventListener("click", async () => {
+  async function togglePause() {
     isPaused = !isPaused;
     const res = await fetch("/api/settings", {
       method: "POST",
@@ -130,16 +173,312 @@
     const out = await res.json();
     isPaused = Boolean(out.paused);
     pauseBtn.textContent = isPaused ? "Resume Stream" : "Pause Stream";
+    const tlPause = document.getElementById("btn-tl-pause");
+    if (tlPause) tlPause.textContent = isPaused ? "Resume Replay" : "Pause Replay";
+  }
+  pauseBtn.addEventListener("click", togglePause);
+  document.getElementById("btn-tl-pause").addEventListener("click", togglePause);
+
+  // Session selectors helper (shared by Timeline, Analytics, Anomaly Log)
+  async function refreshSessionSelectors() {
+    const res = await fetch("/api/sessions?limit=50");
+    if (!res.ok) return [];
+    const data = await res.json();
+    sessionsCache = data.sessions || [];
+    if (data.active_session_id) activeSessionId = data.active_session_id;
+    if (!tlSelectedSessionId || !sessionsCache.some((s) => s.session_id === tlSelectedSessionId)) {
+      tlSelectedSessionId = activeSessionId || (sessionsCache[0] && sessionsCache[0].session_id) || null;
+    }
+
+    const optsHtml = sessionsCache.map((s) => {
+      const tag = s.status === "ACTIVE" ? "ACTIVE" : (s.source_kind === "legacy" ? "LEGACY" : s.status);
+      return `<option value="${esc(s.session_id)}">[${esc(tag)}] ${esc(s.display_label)} (${s.telemetry_count} rows)</option>`;
+    }).join("");
+
+    ["tl-session-select", "trend-session-select", "hist-session-select"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = el.value;
+      el.innerHTML = optsHtml || `<option value="">No sessions</option>`;
+      if (id === "tl-session-select" && tlSelectedSessionId) {
+        el.value = tlSelectedSessionId;
+      } else if (prev && sessionsCache.some((s) => s.session_id === prev)) {
+        el.value = prev;
+      } else if (activeSessionId) {
+        el.value = activeSessionId;
+      }
+    });
+    return sessionsCache;
+  }
+
+  // Diagnostic Session Timeline
+  function snapshotLabel(origin) {
+    if (origin === "ECU_FREEZE_FRAME") return "ECU Freeze Frame (Mode 02)";
+    if (origin === "LEGACY_RECORDED_CONTEXT") return "Legacy Recorded Context (pre-v2)";
+    if (origin === "AUTOSAGE_OBSERVATION") return "AutoSage Observation Snapshot";
+    return "No snapshot recorded";
+  }
+
+  async function refreshSessionsAndTimeline() {
+    await refreshSessionSelectors();
+    if (!tlSelectedSessionId) {
+      document.getElementById("tl-summary-grid").innerHTML = `<div class="kv-item"><div class="kv-k">Status</div><div class="kv-v">No sessions recorded</div></div>`;
+      return;
+    }
+    tlOffset = 0;
+    await loadTimelineSummaryAndChart();
+    await loadTimelineEvents(false);
+    updateReportDownloadLink();
+  }
+
+  function updateReportDownloadLink() {
+    const dl = document.getElementById("btn-tl-download-report");
+    if (tlSelectedSessionId) {
+      dl.href = `/api/sessions/${encodeURIComponent(tlSelectedSessionId)}/report?format=md`;
+      dl.classList.remove("hidden");
+    } else {
+      dl.classList.add("hidden");
+    }
+  }
+
+  function selectedRangeEpochs() {
+    if (!tlSummary || tlSummary.first_telemetry_epoch == null || tlSummary.last_telemetry_epoch == null) {
+      return { start: null, end: null };
+    }
+    const minEp = Number(tlSummary.first_telemetry_epoch);
+    const maxEp = Number(tlSummary.last_telemetry_epoch);
+    const span = Math.max(0, maxEp - minEp);
+    const p0 = Number(document.getElementById("tl-range-start").value) / 100;
+    const p1 = Math.max(p0 + 0.01, Number(document.getElementById("tl-range-end").value) / 100);
+    return {
+      start: minEp + span * p0,
+      end: minEp + span * Math.min(1, p1),
+    };
+  }
+
+  async function loadTimelineSummaryAndChart() {
+    if (!tlSelectedSessionId) return;
+    const sumRes = await fetch(`/api/sessions/${encodeURIComponent(tlSelectedSessionId)}`);
+    if (!sumRes.ok) return;
+    tlSummary = await sumRes.json();
+
+    const startAt = (tlSummary.first_telemetry_at || tlSummary.started_at || "N/A").slice(0, 19).replace("T", " ");
+    const endAt = (tlSummary.last_telemetry_at || tlSummary.ended_at || "Active").slice(0, 19).replace("T", " ");
+    const kvs = [
+      ["Source Kind", String(tlSummary.source_kind || "unknown").toUpperCase()],
+      ["Status", tlSummary.status || "UNKNOWN"],
+      ["Label", tlSummary.display_label || "--"],
+      ["Simulated", tlSummary.is_simulated ? "YES (Replay)" : "NO"],
+      ["Time Range (UTC)", `${startAt} → ${endAt}`],
+      ["Telemetry Samples", `${tlSummary.telemetry_count} (stale: ${tlSummary.stale_sample_count}, sim: ${tlSummary.simulated_sample_count})`],
+      ["Core Coverage", `${tlSummary.core_sensors_present} / ${tlSummary.core_sensors_expected} PIDs`],
+      ["Stale / Gap Periods", `${tlSummary.stale_period_count}`],
+      ["DTC Events", `${tlSummary.dtc_total}`],
+      ["Anomalies", `${tlSummary.anomaly_total}`],
+    ];
+    document.getElementById("tl-summary-grid").innerHTML = kvs
+      .map(([k, v]) => `<div class="kv-item"><div class="kv-k">${esc(k)}</div><div class="kv-v mono">${esc(v)}</div></div>`)
+      .join("");
+
+    await loadTimelineChart();
+  }
+
+  async function loadTimelineChart() {
+    if (!tlSelectedSessionId) return;
+    const pid = document.getElementById("tl-chart-pid").value;
+    const { start, end } = selectedRangeEpochs();
+    const qs = new URLSearchParams({ max_points: "200" });
+    if (start != null) qs.set("start_epoch", start.toFixed(3));
+    if (end != null) qs.set("end_epoch", end.toFixed(3));
+
+    const res = await fetch(`/api/sessions/${encodeURIComponent(tlSelectedSessionId)}/telemetry?${qs}`);
+    const data = await res.json();
+    const pts = (data.points || []).filter((p) => p[pid] !== null && p[pid] !== undefined);
+    document.getElementById("tl-range-label").textContent =
+      `Showing ${data.returned} of ${data.total_in_range} samples (downsample step ${data.downsample_step}x) for ${pid}.`;
+
+    const svg = document.getElementById("tl-svg");
+    const empty = document.getElementById("tl-chart-empty");
+    if (!pts.length) {
+      svg.innerHTML = "";
+      empty.classList.remove("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+    const W = 800, H = 180, PAD = 26;
+    const vals = pts.map((p) => Number(p[pid]));
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const span = Math.max(1e-4, max - min);
+    const poly = pts.map((p, i) => {
+      const x = pts.length === 1 ? W / 2 : PAD + (i / (pts.length - 1)) * (W - PAD * 2);
+      const y = H - PAD - ((Number(p[pid]) - min) / span) * (H - PAD * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    const dots = pts.map((p, i) => {
+      if (!p.is_injected && !p.data_stale) return "";
+      const x = pts.length === 1 ? W / 2 : PAD + (i / (pts.length - 1)) * (W - PAD * 2);
+      const y = H - PAD - ((Number(p[pid]) - min) / span) * (H - PAD * 2);
+      const color = p.data_stale ? "#94a3b8" : "#e5a00d";
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${color}" />`;
+    }).join("");
+    svg.innerHTML = `
+      <line x1="${PAD}" y1="${PAD}" x2="${W - PAD}" y2="${PAD}" stroke="#232c3b" stroke-dasharray="4 4"/>
+      <line x1="${PAD}" y1="${H - PAD}" x2="${W - PAD}" y2="${H - PAD}" stroke="#232c3b"/>
+      <text x="6" y="${PAD + 4}" fill="#8b98aa" font-size="11" font-family="ui-monospace, monospace">${max.toFixed(1)}</text>
+      <text x="6" y="${H - PAD + 4}" fill="#8b98aa" font-size="11" font-family="ui-monospace, monospace">${min.toFixed(1)}</text>
+      <polyline fill="none" stroke="#4ea8de" stroke-width="2.0" points="${poly}" />
+      ${dots}`;
+  }
+
+  function renderTimelineEventDetails(ev) {
+    const d = ev.details || {};
+    const parts = [];
+    if (d.dtc_source || d.verification_status) {
+      parts.push(`<div><strong>DTC Source:</strong> <span class="mono">${esc(d.dtc_source || "unspecified")}</span> · <strong>Verification:</strong> <span class="badge badge-muted">${esc(d.verification_status || "UNVERIFIED")}</span></div>`);
+    }
+    if (d.snapshot_origin) {
+      const obs = d.observation_snapshot || {};
+      const chips = Object.entries(obs)
+        .filter(([, v]) => v !== null && v !== undefined)
+        .map(([k, v]) => `<span class="sensor-chip">${esc(k)}: ${esc(v)}</span>`)
+        .join("");
+      parts.push(`<div><strong>${esc(snapshotLabel(d.snapshot_origin))}:</strong> ${chips || "<span class=\"muted\">No sensor readings captured</span>"}</div>`);
+    }
+    if (Array.isArray(d.top_pids) && d.top_pids.length) {
+      const drivers = d.top_pids.map((p) => `${p.pid}=${p.value} (z=${p.z_score})`).join(", ");
+      parts.push(`<div><strong>Detector Drivers:</strong> <span class="mono">${esc(drivers)}</span></div>`);
+    }
+    if (d.event_note) {
+      parts.push(`<div class="muted"><strong>Note:</strong> ${esc(d.event_note)}</div>`);
+    }
+    return parts.join("") || `<div class="muted">${esc(ev.summary || "No additional details.")}</div>`;
+  }
+
+  async function loadTimelineEvents(append = false) {
+    if (!tlSelectedSessionId) return;
+    const { start, end } = selectedRangeEpochs();
+    const qs = new URLSearchParams({ limit: String(TL_PAGE_SIZE), offset: String(tlOffset) });
+    if (tlEventType !== "ALL") qs.set("event_types", tlEventType);
+    if (start != null) qs.set("start_epoch", start.toFixed(3));
+    if (end != null) qs.set("end_epoch", end.toFixed(3));
+
+    const res = await fetch(`/api/sessions/${encodeURIComponent(tlSelectedSessionId)}/timeline?${qs}`);
+    const data = await res.json();
+    const listEl = document.getElementById("tl-events-list");
+    const events = data.events || [];
+
+    if (!append && !events.length) {
+      listEl.innerHTML = `<div class="muted center">No timeline events match the current session and filter.</div>`;
+    } else {
+      const html = events.map((ev) => {
+        const sev = String(ev.severity || "INFO").toUpperCase();
+        const sevCls = sev === "MAJOR" ? "badge-crit" : sev === "MINOR" ? "badge-warn" : sev === "LIMITED" ? "badge-muted" : "badge-info";
+        const simBadge = ev.is_simulated ? `<span class="badge badge-warn">SIMULATED</span>` : "";
+        const tsShort = String(ev.timestamp || "").slice(0, 19).replace("T", " ");
+        return `<article class="tl-event">
+          <button type="button" class="tl-event-head" data-evid="${esc(ev.event_id)}">
+            <div class="tl-event-left">
+              <span class="badge badge-muted">${esc(ev.event_type)}</span>
+              <span class="badge ${sevCls}">${esc(sev)}</span>
+              ${simBadge}
+              <span class="tl-event-title">${esc(ev.title)}</span>
+            </div>
+            <span class="muted mono">${esc(tsShort)}</span>
+          </button>
+          <div class="tl-event-detail hidden">
+            <div>${esc(ev.summary)}</div>
+            ${renderTimelineEventDetails(ev)}
+          </div>
+        </article>`;
+      }).join("");
+      if (append) {
+        listEl.insertAdjacentHTML("beforeend", html);
+      } else {
+        listEl.innerHTML = html;
+      }
+      listEl.querySelectorAll(".tl-event-head").forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", () => {
+          btn.nextElementSibling.classList.toggle("hidden");
+        });
+      });
+    }
+
+    const shown = append ? tlOffset + events.length : events.length;
+    document.getElementById("tl-events-count").textContent = `Showing ${shown} of ${data.total} event(s)`;
+    const moreBtn = document.getElementById("btn-tl-load-more");
+    moreBtn.classList.toggle("hidden", !data.has_more);
+  }
+
+  document.getElementById("tl-session-select").addEventListener("change", (e) => {
+    tlSelectedSessionId = e.target.value;
+    document.getElementById("tl-report-preview").classList.add("hidden");
+    document.getElementById("tl-report-meta").textContent = "";
+    tlOffset = 0;
+    loadTimelineSummaryAndChart();
+    loadTimelineEvents(false);
+    updateReportDownloadLink();
+  });
+  document.getElementById("btn-tl-refresh").addEventListener("click", refreshSessionsAndTimeline);
+  document.getElementById("tl-chart-pid").addEventListener("change", loadTimelineChart);
+  document.getElementById("btn-tl-apply-range").addEventListener("click", () => {
+    tlOffset = 0;
+    loadTimelineChart();
+    loadTimelineEvents(false);
+  });
+  document.getElementById("btn-tl-load-more").addEventListener("click", () => {
+    tlOffset += TL_PAGE_SIZE;
+    loadTimelineEvents(true);
+  });
+  document.querySelectorAll("#tl-filter-row .chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#tl-filter-row .chip-btn").forEach((b) => b.classList.remove("active-chip"));
+      btn.classList.add("active-chip");
+      tlEventType = btn.dataset.evtype;
+      tlOffset = 0;
+      loadTimelineEvents(false);
+    });
+  });
+
+  document.getElementById("btn-tl-preview-report").addEventListener("click", async () => {
+    if (!tlSelectedSessionId) return;
+    const res = await fetch(`/api/sessions/${encodeURIComponent(tlSelectedSessionId)}/report?format=json`);
+    if (!res.ok) return;
+    const data = await res.json();
+    document.getElementById("tl-report-meta").textContent =
+      `Included: ${(data.fields_included || []).join(", ")} · Excluded: ${(data.fields_excluded || []).join(", ")}`;
+    const pre = document.getElementById("tl-report-preview");
+    pre.textContent = data.markdown || "";
+    pre.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-tl-demo-coolant").addEventListener("click", async () => {
+    const res = await fetch("/api/fault/inject", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fault_type: "coolant", intensity: 1.5, duration_ticks: 15 }),
+    });
+    const out = await res.json();
+    if (out.latest) applyTelemetry(out.latest);
+    await refreshSessionsAndTimeline();
+  });
+
+  document.getElementById("btn-tl-demo-reset").addEventListener("click", async () => {
+    const res = await fetch("/api/fault/inject", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fault_type: "clear", intensity: 1.5, duration_ticks: 1 }),
+    });
+    const out = await res.json();
+    if (out.latest) applyTelemetry(out.latest);
+    await refreshSessionsAndTimeline();
   });
 
   // Diagnostic Assistant
   const chatForm = document.getElementById("chat-form");
   const chatInput = document.getElementById("chat-input");
   const histBox = document.getElementById("assistant-history");
-
-  function esc(str) {
-    return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-  }
 
   async function askAssistant(query) {
     if (!query.trim()) return;
@@ -149,7 +488,7 @@
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify({ query, session_id: activeSessionId }),
       });
       const data = await res.json();
       renderDiagCard(query, data);
@@ -168,11 +507,7 @@
     const backend = data.llm_meta?.backend
       ? (data.number_guard_fallback ? "TEMPLATE FALLBACK (GUARD)" : String(data.llm_meta.backend).toUpperCase())
       : (data.mode === "FIXED_SAFETY_WARNING" ? "FIXED SAFETY RULE" : "DETERMINISTIC");
-    const epistemicTag = data.mode === "FIXED_SAFETY_WARNING"
-      ? "FIXED SAFETY RULE"
-      : data.mode === "ABSTENTION"
-        ? "INSUFFICIENT EVIDENCE"
-        : "OBSERVATIONS + POSSIBLE EXPLANATION (NOT CONFIRMED FAULT)";
+    const verBadge = data.verification_status ? `<span class="badge badge-muted">${esc(data.verification_status)}</span>` : "";
     const sensorChips = (data.backing_sensors || [])
       .map((s) => `<span class="sensor-chip">${esc(s.pid)}: ${esc(s.value)}</span>`)
       .join("");
@@ -184,8 +519,8 @@
           <span class="badge badge-info">${esc(data.mode || "DIAGNOSIS")}</span>
           <span class="badge ${sevCls}">${esc(sev)}</span>
           <span class="badge badge-muted">${esc(backend)}</span>
-          <span class="badge badge-muted">${esc(epistemicTag)}</span>
           ${data.dtc_code ? `<span class="badge badge-muted">${esc(data.dtc_code)}</span>` : ""}
+          ${verBadge}
         </div>
         <span class="dc-query">Q: ${esc(query)}</span>
       </div>
@@ -200,13 +535,16 @@
     chatInput.value = "";
     askAssistant(q);
   });
-  document.querySelectorAll(".chip-btn").forEach((b) => b.addEventListener("click", () => askAssistant(b.dataset.q)));
+  document.querySelectorAll("#view-assistant .chip-btn").forEach((b) => b.addEventListener("click", () => askAssistant(b.dataset.q)));
 
   // Historical Analytics
   async function loadTrend() {
     const pid = document.getElementById("trend-pid").value;
     const days = document.getElementById("trend-days").value;
-    const res = await fetch(`/api/trends?pid=${encodeURIComponent(pid)}&days=${encodeURIComponent(days)}`);
+    const sid = document.getElementById("trend-session-select").value || activeSessionId || "";
+    const qs = new URLSearchParams({ pid, days });
+    if (sid) qs.set("session_id", sid);
+    const res = await fetch(`/api/trends?${qs}`);
     const data = await res.json();
 
     document.getElementById("st-count").textContent = data.count ?? 0;
@@ -242,10 +580,13 @@
   document.getElementById("btn-refresh-trend").addEventListener("click", loadTrend);
   document.getElementById("trend-pid").addEventListener("change", loadTrend);
   document.getElementById("trend-days").addEventListener("change", loadTrend);
+  document.getElementById("trend-session-select").addEventListener("change", loadTrend);
 
   // Anomaly & DTC Log
   async function loadHistory() {
-    const res = await fetch("/api/history");
+    const sid = document.getElementById("hist-session-select").value || activeSessionId || "";
+    const qs = sid ? `?session_id=${encodeURIComponent(sid)}` : "";
+    const res = await fetch(`/api/history${qs}`);
     const data = await res.json();
     const atb = document.getElementById("anomaly-tbody");
     const anoms = data.anomalies || [];
@@ -253,8 +594,10 @@
       ? anoms.map((a) => {
           const sev = String(a.severity || "MINOR").toUpperCase();
           const sevCls = sev === "MAJOR" ? "badge-crit" : "badge-warn";
-          const isInj = Boolean(a.snapshot?.is_injected);
-          const srcTag = isInj ? `<span class="badge badge-warn">INJECTED SIM</span>` : `<span class="badge badge-info">REPLAY</span>`;
+          const isInj = Boolean(a.is_simulated || a.snapshot?.is_injected);
+          const srcTag = isInj
+            ? `<span class="badge badge-warn">SIMULATED</span>`
+            : `<span class="badge badge-info">${esc(String(a.source_kind || "UNKNOWN").toUpperCase())}</span>`;
           const ev = (a.top_pids || []).slice(0, 3).map((p) => `${p.pid}=${p.value}`).join(", ");
           return `<tr>
             <td class="mono">${esc(String(a.timestamp || "").slice(11, 19))}</td>
@@ -265,26 +608,29 @@
             <td>${esc(a.summary || "")}</td>
           </tr>`;
         }).join("")
-      : `<tr><td colspan="6" class="muted center">No anomalies logged yet.</td></tr>`;
+      : `<tr><td colspan="6" class="muted center">No anomalies logged for this session.</td></tr>`;
 
     const dtb = document.getElementById("dtc-tbody");
     const dtcs = data.dtc_history || [];
     dtb.innerHTML = dtcs.length
       ? dtcs.map((d) => `<tr>
-          <td class="mono"><strong>${esc(d.code)}</strong></td>
+          <td class="mono"><strong>${esc(d.code)}</strong>${d.is_simulated ? ` <span class="badge badge-warn">SIM</span>` : ""}</td>
           <td><span class="badge badge-muted">${esc(d.status)}</span></td>
           <td><span class="badge ${d.severity === "MAJOR" ? "badge-crit" : "badge-warn"}">${esc(d.severity)}</span></td>
-          <td>${esc(d.meaning || "")}</td>
+          <td>${esc(d.meaning || "")}<div class="muted">${esc(d.dtc_source || "unspecified")} · ${esc(d.verification_status || "UNVERIFIED")}</div></td>
+          <td class="mono">${esc(snapshotLabel(d.snapshot_origin))}</td>
           <td class="mono">${esc(String(d.detected_at || "").slice(0, 19).replace("T", " "))}</td>
         </tr>`).join("")
-      : `<tr><td colspan="5" class="muted center">No DTCs recorded.</td></tr>`;
+      : `<tr><td colspan="6" class="muted center">No DTCs recorded for this session.</td></tr>`;
   }
   document.getElementById("btn-refresh-history").addEventListener("click", loadHistory);
+  document.getElementById("hist-session-select").addEventListener("change", loadHistory);
 
   // Settings & System Status
   async function loadSystemMetrics() {
     const res = await fetch("/api/system/metrics");
     const m = await res.json();
+    if (m.session_id) activeSessionId = m.session_id;
 
     document.getElementById("sel-profile").value = m.auto_selected ? "auto" : (m.profile || "eco");
     document.getElementById("sys-app-rss").textContent = `${m.app_rss_mb} MB`;
@@ -301,23 +647,25 @@
       : "Unavailable (text-only)";
     const kvs = [
       ["Active Profile", `${String(m.profile).toUpperCase()}${m.auto_selected ? " (auto)" : " (manual)"}`],
+      ["Active Session", m.session_id || "--"],
+      ["Connection State", m.connection_state || "UNKNOWN"],
+      ["DTC Read Status", String(m.dtc_read_status || "unknown").toUpperCase()],
       ["Effective RAM Limit", `${m.system_ram_gb} GB (${m.limit_source}${m.is_env_override ? ", OVERRIDE" : ""})`],
       ["Available RAM", `${m.available_ram_gb} GB / ${m.host_total_ram_gb} GB`],
       ["CPU Allocation", `${m.effective_cpu_quota} / ${m.host_cpu_count} cores (${m.cpu_only_enforced ? "CPU-only -ngl 0" : "accel"})`],
       ["Model / Quant", `${m.model_name} (${m.quant})`],
       ["Inference Mode", m.slm_enabled ? `${m.memory_strategy} (${m.context_length} ctx / ${m.threads}t)` : "template_only (no SLM)"],
       ["GGUF / llama-server", `${m.gguf_found ? "GGUF OK" : "No GGUF"} · ${m.llama_server_found ? "Server OK" : "No Server"}`],
-      ["SLM Fits Budget", m.slm_fits ? "Yes" : `No (${m.slm_fit_reason})`],
       ["Offline Voice", voiceLabel],
       ["Telemetry Source", m.current_replay_source || m.mode],
     ];
     document.getElementById("sys-kv-grid").innerHTML = kvs
-      .map(([k, v]) => `<div class="kv-item"><div class="kv-k">${esc(k)}</div><div class="kv-v mono">${esc(v)}</div></div>`)
+      .map(([k, val]) => `<div class="kv-item"><div class="kv-k">${esc(k)}</div><div class="kv-v mono">${esc(val)}</div></div>`)
       .join("");
 
     const selReplay = document.getElementById("sel-replay");
     selReplay.innerHTML = (m.replay_options || [])
-      .map((opt) => `<option value="${esc(opt)}" ${String(m.current_replay_source || "").endsWith(opt) ? "selected" : ""}>${esc(opt)}</option>`)
+      .map((opt) => `<option value="${esc(opt)}" ${opt.endsWith(m.current_replay_source || "") ? "selected" : ""}>${esc(opt)}</option>`)
       .join("");
   }
 
@@ -338,10 +686,12 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ replay_source }),
     });
+    await refreshSessionSelectors();
+    tlSelectedSessionId = activeSessionId;
     loadSystemMetrics();
   });
 
-  document.querySelectorAll(".btn-fault").forEach((btn) => {
+  document.querySelectorAll("#view-settings .btn-fault").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const res = await fetch("/api/fault/inject", {
         method: "POST",

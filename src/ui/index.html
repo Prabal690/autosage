@@ -14,13 +14,16 @@
         <div class="brand-mark">AS</div>
         <div>
           <div class="brand-name">AutoSage</div>
-          <div class="brand-sub">Diagnostic AI v2</div>
+          <div class="brand-sub">v2.0.0-rc.1</div>
         </div>
       </div>
 
       <nav class="nav-list" aria-label="Primary Navigation">
         <button class="nav-item active" data-view="live">
           <span class="nav-dot"></span>Live Dashboard
+        </button>
+        <button class="nav-item" data-view="timeline">
+          <span class="nav-dot"></span>Session Timeline
         </button>
         <button class="nav-item" data-view="assistant">
           <span class="nav-dot"></span>Diagnostic Assistant
@@ -81,8 +84,8 @@
               <div class="sc-val mono" id="live-warmup">--</div>
             </div>
             <div class="status-card">
-              <div class="sc-label">Data Freshness</div>
-              <div class="sc-val mono" id="live-freshness">LIVE</div>
+              <div class="sc-label">Source &amp; Freshness</div>
+              <div class="sc-val mono" id="live-freshness">CHECKING</div>
             </div>
           </div>
 
@@ -162,18 +165,123 @@
           </div>
 
           <p class="footnote">
-            Values reported as <strong>N/A</strong> are genuinely absent from the active source and are never fabricated as zero.
-            Incomplete telemetry cannot confirm a vehicle is safe to operate.
+            Values reported as <strong>N/A</strong> are genuinely absent or expired and are never fabricated as zero.
+            Active session: <span id="live-session-label" class="mono">--</span> ·
+            DTC read status: <span id="live-dtc-read-status" class="mono">--</span>.
+            Incomplete or stale telemetry cannot confirm a vehicle is safe to operate.
           </p>
         </section>
 
-        <!-- VIEW 2: DIAGNOSTIC ASSISTANT -->
+        <!-- VIEW 2: DIAGNOSTIC SESSION TIMELINE -->
+        <section class="view" id="view-timeline">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Diagnostic Session Timeline</h2>
+                <p class="muted">
+                  Chronological review of recorded telemetry coverage, stale periods, DTC lifecycle, and anomaly events.
+                  Playback moves forward only (preserving detector warm-up/EWMA semantics); use the range controls below to navigate recorded events.
+                </p>
+              </div>
+              <div class="controls-inline">
+                <label class="ctrl-label" for="tl-session-select">Session
+                  <select id="tl-session-select"></select>
+                </label>
+                <button id="btn-tl-refresh" class="btn-secondary btn-sm" type="button">Refresh</button>
+              </div>
+            </div>
+
+            <div class="kv-grid" id="tl-summary-grid"></div>
+
+            <div class="walkthrough-bar" id="tl-walkthrough-bar">
+              <span class="badge badge-info">REPLAY WALKTHROUGH</span>
+              <span class="muted">Hardware-free demo controls (all injected events are labeled SIMULATED):</span>
+              <button id="btn-tl-pause" class="btn-secondary btn-sm" type="button">Pause / Resume</button>
+              <button id="btn-tl-demo-coolant" class="btn-fault btn-crit btn-sm" type="button">Simulate Overheat (15 ticks)</button>
+              <button id="btn-tl-demo-reset" class="btn-fault btn-neutral btn-sm" type="button">Reset Simulated Fault</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recorded Telemetry Window</h3>
+                <p class="muted" id="tl-range-label">Select a session to inspect its bounded telemetry slice.</p>
+              </div>
+              <div class="controls-inline">
+                <label class="ctrl-label" for="tl-chart-pid">Signal
+                  <select id="tl-chart-pid">
+                    <option value="RPM">RPM</option>
+                    <option value="SPEED">SPEED</option>
+                    <option value="MAF">MAF</option>
+                    <option value="ECT">ECT</option>
+                    <option value="VPWR">VPWR</option>
+                    <option value="SHRTFT1">SHRTFT1</option>
+                    <option value="LONGFT1">LONGFT1</option>
+                    <option value="LOAD_PCT">LOAD_PCT</option>
+                  </select>
+                </label>
+                <label class="ctrl-label" for="tl-range-start">Start %
+                  <input id="tl-range-start" type="range" min="0" max="90" value="0" />
+                </label>
+                <label class="ctrl-label" for="tl-range-end">End %
+                  <input id="tl-range-end" type="range" min="10" max="100" value="100" />
+                </label>
+                <button id="btn-tl-apply-range" class="btn-secondary btn-sm" type="button">Apply Range</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="tl-svg" viewBox="0 0 800 180" preserveAspectRatio="none"></svg>
+              <div id="tl-chart-empty" class="chart-empty hidden">No non-NULL samples recorded for this signal in the selected range.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Chronological Events</h3>
+                <p class="muted">Click any event to inspect its AutoSage observation snapshot, deterministic reasons, and DTC provenance.</p>
+              </div>
+              <div class="quick-row" id="tl-filter-row">
+                <button class="chip-btn active-chip" data-evtype="ALL" type="button">All</button>
+                <button class="chip-btn" data-evtype="DTC" type="button">DTC Lifecycle</button>
+                <button class="chip-btn" data-evtype="ANOMALY" type="button">Anomalies</button>
+                <button class="chip-btn" data-evtype="STALE" type="button">Stale / Gaps</button>
+                <button class="chip-btn" data-evtype="SIMULATED" type="button">Simulated Runs</button>
+              </div>
+            </div>
+            <div id="tl-events-list" class="history-stack">
+              <div class="muted center">Select a session to load timeline events.</div>
+            </div>
+            <div class="tl-pager">
+              <span id="tl-events-count" class="muted">0 events</span>
+              <button id="btn-tl-load-more" class="btn-secondary btn-sm hidden" type="button">Load More</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Local Markdown Report Export</h3>
+                <p class="muted">Allowlisted summary only. Precise GPS, VINs, raw file paths, recordings, and unredacted payloads are excluded by default.</p>
+              </div>
+              <div class="controls-inline">
+                <button id="btn-tl-preview-report" class="btn-primary btn-sm" type="button">Preview Report</button>
+                <a id="btn-tl-download-report" class="btn-secondary btn-sm" href="#" download>Download .md</a>
+              </div>
+            </div>
+            <div id="tl-report-meta" class="muted"></div>
+            <pre id="tl-report-preview" class="report-preview hidden"></pre>
+          </div>
+        </section>
+
+        <!-- VIEW 3: DIAGNOSTIC ASSISTANT -->
         <section class="view" id="view-assistant">
           <div class="panel">
             <div class="panel-head">
               <div>
                 <h2>Evidence-Grounded Diagnostic Assistant</h2>
-                <p class="muted">Deterministic rules &amp; SQLite FTS5 compute facts; optional local SLM narrates verified values only.</p>
+                <p class="muted">Deterministic rules &amp; SQLite FTS5 compute facts scoped to the active session; optional local SLM narrates verified values only.</p>
               </div>
               <span id="assist-backend-badge" class="badge badge-info">READY</span>
             </div>
@@ -204,15 +312,18 @@
           </div>
         </section>
 
-        <!-- VIEW 3: HISTORICAL ANALYTICS -->
+        <!-- VIEW 4: HISTORICAL ANALYTICS -->
         <section class="view" id="view-analytics">
           <div class="panel">
             <div class="panel-head">
               <div>
                 <h2>Historical Sensor Analytics</h2>
-                <p class="muted" id="trend-semantics">Deterministic SQLite aggregation over active session telemetry.</p>
+                <p class="muted" id="trend-semantics">Deterministic SQLite aggregation over the selected session.</p>
               </div>
               <div class="controls-inline">
+                <label class="ctrl-label">Session
+                  <select id="trend-session-select"></select>
+                </label>
                 <label class="ctrl-label">Sensor
                   <select id="trend-pid">
                     <option value="RPM">RPM</option>
@@ -254,15 +365,20 @@
           </div>
         </section>
 
-        <!-- VIEW 4: ANOMALY LOG -->
+        <!-- VIEW 5: ANOMALY LOG -->
         <section class="view" id="view-anomalies">
           <div class="panel">
             <div class="panel-head">
               <div>
                 <h2>Anomaly &amp; Event Log</h2>
-                <p class="muted">Statistical deviations are flagged separately from confirmed mechanical faults.</p>
+                <p class="muted">Scoped by session. Statistical deviations are flagged separately from confirmed mechanical faults.</p>
               </div>
-              <button id="btn-refresh-history" class="btn-secondary btn-sm" type="button">Refresh Log</button>
+              <div class="controls-inline">
+                <label class="ctrl-label">Session
+                  <select id="hist-session-select"></select>
+                </label>
+                <button id="btn-refresh-history" class="btn-secondary btn-sm" type="button">Refresh Log</button>
+              </div>
             </div>
 
             <div class="table-wrap">
@@ -286,6 +402,7 @@
 
           <div class="panel">
             <h3>Active &amp; Historical DTC Records</h3>
+            <p class="muted">Starter table meanings are marked unverified. Observation context is an AutoSage snapshot (not an ECU Mode 02 freeze frame unless explicitly labeled).</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
@@ -293,19 +410,20 @@
                     <th>Code</th>
                     <th>Status</th>
                     <th>Severity</th>
-                    <th>Meaning (Local Table)</th>
+                    <th>Meaning &amp; Provenance</th>
+                    <th>Snapshot Origin</th>
                     <th>Detected</th>
                   </tr>
                 </thead>
                 <tbody id="dtc-tbody">
-                  <tr><td colspan="5" class="muted center">No DTCs recorded.</td></tr>
+                  <tr><td colspan="6" class="muted center">No DTCs recorded.</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 5: SETTINGS & SYSTEM STATUS -->
+        <!-- VIEW 6: SETTINGS & SYSTEM STATUS -->
         <section class="view" id="view-settings">
           <div class="settings-grid">
             <div class="panel">
@@ -327,7 +445,7 @@
 
             <div class="panel">
               <h3>Replay Source &amp; Simulation Controls</h3>
-              <p class="sim-notice">Simulation controls apply strictly to offline Replay Mode. AutoSage never transmits write or fault commands to a real vehicle.</p>
+              <p class="sim-notice">Simulation controls apply strictly to offline Replay Mode. AutoSage never transmits write or fault commands to a real vehicle. Switching replay source starts a new isolated diagnostic session.</p>
               <div class="form-row">
                 <label class="ctrl-label" for="sel-replay">Replay CSV</label>
                 <select id="sel-replay"></select>

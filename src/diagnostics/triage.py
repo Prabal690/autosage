@@ -51,40 +51,48 @@ class SeverityTriage:
         detection: _DetectionLike,
         active_dtcs: list[dict[str, Any]] | None = None,
         top_pids: list[dict[str, Any]] | None = None,
+        *,
+        data_stale: bool = False,
+        connection_state: str | None = None,
     ) -> TriageResult:
         triage_cfg = self.thresholds.get("triage", {})
         major_cfg = triage_cfg.get("major_triggers", {})
         minor_cfg = triage_cfg.get("minor_triggers", {})
 
+        is_stale = bool(data_stale or snapshot.get("data_stale"))
+        conn = connection_state or snapshot.get("connection_state")
+
         major_reasons: list[str] = []
         minor_reasons: list[str] = []
 
-        ect = snapshot.get("ECT")
-        if ect is not None:
-            ect_f = float(ect)
-            if ect_f > float(major_cfg.get("ect_overheat_c", 110.0)):
-                major_reasons.append(f"Critical coolant overheat: ECT {ect_f:.1f}°C (>110°C)")
-            elif ect_f > float(minor_cfg.get("ect_elevated_c", 105.0)):
-                minor_reasons.append(f"Elevated coolant temperature: ECT {ect_f:.1f}°C")
+        # Do not evaluate expired/stale sensor values as current evidence
+        if not is_stale and conn != "DISCONNECTED":
+            ect = snapshot.get("ECT")
+            if ect is not None:
+                ect_f = float(ect)
+                if ect_f > float(major_cfg.get("ect_overheat_c", 110.0)):
+                    major_reasons.append(f"Critical coolant overheat: ECT {ect_f:.1f}°C (>110°C)")
+                elif ect_f > float(minor_cfg.get("ect_elevated_c", 105.0)):
+                    minor_reasons.append(f"Elevated coolant temperature: ECT {ect_f:.1f}°C")
 
-        vpwr = snapshot.get("VPWR")
-        if vpwr is not None:
-            v_f = float(vpwr)
-            if v_f < float(major_cfg.get("voltage_critical_low", 11.2)):
-                major_reasons.append(f"Critical low voltage: VPWR {v_f:.2f}V (<11.2V)")
-            elif v_f > float(major_cfg.get("voltage_critical_high", 15.6)):
-                major_reasons.append(f"Critical overvoltage: VPWR {v_f:.2f}V (>15.6V)")
-            elif v_f < float(minor_cfg.get("voltage_low", 11.8)):
-                minor_reasons.append(f"Low battery voltage: VPWR {v_f:.2f}V")
+            vpwr = snapshot.get("VPWR")
+            if vpwr is not None:
+                v_f = float(vpwr)
+                if v_f < float(major_cfg.get("voltage_critical_low", 11.2)):
+                    major_reasons.append(f"Critical low voltage: VPWR {v_f:.2f}V (<11.2V)")
+                elif v_f > float(major_cfg.get("voltage_critical_high", 15.6)):
+                    major_reasons.append(f"Critical overvoltage: VPWR {v_f:.2f}V (>15.6V)")
+                elif v_f < float(minor_cfg.get("voltage_low", 11.8)):
+                    minor_reasons.append(f"Low battery voltage: VPWR {v_f:.2f}V")
 
-        for trim_pid in ("SHRTFT1", "LONGFT1"):
-            val = snapshot.get(trim_pid)
-            if val is not None:
-                abs_t = abs(float(val))
-                if abs_t >= float(major_cfg.get("fuel_trim_critical_abs", 25.0)):
-                    major_reasons.append(f"Extreme fuel trim {trim_pid}: {float(val):+.1f}%")
-                elif abs_t >= float(minor_cfg.get("fuel_trim_elevated_abs", 15.0)):
-                    minor_reasons.append(f"Elevated fuel trim {trim_pid}: {float(val):+.1f}%")
+            for trim_pid in ("SHRTFT1", "LONGFT1"):
+                val = snapshot.get(trim_pid)
+                if val is not None:
+                    abs_t = abs(float(val))
+                    if abs_t >= float(major_cfg.get("fuel_trim_critical_abs", 25.0)):
+                        major_reasons.append(f"Extreme fuel trim {trim_pid}: {float(val):+.1f}%")
+                    elif abs_t >= float(minor_cfg.get("fuel_trim_elevated_abs", 15.0)):
+                        minor_reasons.append(f"Elevated fuel trim {trim_pid}: {float(val):+.1f}%")
 
         for dtc in active_dtcs or []:
             sev = str(dtc.get("severity", "MINOR")).upper()
@@ -94,7 +102,7 @@ class SeverityTriage:
             else:
                 minor_reasons.append(f"DTC {code}: {dtc.get('meaning', '')}".strip())
 
-        if detection.is_anomaly:
+        if detection.is_anomaly and not is_stale and conn != "DISCONNECTED":
             top_str = ", ".join(p["pid"] for p in (top_pids or [])[:3])
             score = detection.anomaly_score
             if score >= float(major_cfg.get("severe_anomaly_score", 0.85)):
@@ -134,6 +142,32 @@ class SeverityTriage:
                 voice_alert=False,
                 reasons=minor_reasons,
                 display_status="Anomaly detected in available readings",
+                sensors_present=n_present,
+                sensors_expected=n_expected,
+                missing_core_sensors=missing_core,
+            )
+
+        if conn == "DISCONNECTED":
+            return TriageResult(
+                severity="DISCONNECTED",
+                pill_color="slate",
+                summary="Source disconnected — no live telemetry available",
+                voice_alert=False,
+                reasons=[],
+                display_status="Disconnected",
+                sensors_present=0,
+                sensors_expected=n_expected,
+                missing_core_sensors=list(CORE_DIAGNOSTIC_SENSORS),
+            )
+
+        if is_stale:
+            return TriageResult(
+                severity="STALE",
+                pill_color="slate",
+                summary="Telemetry is stale — expired readings are excluded from current evidence",
+                voice_alert=False,
+                reasons=[],
+                display_status="Connected — stale telemetry",
                 sensors_present=n_present,
                 sensors_expected=n_expected,
                 missing_core_sensors=missing_core,

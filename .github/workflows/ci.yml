@@ -33,40 +33,186 @@ jobs:
       - name: Run signal validation self-tests
         run: python -m src.ingestion.signal_validation
 
+      - name: Check UI JavaScript syntax
+        if: runner.os == 'Linux'
+        run: node --check src/ui/app.js
+
       - name: Run pytest suite
-        run: pytest -v
+        run: pytest -v --basetemp=.pytest_cache/ci_tmp
 
-      - name: Verify Windows release installer
-        if: startsWith(github.ref, 'refs/tags/v') && runner.os == 'Windows'
+  package-windows:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile AutoSage.exe launcher from source
+        shell: pwsh
         run: |
+          $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          & $csc /nologo /target:winexe /out:build\AutoSage.exe /r:System.Windows.Forms.dll launcher\AutoSageLauncher.cs
+          if ($LASTEXITCODE -ne 0) { throw "Launcher compilation failed" }
+          $sig = Get-AuthenticodeSignature build\AutoSage.exe
+          Write-Host "AutoSage.exe signing status: $($sig.Status)"
+
+      - name: Build allowlisted Windows release ZIP
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: python scripts/build_release.py --version "$env:VERSION" --platform windows --windows-exe build\AutoSage.exe --out-dir dist
+
+      - name: Smoke-test extracted Windows package in path with spaces
+        shell: pwsh
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP "AutoSage Test Space"
+          Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Expand-Archive -Path "dist\AutoSage-$env:VERSION-Windows.zip" -DestinationPath $stage -Force
+          $appDir = Join-Path $stage "AutoSage-$env:VERSION"
+          Push-Location $appDir
           .\install.ps1
-          .\.venv\Scripts\python.exe -m src.main --help
+          $proc = Start-Process -FilePath ".\.venv\Scripts\python.exe" -ArgumentList @("-m", "src.main", "--mode", "replay", "--profile", "minimal", "--host", "127.0.0.1", "--port", "8765", "--db", "ci_smoke.db") -PassThru -NoNewWindow
+          try {
+            $ok = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              try {
+                $r = Invoke-RestMethod -Uri "http://127.0.0.1:8765/api/health" -TimeoutSec 2
+                if ($r.session_id) { $ok = $true; break }
+              } catch { Start-Sleep -Milliseconds 500 }
+            }
+            if (-not $ok) { throw "Extracted Windows package failed health check" }
+            $html = (Invoke-WebRequest -Uri "http://127.0.0.1:8765/" -UseBasicParsing -TimeoutSec 5).Content
+            if ($html -notmatch "Session Timeline") { throw "Dashboard missing Session Timeline view" }
+            $inj = Invoke-RestMethod -Uri "http://127.0.0.1:8765/api/fault/inject" -Method Post -ContentType "application/json" -Body '{"fault_type":"coolant","intensity":1.5,"duration_ticks":2}'
+            $rep = Invoke-RestMethod -Uri "http://127.0.0.1:8765/api/sessions/$($r.session_id)/report?format=json" -TimeoutSec 5
+            if ($rep.markdown -notmatch "P0217") { throw "Report missing simulated P0217 event" }
+            Write-Host "Windows extracted package smoke test PASSED (session $($r.session_id))"
+          } finally {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+            Pop-Location
+          }
 
-      - name: Verify Linux release installer
-        if: startsWith(github.ref, 'refs/tags/v') && runner.os == 'Linux'
+      - name: Upload Windows package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-asset
+          path: dist/AutoSage-${{ github.ref_name }}-Windows.zip
+          if-no-files-found: error
+
+  package-linux:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build allowlisted Linux release archive
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: python scripts/build_release.py --version "$VERSION" --platform linux --out-dir dist
+
+      - name: Smoke-test extracted Linux package in path with spaces
+        env:
+          VERSION: ${{ github.ref_name }}
         run: |
+          STAGE="${RUNNER_TEMP}/AutoSage Test Space"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          tar -xzf "dist/AutoSage-${VERSION}-Linux.tar.gz" -C "$STAGE"
+          APP_DIR="${STAGE}/AutoSage-${VERSION}"
+          cd "$APP_DIR"
           bash install.sh
-          bash start.sh --help
+          bash start.sh --port 8765 --profile minimal --db ci_smoke.db >/tmp/autosage_ci_linux.log 2>&1 &
+          PID=$!
+          trap 'kill $PID 2>/dev/null || true; wait $PID 2>/dev/null || true' EXIT
+          python3 - <<'PY'
+          import json, time, urllib.request
+          base = "http://127.0.0.1:8765"
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen(base + "/api/health", timeout=2) as r:
+                      h = json.loads(r.read().decode())
+                      if h.get("session_id"):
+                          break
+              except Exception:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit("Extracted Linux package failed health check")
+          with urllib.request.urlopen(base + "/", timeout=5) as r:
+              assert "Session Timeline" in r.read().decode()
+          req = urllib.request.Request(
+              base + "/api/fault/inject",
+              data=json.dumps({"fault_type": "coolant", "intensity": 1.5, "duration_ticks": 2}).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=5) as r:
+              assert r.status == 200
+          with urllib.request.urlopen(base + f"/api/sessions/{h['session_id']}/report?format=json", timeout=5) as r:
+              rep = json.loads(r.read().decode())
+              assert "P0217" in rep["markdown"]
+          print("Linux extracted package smoke test PASSED:", h["session_id"])
+          PY
+
+      - name: Upload Linux package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-release-asset
+          path: dist/AutoSage-${{ github.ref_name }}-Linux.tar.gz
+          if-no-files-found: error
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [ test, package-windows, package-linux ]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Package release
-        env:
-          VERSION: ${{ github.ref_name }}
+
+      - name: Download tested release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate and verify SHA256SUMS.txt
         run: |
-          mkdir dist
-          git archive --format=zip --prefix="AutoSage-$VERSION/" HEAD > "dist/AutoSage-$VERSION-Windows.zip"
-          git archive --format=tar.gz --prefix="AutoSage-$VERSION/" HEAD > "dist/AutoSage-$VERSION-Linux-macOS.tar.gz"
-          (cd dist && sha256sum *.zip *.tar.gz > SHA256SUMS.txt)
-      - name: Publish GitHub release
+          cd dist
+          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub release (prerelease for RC tags, Latest for stable tags)
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ github.ref_name }}
         run: |
-          gh release create "$VERSION" dist/* --verify-tag --title "AutoSage $VERSION" --notes-file docs/RELEASE_NOTES.md --latest
+          if [[ "$VERSION" == *-* ]]; then
+            echo "Publishing $VERSION as a prerelease (preserving current Latest release)."
+            gh release create "$VERSION" dist/* \
+              --verify-tag \
+              --title "AutoSage $VERSION" \
+              --notes-file docs/RELEASE_NOTES.md \
+              --prerelease
+          else
+            echo "Publishing $VERSION as the Latest stable release."
+            gh release create "$VERSION" dist/* \
+              --verify-tag \
+              --title "AutoSage $VERSION" \
+              --notes-file docs/RELEASE_NOTES.md \
+              --latest
+          fi

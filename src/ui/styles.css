@@ -394,6 +394,78 @@ html, body {
 .btn-warn { background: rgba(229, 160, 13, 0.14); color: #fcd34d; border: 1px solid rgba(229, 160, 13, 0.45); }
 .btn-neutral { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
+/* Timeline & Report Export */
+.walkthrough-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.active-chip {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: rgba(78, 168, 222, 0.12) !important;
+}
+
+.tl-event {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tl-event-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.tl-event-head:hover { background: rgba(78, 168, 222, 0.06); }
+.tl-event-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tl-event-title { font-weight: 600; font-size: 13px; }
+.tl-event-detail {
+  border-top: 1px solid var(--border);
+  padding: 10px 12px;
+  background: var(--bg);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tl-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.report-preview {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 360px;
+  overflow: auto;
+  color: var(--text);
+}
+#btn-tl-download-report { text-decoration: none; display: inline-flex; align-items: center; }
+
 /* Responsive (Tablet & Mobile) */
 @media (max-width: 900px) {
   .app-shell { flex-direction: column; }
