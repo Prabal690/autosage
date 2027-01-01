@@ -38,7 +38,7 @@ jobs:
         run: node --check src/ui/app.js
 
       - name: Run pytest suite
-        run: pytest -v --basetemp=.pytest_cache/ci_tmp
+        run: pytest -v
 
   package-windows:
     if: startsWith(github.ref, 'refs/tags/v')
